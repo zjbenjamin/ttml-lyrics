@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-label="鸣谢贡献者">
+<style>
+.bg{fill:#111827}.bar{fill:#38bdf8;animation:slide 2.6s ease-in-out infinite}
+.title{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}
+.line{font:400 21px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#e5e7eb}
+@keyframes slide{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect class="bg" width="900" height="180" rx="20"/><rect class="bar" x="0" y="0" width="10" height="180" rx="5"/>
+<text class="title" x="50" y="46">鸣谢贡献者</text><text class="line" x="50" y="78">感谢每一位把歌词做细、把注音对准的人。</text><text class="line" x="50" y="114">@zjbenjamin · 贡献 1 首 · 贡献值 10 分</text><text class="line" x="50" y="150">你的名字也会出现在这里。</text>
+</svg>

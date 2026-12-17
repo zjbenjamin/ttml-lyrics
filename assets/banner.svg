@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="TTML 歌词仓库">
+<style>
+.bg{fill:#0f172a}.glow{fill:#38bdf8;opacity:.25;animation:pulse 3s ease-in-out infinite}
+.title{font:700 52px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}
+.sub{font:400 22px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#bae6fd}
+.note{font-size:34px;fill:#facc15;animation:float 3.2s ease-in-out infinite}
+.note2{animation-delay:1s}.note3{animation-delay:2s}
+@keyframes pulse{0%,100%{opacity:.15}50%{opacity:.4}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect class="bg" width="900" height="220" rx="24"/>
+<circle class="glow" cx="790" cy="40" r="120"/><circle class="glow" cx="90" cy="200" r="90"/>
+<text class="title" x="60" y="100">TTML 歌词仓库</text>
+<text class="sub" x="62" y="145">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
+<text class="note" x="700" y="120">♪</text><text class="note note2" x="760" y="90">♫</text><text class="note note3" x="820" y="140">♪</text>
+</svg>
