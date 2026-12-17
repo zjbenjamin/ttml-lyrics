@@ -1,10 +1,13 @@
 name: 歌词自动发行版
+
 on:
   push:
     branches: [main]
     paths: ['**.ttml']
+
 permissions:
   contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -15,13 +18,34 @@ jobs:
       - name: 为新增歌词建发行版
         env:
           GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
         run: |
           files=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- '*.ttml' || true)
-          for f in $files; do
+          if [ -z "$files" ]; then echo "无新增歌词"; exit 0; fi
+          echo "$files" | while IFS= read -r f; do
             name=$(basename "$f" .ttml)
+            size=$(stat -c%s "$f")
             tag="lyrics-$(date +%Y%m%d%H%M%S)-$(echo "$name" | md5sum | cut -c1-6)"
-            gh release create "$tag" "$f" --title "$name" --notes "## 歌词来源
-          - 贡献者：@${{ github.actor }}
-          - 由 TTML 修改一键贡献
-          - 仓库文件：$f"
+            notes=$(cat <<EOF
+          ## 🎵 $name
+
+          ### 歌词来源
+          - 贡献者：@$ACTOR
+          - 贡献者头像：<img src="https://github.com/$ACTOR.png?size=64" width="36" height="36" alt="@$ACTOR">
+          - 来源：由 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献
+          - 仓库文件：[`$f`](https://github.com/${{ github.repository }}/blob/main/$f)
+
+          ### 文件信息
+          - 文件名：`$(basename "$f")`
+          - 格式：TTML（逐字时间轴，含注音/翻译以文件实际内容为准）
+          - 大小：$size 字节
+
+          ### 下载说明
+          点下方附件 `$(basename "$f")` 即可直接下载歌词文件，导入支持 TTML 的播放器（如光锥音乐）使用。
+
+          ### 鸣谢
+          感谢 @$ACTOR 的贡献。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
+          EOF
+          )
+            gh release create "$tag" "$f" --title "$name" --notes "$notes"
           done
