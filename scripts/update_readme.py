@@ -208,17 +208,34 @@ def main():
     # 统计数字只在 stats.svg 卡片出现一次；旧版 STATS 数字行直接清掉防重复
     def lyric_row(f):
         rel = f.relative_to(ROOT).as_posix()
+        # 左按钮：raw 直链 .ttml 文件本身
         raw = f"https://raw.githubusercontent.com/{REPO}/main/{quote(rel)}"
-        rel_url = f"https://github.com/{REPO}/releases"
+        # 右按钮：发行版附件直链 releases/download/<tag>/<附件名>，点开即下载，
+        # 不跳发行版页面；优先用 API 给的 browser_download_url（附件名已被
+        # GitHub 净化时以 API 为准），没有对应发行版附件就不显示这个按钮。
+        asset_url = None
         for r in releases:
-            if f.stem in (r.get("name") or "") or f.stem.split("（")[0].strip() in (r.get("name") or ""):
-                rel_url = r.get("html_url") or rel_url
+            name = r.get("name") or ""
+            body = r.get("body") or ""
+            if not (f.stem in name or f.stem.split("（")[0].strip() in name
+                    or f.name in body):
+                continue
+            for a in r.get("assets") or []:
+                if (a.get("name") or "").lower().endswith(".ttml"):
+                    asset_url = a.get("browser_download_url") or (
+                        f"https://github.com/{REPO}/releases/download/"
+                        f"{quote(r.get('tag_name') or '')}/{quote(a['name'])}")
+                    break
+            if asset_url:
                 break
-        return (
-            f'<p><strong>{escape(f.stem)}</strong><br>'
-            f'<a href="{raw}"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a> '
-            f'<a href="{rel_url}"><img alt="发行版下载" src="https://img.shields.io/badge/发行版-下载-facc15?style=flat-square"></a></p>'
-        )
+        buttons = (
+            f'<a href="{raw}"><img alt="下载文件" '
+            f'src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a>')
+        if asset_url:
+            buttons += (
+                f' <a href="{escape(asset_url, quote=True)}"><img alt="发行版下载" '
+                f'src="https://img.shields.io/badge/发行版-下载-facc15?style=flat-square"></a>')
+        return f'<p><strong>{escape(f.stem)}</strong><br>{buttons}</p>'
     lyrics_md = "\n".join([lyric_row(f) for f in files] or ["<p>暂无歌词，期待第一首贡献。</p>"])
 
     readme = ROOT / "README.md"
