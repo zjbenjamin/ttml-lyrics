@@ -267,17 +267,17 @@ def main():
     # 统计数字只在 stats.svg 卡片出现一次；旧版 STATS 数字行直接清掉防重复
     def lyric_row(f):
         rel = f.relative_to(ROOT).as_posix()
-        # 左按钮：raw 直链 .ttml 文件本身
+        # raw 直链 .ttml 文件本身（text/plain，只作无发行版时的预览兜底）
         raw = f"https://raw.githubusercontent.com/{REPO}/main/{quote(rel)}"
-        # 右按钮：发行版附件直链 releases/download/<tag>/<附件名>，点开即下载，
+        # 发行版附件直链 releases/download/<tag>/<附件名>，点开即下载落文件，
         # 不跳发行版页面；优先用 API 给的 browser_download_url（附件名已被
-        # GitHub 净化时以 API 为准），没有对应发行版附件就不显示这个按钮。
+        # GitHub 净化时以 API 为准）。
         asset_url = None
         for r in releases:
             name = r.get("name") or ""
             body = r.get("body") or ""
             if not (f.stem in name or f.stem.split("（")[0].strip() in name
-                    or f.name in body):
+                    or (name and name in f.stem) or f.name in body):
                 continue
             for a in r.get("assets") or []:
                 if (a.get("name") or "").lower().endswith(".ttml"):
@@ -287,13 +287,17 @@ def main():
                     break
             if asset_url:
                 break
-        buttons = (
-            f'<a href="{raw}"><img alt="下载文件" '
-            f'src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a>')
+        # 只留一个下载按钮：优先发行版附件直链（真下载落文件）；
+        # raw 直链返回 text/plain，手机点开是文本预览，只在无发行版时
+        # 兜底并明确标注「预览」，不冒充下载。
         if asset_url:
-            buttons += (
-                f' <a href="{escape(asset_url, quote=True)}"><img alt="发行版下载" '
-                f'src="https://img.shields.io/badge/发行版-下载-facc15?style=flat-square"></a>')
+            buttons = (
+                f'<a href="{escape(asset_url, quote=True)}"><img alt="下载文件" '
+                f'src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a>')
+        else:
+            buttons = (
+                f'<a href="{raw}"><img alt="预览文件" '
+                f'src="https://img.shields.io/badge/预览文件-.ttml-94a3b8?style=flat-square"></a>')
         return f'<p><strong>{escape(f.stem)}</strong><br>{buttons}</p>'
     lyrics_md = "\n".join([lyric_row(f) for f in files] or ["<p>暂无歌词，期待第一首贡献。</p>"])
 
