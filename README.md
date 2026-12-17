@@ -25,8 +25,8 @@
 <img src="assets/head-lyrics.svg" alt="歌词列表" height="36">
 
 <!-- LYRICS:START -->
-<p><strong>Trouble Maker</strong><br><a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/Trouble-Maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
-<p><strong>情蛊 - 白翎 &amp; 朱强（内嵌TTML）</strong><br><a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/qinggu-20261217/-.TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
+<p><strong>Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/Trouble-Maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
+<p><strong>情蛊 - 白翎 &amp; 朱强（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%83%85%E8%9B%8A%20-%20%E7%99%BD%E7%BF%8E%20%26%20%E6%9C%B1%E5%BC%BA%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/qinggu-20261217/-.TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <!-- LYRICS:END -->
 
 <img src="assets/head-contribute.svg" alt="怎么贡献" height="36">
