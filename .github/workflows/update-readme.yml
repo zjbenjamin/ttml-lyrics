@@ -21,6 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # release 触发时默认 checkout 的是 tag 的 detached HEAD，
+          # 必须显式切到 main 才能把统计提交推回 main
+          ref: main
           fetch-depth: 0
       - name: 统计贡献并更新 README 与 SVG 卡片
         env:
@@ -39,5 +42,5 @@ jobs:
             echo "统计无变化，不提交"
           else
             git commit -m "更新贡献统计与鸣谢卡片"
-            git push
+            git push origin HEAD:main
           fi
