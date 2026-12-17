@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-label="贡献者头像墙">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="166" viewBox="0 0 900 166" role="img" aria-label="贡献者头像墙">
 <style>
 .bg{fill:#111827}.title{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}
 .name{font:600 20px system-ui,sans-serif;fill:#e5e7eb}.meta{font:400 17px system-ui,'PingFang SC',sans-serif;fill:#93c5fd}
@@ -6,7 +6,7 @@
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect class="bg" width="900" height="190" rx="20"/>
+<rect class="bg" width="900" height="166" rx="20"/>
 <text class="title" x="50" y="46">贡献者头像墙</text>
 <clipPath id="a0"><circle cx="105" cy="118" r="34"/></clipPath>
 <image href="https://github.com/zjbenjamin.png?size=128" x="71" y="84" width="68" height="68" clip-path="url(#a0)"/>
