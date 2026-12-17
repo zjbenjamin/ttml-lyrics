@@ -1,0 +1,27 @@
+name: 歌词自动发行版
+on:
+  push:
+    branches: [main]
+    paths: ['**.ttml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: 为新增歌词建发行版
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- '*.ttml' || true)
+          for f in $files; do
+            name=$(basename "$f" .ttml)
+            tag="lyrics-$(date +%Y%m%d%H%M%S)-$(echo "$name" | md5sum | cut -c1-6)"
+            gh release create "$tag" "$f" --title "$name" --notes "## 歌词来源
+          - 贡献者：@${{ github.actor }}
+          - 由 TTML 修改一键贡献
+          - 仓库文件：$f"
+          done
