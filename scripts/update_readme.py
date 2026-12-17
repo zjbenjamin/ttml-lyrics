@@ -241,6 +241,12 @@ def main():
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     text = text.replace("assets/contributors.svg", "assets/contributors-v2.svg")
+    # 除歌词列表下载按钮与「一键贡献」功能按钮外，本地 SVG
+    # （横幅/统计卡/头像墙/鸣谢卡/标题胶囊）一律不可点击：
+    # 去掉外层 <a> 链接，只留 <img>，自动更新不回退。
+    text = re.sub(
+        r'<a\s[^>]*>\s*(<img\s[^>]*src="assets/[^"]+\.svg"[^>]*>)\s*</a>',
+        r"\1", text)
     text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->\n?", "", text, flags=re.S)
     text = replace_between(text, "<!-- LYRICS:START -->", "<!-- LYRICS:END -->", lyrics_md)
     readme.write_text(text, encoding="utf-8")
