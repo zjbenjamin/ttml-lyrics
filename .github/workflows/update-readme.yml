@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/stats.svg assets/thanks.svg assets/contributors.svg
+          git add README.md assets/stats.svg assets/thanks.svg assets/contributors-v2.svg
           if git diff --cached --quiet; then
             echo "统计无变化，不提交"
           else
