@@ -21,6 +21,7 @@ import urllib.request
 from collections import Counter
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "zjbenjamin/ttml-lyrics")
@@ -157,13 +158,23 @@ def main():
         "",
         "| 贡献者 | 头像 | 贡献数量 | 贡献值 |",
         "|---|---|---|---|",
-        *[f"| [@{u}](https://github.com/{u}) | <img src=\"https://github.com/{u}.png?size=64\" width=\"36\" height=\"36\" alt=\"@{u}\"> | {n} 首 | {n * POINTS_PER_SONG} 分 |"
+        *[f"| <a href=\"https://github.com/{u}\">@{u}</a> | <img src=\"https://github.com/{u}.png?size=64\" width=\"36\" height=\"36\" alt=\"@{u}\"> | {n} 首 | {n * POINTS_PER_SONG} 分 |"
           for u, n in top],
     ])
-    lyrics_md = "\n".join(
-        [f"- [{f.stem}]({f.relative_to(ROOT).as_posix()}) · "
-         f"[下载文件](https://raw.githubusercontent.com/{REPO}/main/{f.relative_to(ROOT).as_posix()})"
-         for f in files] or ["- 暂无歌词，期待第一首贡献。"])
+    def lyric_row(f):
+        rel = f.relative_to(ROOT).as_posix()
+        raw = f"https://raw.githubusercontent.com/{REPO}/main/{quote(rel)}"
+        rel_url = f"https://github.com/{REPO}/releases"
+        for r in releases:
+            if f.stem in (r.get("name") or "") or f.stem.split("（")[0].strip() in (r.get("name") or ""):
+                rel_url = r.get("html_url") or rel_url
+                break
+        return (
+            f'<p><strong>{escape(f.stem)}</strong><br>'
+            f'<a href="{raw}"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a> '
+            f'<a href="{rel_url}"><img alt="发行版下载" src="https://img.shields.io/badge/发行版-下载-facc15?style=flat-square"></a></p>'
+        )
+    lyrics_md = "\n".join([lyric_row(f) for f in files] or ["<p>暂无歌词，期待第一首贡献。</p>"])
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
