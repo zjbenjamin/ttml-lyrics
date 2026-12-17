@@ -175,38 +175,12 @@ def contributors_svg(per_user):
 '''
 
 
-def thanks_svg(per_user):
-    top = sorted(per_user.items(), key=lambda kv: -kv[1])[:3]
-    h = 180
-    if top:
-        # 前三贡献者头像 + 名字一行排开
-        cells = []
-        x = 50
-        for i, (user, n) in enumerate(top):
-            cells.append(avatar_svg(user, x + 22, 112, 22, f"t{i}"))
-            label = f"@{user} · 贡献 {n} 首 · {n * POINTS_PER_SONG} 分"
-            cells.append(f'<text class="line" x="{x + 56}" y="120">{escape(label)}</text>')
-            x += 56 + 13 * len(label) + 36
-        middle = "".join(cells)
-    else:
-        middle = '<text class="line" x="50" y="120">期待第一位贡献者</text>'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="鸣谢贡献者">
-<style>
-.bg{{fill:#111827}}.bar{{fill:#38bdf8;animation:slide 2.6s ease-in-out infinite}}
-.title{{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}}
-.line{{font:400 21px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#e5e7eb}}
-.ring{{fill:none;stroke:#facc15;stroke-width:3;animation:pulse 2.6s ease-in-out infinite}}
-@keyframes slide{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
-@keyframes pulse{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
-</style>
-<rect class="bg" width="900" height="{h}" rx="20"/><rect class="bar" x="0" y="0" width="10" height="{h}" rx="5"/>
-<text class="title" x="50" y="46">鸣谢贡献者</text>
-<text class="line" x="50" y="78">感谢每一位把歌词做细、把注音对准的人。</text>
-{middle}
-<text class="line" x="50" y="158">你的名字也会出现在这里。</text>
-</svg>
-'''
+def thanks_svg(per_user=None):
+    # 鸣谢卡不重复列贡献者（贡献者只在头像墙出现）
+    return card("鸣谢贡献者", [
+        "感谢每一位把歌词做细、把注音对准的人。",
+        "你的名字也会出现在上面的头像墙里。",
+    ], h=144)
 
 
 def replace_between(text, start, end, body):
@@ -231,9 +205,7 @@ def main():
     (ROOT / "assets/contributors-v2.svg").write_text(
         contributors_svg(per_user), encoding="utf-8")
 
-    # 合并板块：统计数字一行 + 上方统计卡 + 下方头像墙（每人头像/名字/数量/贡献值），不再生成表格
-    stats_md = (f"<p align=\"center\"><strong>{len(files)} 首歌词 · {len(releases)} 个发行版 · "
-                f"{len(per_user)} 位贡献者 · 总贡献值 {total_points} 分</strong></p>")
+    # 统计数字只在 stats.svg 卡片出现一次；旧版 STATS 数字行直接清掉防重复
     def lyric_row(f):
         rel = f.relative_to(ROOT).as_posix()
         raw = f"https://raw.githubusercontent.com/{REPO}/main/{quote(rel)}"
@@ -252,7 +224,7 @@ def main():
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     text = text.replace("assets/contributors.svg", "assets/contributors-v2.svg")
-    text = replace_between(text, "<!-- STATS:START -->", "<!-- STATS:END -->", stats_md)
+    text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->\n?", "", text, flags=re.S)
     text = replace_between(text, "<!-- LYRICS:START -->", "<!-- LYRICS:END -->", lyrics_md)
     readme.write_text(text, encoding="utf-8")
     print(f"歌词 {len(files)} 首，发行版 {len(releases)} 个，"
