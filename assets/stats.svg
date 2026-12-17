@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-label="实时贡献统计">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="144" viewBox="0 0 900 144" role="img" aria-label="实时贡献统计">
 <style>
 .bg{fill:#111827}.bar{fill:#38bdf8;animation:slide 2.6s ease-in-out infinite}
 .title{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}
@@ -6,6 +6,6 @@
 @keyframes slide{0%,100%{opacity:.45}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect class="bg" width="900" height="180" rx="20"/><rect class="bar" x="0" y="0" width="10" height="180" rx="5"/>
-<text class="title" x="50" y="46">实时贡献统计</text><text class="line" x="50" y="78">歌词总数：2 首　·　发行版：2 个　·　贡献者：1 人</text><text class="line" x="50" y="114">总贡献值：10 分（每首歌词 10 分）</text><text class="line" x="50" y="150">最近更新：情蛊 - 白翎 &amp; 朱强（内嵌TTML）</text>
+<rect class="bg" width="900" height="144" rx="20"/><rect class="bar" x="0" y="0" width="10" height="144" rx="5"/>
+<text class="title" x="50" y="46">实时贡献统计</text><text class="line" x="50" y="78">歌词总数：1 首　·　发行版：1 个　·　贡献者：1 人</text><text class="line" x="50" y="114">总贡献值：10 分（每首歌词 10 分）</text>
 </svg>

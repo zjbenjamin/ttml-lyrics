@@ -175,6 +175,65 @@ def contributors_svg(per_user):
 '''
 
 
+def recent_uploads(files, releases, limit=5):
+    """最近上传：每首歌词首次合入时间（git log --diff-filter=A）+ 贡献者。
+
+    贡献者优先发行版说明「贡献者：@xxx」，其次 git 提交作者，最后仓库主。
+    本地无 git 历史时用文件修改时间兜底。按时间倒序取前 limit 首。
+    """
+    authors = git_authors(files)
+    rel_user = {}
+    for rel in releases:
+        m = re.search(r"贡献者[:：]\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
+        if m:
+            rel_user[rel.get("name") or ""] = m.group(1)
+    rows = []
+    for f in files:
+        date = ""
+        try:
+            date = subprocess.check_output(
+                ["git", "log", "--diff-filter=A", "--format=%cs", "--",
+                 str(f.relative_to(ROOT))],
+                cwd=ROOT, text=True, timeout=15).strip().splitlines()[-1]
+        except Exception:
+            pass
+        if not date:
+            import datetime
+            date = datetime.date.fromtimestamp(f.stat().st_mtime).isoformat()
+        user = (next((u for name, u in rel_user.items()
+                      if f.stem in name or f.stem.split("（")[0].strip() in name), None)
+                or authors.get(f.name) or REPO.split("/")[0])
+        rows.append((date, f.stem, user))
+    rows.sort(reverse=True)
+    return rows[:limit]
+
+
+def recent_svg(rows):
+    """最近上传卡：歌名 · 贡献者 · 日期，动态呼吸点，reduced-motion 关闭。"""
+    if rows:
+        lines = [f"{stem}　·　@{user}　·　{date}" for date, stem, user in rows]
+    else:
+        lines = ["暂无歌词，期待第一首贡献。"]
+    h = 78 + len(lines) * 36
+    texts = "".join(
+        f'<text class="line" x="50" y="{78 + i * 36}">{escape(l)}</text>'
+        for i, l in enumerate(lines))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="最近上传">
+<style>
+.bg{{fill:#111827}}.bar{{fill:#facc15;animation:slide 2.6s ease-in-out infinite}}
+.title{{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}}
+.line{{font:400 21px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#e5e7eb}}
+.dot{{fill:#facc15;animation:slide 1.8s ease-in-out infinite}}
+@keyframes slide{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+</style>
+<rect class="bg" width="900" height="{h}" rx="20"/><rect class="bar" x="0" y="0" width="10" height="{h}" rx="5"/>
+<circle class="dot" cx="250" cy="36" r="7"/>
+<text class="title" x="50" y="46">最近上传</text>{texts}
+</svg>
+'''
+
+
 def thanks_svg(per_user=None):
     # 鸣谢卡不重复列贡献者（贡献者只在头像墙出现）
     return card("鸣谢贡献者", [
@@ -193,14 +252,14 @@ def replace_between(text, start, end, body):
 def main():
     files, releases, per_user = collect()
     total_points = sum(per_user.values()) * POINTS_PER_SONG
-    latest = files[-1].stem if files else "暂无"
-    top = sorted(per_user.items(), key=lambda kv: -kv[1])
 
+    # 最近上传单独一张 recent.svg 卡（歌名/贡献者/日期），stats 不再重复列
     (ROOT / "assets/stats.svg").write_text(card("实时贡献统计", [
         f"歌词总数：{len(files)} 首　·　发行版：{len(releases)} 个　·　贡献者：{len(per_user)} 人",
         f"总贡献值：{total_points} 分（每首歌词 {POINTS_PER_SONG} 分）",
-        f"最近更新：{latest}",
-    ]), encoding="utf-8")
+    ], h=144), encoding="utf-8")
+    (ROOT / "assets/recent.svg").write_text(
+        recent_svg(recent_uploads(files, releases)), encoding="utf-8")
     (ROOT / "assets/thanks.svg").write_text(thanks_svg(per_user), encoding="utf-8")
     (ROOT / "assets/contributors-v2.svg").write_text(
         contributors_svg(per_user), encoding="utf-8")
@@ -248,6 +307,15 @@ def main():
         r'<a\s[^>]*>\s*(<img\s[^>]*src="assets/[^"]+\.svg"[^>]*>)\s*</a>',
         r"\1", text)
     text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->\n?", "", text, flags=re.S)
+    # 最近上传卡放实时贡献板块（头像墙下方）；README 缺失时自动补回防回退，
+    # 本地 SVG 不可点击，上面的剥离规则同样覆盖它。
+    if "assets/recent.svg" not in text:
+        recent_block = ('\n<p align="center">\n'
+                        '  <img src="assets/recent.svg" alt="最近上传" width="900">\n'
+                        '</p>\n')
+        anchor = '<img src="assets/contributors-v2.svg" alt="贡献者头像墙" width="900">\n</p>'
+        if anchor in text:
+            text = text.replace(anchor, anchor + "\n" + recent_block, 1)
     text = replace_between(text, "<!-- LYRICS:START -->", "<!-- LYRICS:END -->", lyrics_md)
     readme.write_text(text, encoding="utf-8")
     print(f"歌词 {len(files)} 首，发行版 {len(releases)} 个，"
