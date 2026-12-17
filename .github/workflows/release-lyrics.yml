@@ -1,5 +1,11 @@
 name: 歌词自动发行版
 
+# 每首新歌词合入 main 后自动发布发行版，附件即 .ttml 文件，
+# 发行描述详细注明歌名、贡献者、来源与下载说明。
+# 防重复：工具一键贡献会自己建发行版，工作流建版前先查已有发行版，
+# 同歌名 / 同仓库文件名已有发行版（含附件）则跳过，不再建第二个。
+# 防无附件：先建草稿、上传附件、校验 assets 非空后才发布；
+# 上传或校验失败删草稿并报错，绝不发布无附件的发行版。
 on:
   push:
     branches: [main]
@@ -8,44 +14,264 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-lyrics
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
-      - name: 为新增歌词建发行版
+          fetch-depth: 0
+      - name: 为新增歌词建发行版（查重后建，附件校验后发布）
         env:
           GH_TOKEN: ${{ github.token }}
           ACTOR: ${{ github.actor }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
-          files=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- '*.ttml' || true)
-          if [ -z "$files" ]; then echo "无新增歌词"; exit 0; fi
-          echo "$files" | while IFS= read -r f; do
-            name=$(basename "$f" .ttml)
-            size=$(stat -c%s "$f")
-            tag="lyrics-$(date +%Y%m%d%H%M%S)-$(echo "$name" | md5sum | cut -c1-6)"
-            notes=$(cat <<EOF
-          ## 🎵 $name
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import unicodedata
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          REPO = os.environ.get("GITHUB_REPOSITORY", "zjbenjamin/ttml-lyrics")
+          TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
+          ACTOR = os.environ.get("ACTOR", "")
+
+
+          def api(path, method="GET", payload=None, data=None, host="api.github.com"):
+              req = urllib.request.Request(
+                  f"https://{host}{path}",
+                  method=method,
+                  data=data if data is not None else (
+                      json.dumps(payload).encode() if payload is not None else None),
+                  headers={"Accept": "application/vnd.github+json",
+                           "Authorization": f"Bearer {TOKEN}",
+                           "Content-Type": "application/octet-stream" if data is not None
+                           else "application/json"},
+              )
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  body = r.read()
+                  return json.loads(body) if body else {}
+
+
+          def normalize(s):
+              s = unicodedata.normalize("NFKC", s or "").lower()
+              return "".join(ch for ch in s if ch.isalnum())
+
+
+          def stem_clean(stem):
+              # 去「（内嵌TTML）」等括号后缀，与工具建的发行版标题对齐
+              return re.sub(r"[（(][^）)]*[）)]\s*$", "", stem).strip()
+
+
+          def slugify(stem):
+              # tag 用歌名 slug，不用时间戳/随机数；纯中文名转不出 ASCII 时
+              # 用歌名哈希做确定性 slug（同一首歌永远同一个 tag）
+              ascii_part = unicodedata.normalize("NFKD", stem).encode(
+                  "ascii", "ignore").decode().lower()
+              slug = re.sub(r"[^a-z0-9]+", "-", ascii_part).strip("-")
+              if len(slug) < 2:
+                  slug = "lyrics-" + hashlib.sha1(stem.encode()).hexdigest()[:8]
+              return slug
+
+
+          def list_releases():
+              releases, page = [], 1
+              while True:
+                  batch = api(f"/repos/{REPO}/releases?per_page=100&page={page}")
+                  releases.extend(batch)
+                  if len(batch) < 100:
+                      return releases
+                  page += 1
+
+
+          def ttml_assets(release):
+              return [a for a in release.get("assets") or []
+                      if (a.get("name") or "").lower().endswith(".ttml")
+                      and (a.get("size") or 0) > 0]
+
+
+          def find_matches(releases, path):
+              """同歌名 / 同仓库文件名的已有发行版（工具已建的也认）。"""
+              base = Path(path).name
+              stem = stem_clean(Path(path).stem)
+              song = re.split(r"\s*[-–—]\s*", stem, maxsplit=1)[0]
+              matches = []
+              for rel in releases:
+                  title = rel.get("name") or ""
+                  body = rel.get("body") or ""
+                  labels = [(a.get("label") or "") for a in rel.get("assets") or []]
+                  names = [(a.get("name") or "") for a in rel.get("assets") or []]
+                  if (base in labels or base in names
+                          or base in body or path in body
+                          or (normalize(stem_clean(title))
+                              and normalize(stem_clean(title))
+                              in (normalize(stem), normalize(song)))):
+                      matches.append(rel)
+              return matches
+
+
+          def upload_asset(release_id, path):
+              base = Path(path).name
+              # 附件名用 ASCII 安全名防 GitHub 净化，label 保留原中文文件名
+              safe = slugify(stem_clean(Path(path).stem)) + ".ttml"
+              query = urllib.parse.urlencode({"name": safe, "label": base})
+              return api(f"/repos/{REPO}/releases/{release_id}/assets?{query}",
+                         method="POST", data=Path(path).read_bytes(),
+                         host="uploads.github.com")
+
+
+          def verify_assets(release_id):
+              assets = api(f"/repos/{REPO}/releases/{release_id}/assets")
+              good = [a for a in assets
+                      if (a.get("name") or "").lower().endswith(".ttml")
+                      and (a.get("size") or 0) > 0
+                      and a.get("state") == "uploaded"]
+              return good
+
+
+          def delete_release(release):
+              try:
+                  api(f"/repos/{REPO}/releases/{release['id']}", method="DELETE")
+              except Exception as e:
+                  print(f"删草稿发行版失败：{e}", file=sys.stderr)
+              tag = release.get("tag_name")
+              if tag:
+                  try:
+                      api(f"/repos/{REPO}/git/refs/tags/{urllib.parse.quote(tag, safe='')}",
+                          method="DELETE")
+                  except Exception:
+                      pass  # tag 可能已被占用/不存在，不掩盖主错误
+
+
+          def notes_for(path):
+              name = stem_clean(Path(path).stem)
+              size = Path(path).stat().st_size
+              blob = f"https://github.com/{REPO}/blob/main/{urllib.parse.quote(path)}"
+              return f"""## 🎵 {name}
 
           ### 歌词来源
-          - 贡献者：@$ACTOR
-          - 贡献者头像：<img src="https://github.com/$ACTOR.png?size=64" width="36" height="36" alt="@$ACTOR">
+          - 贡献者：@{ACTOR}
+          - 贡献者头像：<img src="https://github.com/{ACTOR}.png?size=64" width="36" height="36" alt="@{ACTOR}">
           - 来源：由 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献
-          - 仓库文件：[`$f`](https://github.com/${{ github.repository }}/blob/main/$f)
+          - 仓库文件：[`{path}`]({blob})
 
           ### 文件信息
-          - 文件名：`$(basename "$f")`
+          - 文件名：`{Path(path).name}`
           - 格式：TTML（逐字时间轴，含注音/翻译以文件实际内容为准）
-          - 大小：$size 字节
+          - 大小：{size} 字节
 
           ### 下载说明
-          点下方附件 `$(basename "$f")` 即可直接下载歌词文件，导入支持 TTML 的播放器（如光锥音乐）使用。
+          点下方附件 `{Path(path).name}` 即可直接下载歌词文件，导入支持 TTML 的播放器（如光锥音乐）使用。
 
           ### 鸣谢
-          感谢 @$ACTOR 的贡献。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
-          EOF
-          )
-            gh release create "$tag" "$f#$(basename "$f")" --title "$name" --notes "$notes"
-          done
+          感谢 @{ACTOR} 的贡献。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
+          """
+
+
+          def process(path):
+              stem = stem_clean(Path(path).stem)
+              matches = find_matches(list_releases(), path)
+              with_asset = [r for r in matches if ttml_assets(r)]
+              if with_asset:
+                  rel = with_asset[0]
+                  if rel.get("draft"):
+                      api(f"/repos/{REPO}/releases/{rel['id']}",
+                          method="PATCH", payload={"draft": False})
+                      print(f"已有草稿发行版 {rel['tag_name']} 附件齐全，已发布，跳过新建")
+                  else:
+                      print(f"已有发行版 {rel['tag_name']}（{rel.get('name')}），跳过不重复建")
+                  return
+              if matches:
+                  # 已有同名发行版但无附件：补传附件修复，不再建第二个
+                  rel = matches[0]
+                  print(f"已有发行版 {rel['tag_name']} 无附件，补传附件修复")
+                  upload_asset(rel["id"], path)
+                  if not verify_assets(rel["id"]):
+                      raise RuntimeError(f"发行版 {rel['tag_name']} 补传后仍无附件")
+                  if rel.get("draft"):
+                      api(f"/repos/{REPO}/releases/{rel['id']}",
+                          method="PATCH", payload={"draft": False})
+                  print(f"已修复发行版 {rel['tag_name']} 附件")
+                  return
+              base_tag = slugify(stem)
+              release = None
+              for i in range(1, 6):
+                  tag = base_tag if i == 1 else f"{base_tag}-{i}"
+                  try:
+                      release = api(f"/repos/{REPO}/releases", method="POST", payload={
+                          "tag_name": tag, "name": stem,
+                          "body": notes_for(path), "draft": True})
+                      break
+                  except urllib.error.HTTPError as e:
+                      if e.code != 422:
+                          raise
+                      # tag 已被占用：可能工具刚建好同歌发行版，复查后跳过
+                      if find_matches(list_releases(), path):
+                          print(f"tag {tag} 已占用且已有同歌发行版，跳过")
+                          return
+                      print(f"tag {tag} 已被其他发行版占用，换下一个")
+              if release is None:
+                  raise RuntimeError(f"为「{stem}」建发行版失败：tag 多次冲突")
+              try:
+                  upload_asset(release["id"], path)
+                  if not verify_assets(release["id"]):
+                      raise RuntimeError("附件上传后校验为空")
+              except Exception as e:
+                  delete_release(release)
+                  raise RuntimeError(f"发行版 {release['tag_name']} 附件失败已删草稿：{e}")
+              api(f"/repos/{REPO}/releases/{release['id']}",
+                  method="PATCH", payload={"draft": False})
+              print(f"已发布发行版 {release['tag_name']}，附件校验通过")
+
+
+          def added_files():
+              before = os.environ.get("BEFORE", "")
+              after = os.environ.get("AFTER", "HEAD")
+              if not before or set(before) == {"0"}:
+                  before = "HEAD^"
+              out = subprocess.run(
+                  ["git", "diff", "--name-only", "--diff-filter=A",
+                   before, after, "--", "*.ttml"],
+                  capture_output=True, text=True)
+              if out.returncode != 0:
+                  out = subprocess.run(
+                      ["git", "diff", "--name-only", "--diff-filter=A",
+                       "HEAD^", "HEAD", "--", "*.ttml"],
+                      capture_output=True, text=True)
+              return [line for line in out.stdout.splitlines() if line.strip()]
+
+
+          def main():
+              if not TOKEN:
+                  print("无 GH_TOKEN，无法建发行版", file=sys.stderr)
+                  return 1
+              files = added_files()
+              if not files:
+                  print("无新增歌词")
+                  return 0
+              failed = []
+              for f in files:
+                  try:
+                      process(f)
+                  except Exception as e:
+                      print(f"处理 {f} 失败：{e}", file=sys.stderr)
+                      failed.append(f)
+              return 1 if failed else 0
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY
