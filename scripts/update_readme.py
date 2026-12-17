@@ -290,14 +290,18 @@ def main():
         # 只留一个下载按钮：优先发行版附件直链（真下载落文件）；
         # raw 直链返回 text/plain，手机点开是文本预览，只在无发行版时
         # 兜底并明确标注「预览」，不冒充下载。
+        # 预览歌词：跳工具页 ?preview=<文件名> 自动歌词板预览（只读）
+        preview_url = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview="
+                       + quote(f.name))
+        preview_btn = (
+            f'<a href="{escape(preview_url, quote=True)}"><img alt="预览歌词" '
+            f'src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a>')
         if asset_url:
-            buttons = (
+            buttons = preview_btn + " " + (
                 f'<a href="{escape(asset_url, quote=True)}"><img alt="下载文件" '
                 f'src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a>')
         else:
-            buttons = (
-                f'<a href="{raw}"><img alt="预览文件" '
-                f'src="https://img.shields.io/badge/预览文件-.ttml-94a3b8?style=flat-square"></a>')
+            buttons = preview_btn
         return f'<p><strong>{escape(f.stem)}</strong><br>{buttons}</p>'
     lyrics_md = "\n".join([lyric_row(f) for f in files] or ["<p>暂无歌词，期待第一首贡献。</p>"])
 
