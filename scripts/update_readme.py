@@ -228,19 +228,12 @@ def main():
         f"最近更新：{latest}",
     ]), encoding="utf-8")
     (ROOT / "assets/thanks.svg").write_text(thanks_svg(per_user), encoding="utf-8")
-    (ROOT / "assets/contributors.svg").write_text(
+    (ROOT / "assets/contributors-v2.svg").write_text(
         contributors_svg(per_user), encoding="utf-8")
 
-    stats_md = "\n".join([
-        f"| 歌词总数 | 发行版 | 贡献者 | 总贡献值 |",
-        f"|---|---|---|---|",
-        f"| {len(files)} 首 | {len(releases)} 个 | {len(per_user)} 人 | {total_points} 分 |",
-        "",
-        "| 贡献者 | 头像 | 贡献数量 | 贡献值 |",
-        "|---|---|---|---|",
-        *[f"| <a href=\"https://github.com/{u}\">@{u}</a> | <img src=\"https://github.com/{u}.png?size=64\" width=\"36\" height=\"36\" alt=\"@{u}\"> | {n} 首 | {n * POINTS_PER_SONG} 分 |"
-          for u, n in top],
-    ])
+    # 合并板块：统计数字一行 + 上方统计卡 + 下方头像墙（每人头像/名字/数量/贡献值），不再生成表格
+    stats_md = (f"<p align=\"center\"><strong>{len(files)} 首歌词 · {len(releases)} 个发行版 · "
+                f"{len(per_user)} 位贡献者 · 总贡献值 {total_points} 分</strong></p>")
     def lyric_row(f):
         rel = f.relative_to(ROOT).as_posix()
         raw = f"https://raw.githubusercontent.com/{REPO}/main/{quote(rel)}"
@@ -258,6 +251,7 @@ def main():
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
+    text = text.replace("assets/contributors.svg", "assets/contributors-v2.svg")
     text = replace_between(text, "<!-- STATS:START -->", "<!-- STATS:END -->", stats_md)
     text = replace_between(text, "<!-- LYRICS:START -->", "<!-- LYRICS:END -->", lyrics_md)
     readme.write_text(text, encoding="utf-8")

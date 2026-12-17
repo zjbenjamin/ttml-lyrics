@@ -9,27 +9,21 @@
 
 这里收录大家用 <a href="https://zjbenjamin.github.io/ttml-xiu-gai/">TTML 修改</a> 做好的逐字歌词：带注音、带翻译、时间轴对齐。每首歌词进仓库后自动发布为发行版，附件就是 `.ttml` 文件，点开直接下载，说明里注明贡献者来源。
 
+## 实时贡献
+
 <p align="center">
   <img src="assets/stats.svg" alt="实时贡献统计" width="900">
 </p>
 
-## 实时贡献
-
 <!-- STATS:START -->
-| 歌词总数 | 发行版 | 贡献者 | 总贡献值 |
-|---|---|---|---|
-| 1 首 | 1 个 | 1 人 | 10 分 |
-
-| 贡献者 | 头像 | 贡献数量 | 贡献值 |
-|---|---|---|---|
-| <a href="https://github.com/zjbenjamin">@zjbenjamin</a> | <img src="https://github.com/zjbenjamin.png?size=64" width="36" height="36" alt="@zjbenjamin"> | 1 首 | 10 分 |
+<p align="center"><strong>1 首歌词 · 1 个发行版 · 1 位贡献者 · 总贡献值 10 分</strong></p>
 <!-- STATS:END -->
 
-贡献值规则：每首歌词 10 分，同一人多首累加。统计由脚本在每次贡献后自动更新。
-
 <p align="center">
-  <img src="assets/contributors.svg" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg" alt="贡献者头像墙" width="900">
 </p>
+
+贡献值规则：每首歌词 10 分，同一人多首累加。统计与头像墙由脚本在每次贡献后自动更新。
 
 ## 歌词列表
 
