@@ -1,0 +1,16 @@
+name: 歌词查重
+on:
+  push:
+    paths: ['**.ttml']
+  pull_request:
+    paths: ['**.ttml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dedupe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 查重（同文件名 / 同歌名+艺人 / 内容相同）
+        run: python3 scripts/dedupe_check.py
