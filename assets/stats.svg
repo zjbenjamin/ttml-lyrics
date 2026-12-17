@@ -7,5 +7,5 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect class="bg" width="900" height="144" rx="20"/><rect class="bar" x="0" y="0" width="10" height="144" rx="5"/>
-<text class="title" x="50" y="46">实时贡献统计</text><text class="line" x="50" y="78">歌词总数：2 首　·　发行版：3 个　·　贡献者：1 人</text><text class="line" x="50" y="114">总贡献值：10 分（每首歌词 10 分）</text>
+<text class="title" x="50" y="46">实时贡献统计</text><text class="line" x="50" y="78">歌词总数：2 首　·　发行版：2 个　·　贡献者：1 人</text><text class="line" x="50" y="114">总贡献值：10 分（每首歌词 10 分）</text>
 </svg>
