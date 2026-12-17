@@ -8,10 +8,12 @@
   发行版数量、发行版说明里的「贡献者：@xxx」、仓库贡献者
 
 贡献值规则：每首歌词 10 分；同一人多首累加。
-头像：https://github.com/<用户名>.png?size=128
+头像：下载 https://github.com/<用户名>.png?size=96 转 base64 内嵌进 SVG
+（GitHub 渲染 SVG 时禁止加载外部图片，外链头像会失踪）；下载失败用首字母占位圆。
 
 用法：在仓库根目录运行  python3 scripts/update_readme.py
 """
+import base64
 import json
 import os
 import re
@@ -81,6 +83,56 @@ def collect():
     return files, releases, per_user
 
 
+_avatar_cache = {}
+
+
+def avatar_data_uri(user):
+    """下载 96px 头像转 base64 data URI 内嵌；失败返回 None（用首字母占位）。"""
+    if user in _avatar_cache:
+        return _avatar_cache[user]
+    uri = None
+    try:
+        req = urllib.request.Request(
+            f"https://github.com/{quote(user)}.png?size=96",
+            headers={"User-Agent": "ttml-lyrics-readme-updater"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = r.read(512 * 1024)
+            ctype = (r.headers.get_content_type() or "").lower()
+        if data and ctype.startswith("image/"):
+            # 有 PIL 时压成 JPEG 控制体积，没有就原样内嵌
+            try:
+                import io
+                from PIL import Image
+                im = Image.open(io.BytesIO(data)).convert("RGB")
+                im.thumbnail((96, 96))
+                buf = io.BytesIO()
+                im.save(buf, "JPEG", quality=82)
+                data, ctype = buf.getvalue(), "image/jpeg"
+            except Exception:
+                pass
+            uri = f"data:{ctype};base64," + base64.b64encode(data).decode()
+    except Exception as e:
+        print(f"头像下载失败 @{user}，用首字母占位：{e}", file=sys.stderr)
+    _avatar_cache[user] = uri
+    return uri
+
+
+def avatar_svg(user, cx, cy, r, clip_id):
+    """圆形头像 SVG 片段：内嵌图片或首字母占位圆，外加金色描边。"""
+    uri = avatar_data_uri(user)
+    if uri:
+        body = (f'<clipPath id="{clip_id}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
+                f'<image href="{uri}" x="{cx - r}" y="{cy - r}" width="{2 * r}" '
+                f'height="{2 * r}" clip-path="url(#{clip_id})"/>')
+    else:
+        initial = escape((user[:1] or "?").upper())
+        body = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#1e3a5f"/>'
+                f'<text x="{cx}" y="{cy + r * 0.36:.0f}" text-anchor="middle" '
+                f'font-size="{r:.0f}" font-weight="700" fill="#93c5fd" '
+                f'font-family="system-ui,sans-serif">{initial}</text>')
+    return body + f'<circle class="ring" cx="{cx}" cy="{cy}" r="{r + 2}"/>'
+
+
 def card(title, lines, h=180):
     texts = "".join(
         f'<text class="line" x="50" y="{78 + i * 36}">{escape(l)}</text>'
@@ -105,9 +157,7 @@ def contributors_svg(per_user):
     parts = []
     for i, (user, n) in enumerate(rows):
         cy = 118 + i * 86
-        parts.append(f'''<clipPath id="a{i}"><circle cx="105" cy="{cy}" r="34"/></clipPath>
-<image href="https://github.com/{user}.png?size=128" x="71" y="{cy - 34}" width="68" height="68" clip-path="url(#a{i})"/>
-<circle class="ring" cx="105" cy="{cy}" r="36"/>
+        parts.append(f'''{avatar_svg(user, 105, cy, 34, f"a{i}")}
 <text class="name" x="160" y="{cy - 6}">@{escape(user)}</text>
 <text class="meta" x="160" y="{cy + 22}">贡献 {n} 首 · 贡献值 {n * POINTS_PER_SONG} 分</text>''')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="贡献者头像墙">
@@ -121,6 +171,40 @@ def contributors_svg(per_user):
 <rect class="bg" width="900" height="{h}" rx="20"/>
 <text class="title" x="50" y="46">贡献者头像墙</text>
 {chr(10).join(parts)}
+</svg>
+'''
+
+
+def thanks_svg(per_user):
+    top = sorted(per_user.items(), key=lambda kv: -kv[1])[:3]
+    h = 180
+    if top:
+        # 前三贡献者头像 + 名字一行排开
+        cells = []
+        x = 50
+        for i, (user, n) in enumerate(top):
+            cells.append(avatar_svg(user, x + 22, 112, 22, f"t{i}"))
+            label = f"@{user} · 贡献 {n} 首 · {n * POINTS_PER_SONG} 分"
+            cells.append(f'<text class="line" x="{x + 56}" y="120">{escape(label)}</text>')
+            x += 56 + 13 * len(label) + 36
+        middle = "".join(cells)
+    else:
+        middle = '<text class="line" x="50" y="120">期待第一位贡献者</text>'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="鸣谢贡献者">
+<style>
+.bg{{fill:#111827}}.bar{{fill:#38bdf8;animation:slide 2.6s ease-in-out infinite}}
+.title{{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}}
+.line{{font:400 21px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#e5e7eb}}
+.ring{{fill:none;stroke:#facc15;stroke-width:3;animation:pulse 2.6s ease-in-out infinite}}
+@keyframes slide{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
+@keyframes pulse{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+</style>
+<rect class="bg" width="900" height="{h}" rx="20"/><rect class="bar" x="0" y="0" width="10" height="{h}" rx="5"/>
+<text class="title" x="50" y="46">鸣谢贡献者</text>
+<text class="line" x="50" y="78">感谢每一位把歌词做细、把注音对准的人。</text>
+{middle}
+<text class="line" x="50" y="158">你的名字也会出现在这里。</text>
 </svg>
 '''
 
@@ -143,11 +227,7 @@ def main():
         f"总贡献值：{total_points} 分（每首歌词 {POINTS_PER_SONG} 分）",
         f"最近更新：{latest}",
     ]), encoding="utf-8")
-    (ROOT / "assets/thanks.svg").write_text(card("鸣谢贡献者", [
-        "感谢每一位把歌词做细、把注音对准的人。",
-        "　·　".join(f"@{u} 贡献 {n} 首" for u, n in top[:3]) or "期待第一位贡献者",
-        "你的名字也会出现在这里。",
-    ]), encoding="utf-8")
+    (ROOT / "assets/thanks.svg").write_text(thanks_svg(per_user), encoding="utf-8")
     (ROOT / "assets/contributors.svg").write_text(
         contributors_svg(per_user), encoding="utf-8")
 
