@@ -14,6 +14,7 @@
 用法：在仓库根目录运行  python3 scripts/update_readme.py
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -72,7 +73,7 @@ def collect():
             print(f"发行版读取失败，跳过：{e}", file=sys.stderr)
     # 发行版说明解析贡献者（每发行版记 1 首）
     for rel in releases:
-        m = re.search(r"贡献者[:：]\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
+        m = re.search(r"贡献者[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
         if m:
             per_user[m.group(1)] += 1
     if not per_user:  # 兜底：git 作者
@@ -184,28 +185,32 @@ def recent_uploads(files, releases, limit=5):
     authors = git_authors(files)
     rel_user = {}
     for rel in releases:
-        m = re.search(r"贡献者[:：]\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
+        m = re.search(r"贡献者[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
         if m:
             rel_user[rel.get("name") or ""] = m.group(1)
     rows = []
     for f in files:
-        date = ""
+        # 排序用提交时间戳 %ct（同日多首也能分先后），显示仍用 %cs 日期
+        ts, date = 0, ""
         try:
-            date = subprocess.check_output(
-                ["git", "log", "--diff-filter=A", "--format=%cs", "--",
+            line = subprocess.check_output(
+                ["git", "log", "--diff-filter=A", "--format=%ct %cs", "--",
                  str(f.relative_to(ROOT))],
                 cwd=ROOT, text=True, timeout=15).strip().splitlines()[-1]
+            ts_s, date = line.split(None, 1)
+            ts = int(ts_s)
         except Exception:
             pass
         if not date:
             import datetime
-            date = datetime.date.fromtimestamp(f.stat().st_mtime).isoformat()
+            ts = int(f.stat().st_mtime)
+            date = datetime.date.fromtimestamp(ts).isoformat()
         user = (next((u for name, u in rel_user.items()
                       if f.stem in name or f.stem.split("（")[0].strip() in name), None)
                 or authors.get(f.name) or REPO.split("/")[0])
-        rows.append((date, f.stem, user))
-    rows.sort(reverse=True)
-    return rows[:limit]
+        rows.append((ts, date, f.stem, user))
+    rows.sort(key=lambda r: (r[0], r[2]), reverse=True)
+    return [(date, stem, user) for _ts, date, stem, user in rows[:limit]]
 
 
 def recent_svg(rows):
@@ -312,7 +317,7 @@ def main():
     # （横幅/统计卡/头像墙/鸣谢卡/标题胶囊）一律不可点击：
     # 去掉外层 <a> 链接，只留 <img>，自动更新不回退。
     text = re.sub(
-        r'<a\s[^>]*>\s*(<img\s[^>]*src="assets/[^"]+\.svg"[^>]*>)\s*</a>',
+        r'<a\s[^>]*>\s*(<img\s[^>]*src="assets/[^"]+\.svg(?:\?v=[^"]*)?"[^>]*>)\s*</a>',
         r"\1", text)
     text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->\n?", "", text, flags=re.S)
     # 最近上传卡放实时贡献板块（头像墙下方）；README 缺失时自动补回防回退，
@@ -321,9 +326,20 @@ def main():
         recent_block = ('\n<p align="center">\n'
                         '  <img src="assets/recent.svg" alt="最近上传" width="900">\n'
                         '</p>\n')
-        anchor = '<img src="assets/contributors-v2.svg" alt="贡献者头像墙" width="900">\n</p>'
-        if anchor in text:
-            text = text.replace(anchor, anchor + "\n" + recent_block, 1)
+        m = re.search(
+            r'<img src="assets/contributors-v2\.svg(?:\?v=[^"]*)?" '
+            r'alt="贡献者头像墙" width="900">\n</p>', text)
+        if m:
+            text = text[:m.end()] + "\n" + recent_block + text[m.end():]
+    # 动态 SVG 引用加 ?v=<内容哈希> 绕 GitHub 图片缓存（camo）：
+    # 内容一变 URL 就变，README 立刻显示新卡，不等缓存过期。
+    for name in ("stats", "recent", "contributors-v2", "thanks"):
+        svg_path = ROOT / f"assets/{name}.svg"
+        if not svg_path.exists():
+            continue
+        ver = hashlib.sha256(svg_path.read_bytes()).hexdigest()[:8]
+        text = re.sub(rf'src="assets/{re.escape(name)}\.svg(?:\?v=[^"]*)?"',
+                      f'src="assets/{name}.svg?v={ver}"', text)
     text = replace_between(text, "<!-- LYRICS:START -->", "<!-- LYRICS:END -->", lyrics_md)
     readme.write_text(text, encoding="utf-8")
     print(f"歌词 {len(files)} 首，发行版 {len(releases)} 个，"
