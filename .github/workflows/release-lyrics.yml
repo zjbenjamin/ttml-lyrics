@@ -47,5 +47,5 @@ jobs:
           感谢 @$ACTOR 的贡献。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
           EOF
           )
-            gh release create "$tag" "$f" --title "$name" --notes "$notes"
+            gh release create "$tag" "$f#$(basename "$f")" --title "$name" --notes "$notes"
           done
