@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=7d7335fa" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=24d1861d" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=bd696a67" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=c9c115b0" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=a7048930" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=cb9d40e7" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=a3ca5426" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -48,6 +48,7 @@
 <p><strong>再会 - Vaundy</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E5%86%8D%E4%BC%9A-20261218/vaundy.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>情蛊 - 白翎 &amp; 朱强（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%83%85%E8%9B%8A%20-%20%E7%99%BD%E7%BF%8E%20%26%20%E6%9C%B1%E5%BC%BA%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/qinggu-20261217/-.TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>打上花火 - DAOKO &amp; 米津玄師</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB%20-%20DAOKO%20%26%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB-20261217/lyrics.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
+<p><strong>春が灯り - When Spring Glows - 米津玄師</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A%20-%20When%20Spring%20Glows%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A-20261218/when-spring-glows.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>神のまにまに (神的随波逐流) - 初音未来 GUMI 镜音铃</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB-%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81-20261218/GUMI.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <!-- LYRICS:END -->
 
