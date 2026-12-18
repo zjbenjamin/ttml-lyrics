@@ -55,6 +55,4 @@
 1. 打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，补好注音和翻译，登录 GitHub 后点「一键贡献」。
 2. 合并后自动生成发行版并注明来源，你的名字会进上面的头像墙。
 
-
-
 <p align="center"><sub>歌词版权归原作者所有，本仓库只做歌词文本的整理与分享，如有侵权请联系删除。</sub></p>
