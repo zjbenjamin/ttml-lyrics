@@ -1,57 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="TTML 歌词仓库">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="332" viewBox="0 0 900 332" role="img" aria-label="TTML 歌词仓库">
 <style>
-.title{font:800 32px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#1f2328;letter-spacing:.5px}
-.sub{font:500 14px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#59636e;letter-spacing:1px}
+.title{font:800 32px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f5f7ff;letter-spacing:.5px}
+.sub{font:500 14px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#a7b0d8;letter-spacing:1px}
 .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.dot{fill:#2da44e;animation:pulse 1.8s ease-in-out infinite}
-.livering{fill:none;stroke:#2da44e;stroke-width:1.5;animation:livering 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
-.live{font:700 12px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#1a7f37;letter-spacing:2px}
-.tile{fill:#ffffff;stroke:#d0d7de}
-.accent{fill:#1a7f37}
-.cursor{fill:#1a7f37;animation:blink 1.1s steps(1) infinite}
+.dot{fill:#3ddc97;animation:pulse 1.8s ease-in-out infinite}
+.livering{fill:none;stroke:#3ddc97;stroke-width:1.5;animation:livering 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.live{font:700 12px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#3ddc97;letter-spacing:2px}
+.tile{fill:#161b36;stroke:#2e3768}
+.accent{fill:#ff5c7a}
+.cursor{fill:#ff5c7a;animation:blink 1.1s steps(1) infinite}
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes livering{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
-.eyebrow{font:600 15px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#1a7f37}
-.big{font:800 56px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#1f2328;letter-spacing:1px}
-.bsub{font:400 19px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#59636e}
-.pill{font:600 15px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#1f2328}
-.hash{font:700 15px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#1a7f37}
-.note{font-size:56px;fill:#1a7f37;animation:float 3.6s ease-in-out infinite}
-.eq{fill:#2da44e;opacity:.75;transform-box:fill-box;transform-origin:bottom;animation:eq 1.15s ease-in-out infinite alternate}
-.orbit{fill:none;stroke:#aceebb;stroke-width:1.4;stroke-dasharray:4 7;animation:spin 26s linear infinite;transform-box:fill-box;transform-origin:center}
+.eyebrow{font:600 15px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#3ddc97}
+.big{font:800 56px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f5f7ff;letter-spacing:1px}
+.bsub{font:400 19px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#a7b0d8}
+.pill{font:600 15px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f5f7ff}
+.hash{font:700 15px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#ff5c7a}
+.note{font-size:56px;fill:#ffffff;animation:float 3.6s ease-in-out infinite}
+.eq{fill:#ff5c7a;opacity:.85;transform-box:fill-box;transform-origin:bottom;animation:eq 1.15s ease-in-out infinite alternate}
+.orbit{fill:none;stroke:#aab8ff;stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:4 7;animation:spin 26s linear infinite;transform-box:fill-box;transform-origin:center}
+.roman{font:500 13px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#3ddc97;letter-spacing:2px}
+.lyric{font:800 23px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f5f7ff;letter-spacing:3px}
+.trans{font:400 13.5px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#a7b0d8}
+.sweep{animation:sweep 3.4s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes eq{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{0%{transform:translateX(-180px)}55%,100%{transform:translateX(640px)}}
 </style>
 <defs>
-<clipPath id="clip"><rect width="900" height="268" rx="16"/></clipPath>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0b1026"/><stop offset=".55" stop-color="#1a0f2e"/>
+<stop offset="1" stop-color="#2b0f1e"/></linearGradient>
+<radialGradient id="glowA"><stop offset="0" stop-color="#fa2c55" stop-opacity=".38"/>
+<stop offset="1" stop-color="#fa2c55" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB"><stop offset="0" stop-color="#56c8ff" stop-opacity=".30"/>
+<stop offset="1" stop-color="#56c8ff" stop-opacity="0"/></radialGradient>
+<clipPath id="clip"><rect width="900" height="332" rx="16"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
-<rect width="900" height="268" fill="#ffffff"/>
-<rect width="900" height="44" fill="#f6f8fa"/>
-<rect y="44" width="900" height="1" fill="#d0d7de"/>
-<rect y="45" width="44" height="223" fill="#f6f8fa"/>
-<rect x="44" y="45" width="1" height="223" fill="#eaeef2"/>
+<rect width="900" height="332" fill="url(#bg)"/>
+<circle cx="830" cy="-30" r="260" fill="url(#glowA)"/>
+<circle cx="40" cy="362" r="240" fill="url(#glowB)"/>
+<rect width="900" height="44" fill="#ffffff" fill-opacity=".05"/>
+<rect y="44" width="900" height="1" fill="#aab8ff" fill-opacity=".22"/>
 </g>
 <circle cx="26" cy="22" r="6" fill="#ff5f57"/><circle cx="46" cy="22" r="6" fill="#febc2e"/><circle cx="66" cy="22" r="6" fill="#28c840"/>
-<text x="88" y="27" font-family="ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-size="13.5" fill="#59636e">ttml-lyrics/README.md</text>
-<style>.ln{font:400 12px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#b6bfc9}</style>
-<text class="ln" x="26" y="86" text-anchor="end">1</text><text class="ln" x="26" y="120" text-anchor="end">2</text><text class="ln" x="26" y="154" text-anchor="end">3</text><text class="ln" x="26" y="188" text-anchor="end">4</text><text class="ln" x="26" y="222" text-anchor="end">5</text>
-<rect width="898" height="266" x="1" y="1" rx="15" fill="none" stroke="#d0d7de"/>
-<text class="eyebrow rise" x="76" y="84">$ git clone ttml-lyrics &amp;&amp; sing</text>
-<text class="big rise" style="animation-delay:.08s" x="74" y="146">TTML 歌词仓库</text>
-<text class="bsub rise" style="animation-delay:.16s" x="76" y="184">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
-<rect class="cursor" x="446" y="164" width="10" height="22"/>
-<g class="rise" style="animation-delay:0.15s"><rect x="76" y="208" width="108" height="34" rx="17" fill="#f6f8fa" stroke="#d0d7de"/><text class="hash" x="92" y="230">#</text><text class="pill" x="110" y="230">逐字注音</text></g>
-<g class="rise" style="animation-delay:0.27s"><rect x="198" y="208" width="108" height="34" rx="17" fill="#f6f8fa" stroke="#d0d7de"/><text class="hash" x="214" y="230">#</text><text class="pill" x="232" y="230">歌词翻译</text></g>
-<g class="rise" style="animation-delay:0.39s"><rect x="320" y="208" width="125" height="34" rx="17" fill="#f6f8fa" stroke="#d0d7de"/><text class="hash" x="336" y="230">#</text><text class="pill" x="354" y="230">时间轴对齐</text></g>
-<g class="rise" style="animation-delay:0.51s"><rect x="459" y="208" width="108" height="34" rx="17" fill="#f6f8fa" stroke="#d0d7de"/><text class="hash" x="475" y="230">#</text><text class="pill" x="493" y="230">一键贡献</text></g>
-<circle cx="790" cy="118" r="54" fill="#dafbe1" stroke="#aceebb"/>
-<circle class="orbit" cx="790" cy="118" r="68"/>
-<text class="note" x="790" y="138" text-anchor="middle">♪</text>
-<rect class="eq" style="animation-delay:0.00s" x="748" y="208" width="9" height="20" rx="4.5"/><rect class="eq" style="animation-delay:0.14s" x="766" y="194" width="9" height="34" rx="4.5"/><rect class="eq" style="animation-delay:0.28s" x="784" y="184" width="9" height="44" rx="4.5"/><rect class="eq" style="animation-delay:0.42s" x="802" y="200" width="9" height="28" rx="4.5"/><rect class="eq" style="animation-delay:0.56s" x="820" y="188" width="9" height="40" rx="4.5"/><rect class="eq" style="animation-delay:0.70s" x="838" y="204" width="9" height="24" rx="4.5"/>
+<text x="88" y="27" font-family="ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-size="13.5" fill="#a7b0d8">ttml-lyrics/README.md</text>
+<rect width="897" height="329" x="1.5" y="1.5" rx="15" fill="none" stroke="#aab8ff" stroke-opacity=".5" stroke-width="1.6"/>
+<defs>
+<linearGradient id="noteGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fa2c55"/><stop offset="1" stop-color="#8250df"/></linearGradient>
+<linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+<stop offset=".5" stop-color="#ffffff" stop-opacity=".16"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<clipPath id="strip"><rect x="68" y="200" width="572" height="66" rx="14"/></clipPath>
+</defs>
+<text class="eyebrow rise" x="76" y="82">$ git clone ttml-lyrics &amp;&amp; sing</text>
+<text class="big rise" style="animation-delay:.08s" x="74" y="144">TTML 歌词仓库</text>
+<text class="bsub rise" style="animation-delay:.16s" x="76" y="180">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
+<rect class="cursor" x="446" y="160" width="10" height="22"/>
+<g class="rise" style="animation-delay:.24s">
+<rect x="68" y="200" width="572" height="66" rx="14" fill="#10142c" stroke="#2e3768"/>
+<g clip-path="url(#strip)"><rect class="sweep" x="68" y="200" width="180" height="66" fill="url(#sweepGrad)"/></g>
+<text class="roman" x="92" y="224">zhu zi zhu yin · shi jian zhou dui qi</text>
+<text class="lyric" x="92" y="250">逐字注音，时间轴对齐</text>
+<rect x="92" y="256" width="44" height="3" rx="1.5" fill="#ff5c7a"/>
+</g>
+<g class="rise" style="animation-delay:0.15s"><rect x="76" y="282" width="108" height="34" rx="17" fill="#161b36" stroke="#2e3768"/><text class="hash" x="92" y="304">#</text><text class="pill" x="110" y="304">逐字注音</text></g>
+<g class="rise" style="animation-delay:0.27s"><rect x="198" y="282" width="108" height="34" rx="17" fill="#161b36" stroke="#2e3768"/><text class="hash" x="214" y="304">#</text><text class="pill" x="232" y="304">歌词翻译</text></g>
+<g class="rise" style="animation-delay:0.39s"><rect x="320" y="282" width="125" height="34" rx="17" fill="#161b36" stroke="#2e3768"/><text class="hash" x="336" y="304">#</text><text class="pill" x="354" y="304">时间轴对齐</text></g>
+<g class="rise" style="animation-delay:0.51s"><rect x="459" y="282" width="108" height="34" rx="17" fill="#161b36" stroke="#2e3768"/><text class="hash" x="475" y="304">#</text><text class="pill" x="493" y="304">一键贡献</text></g>
+<circle cx="790" cy="128" r="54" fill="url(#noteGrad)"/>
+<circle class="orbit" cx="790" cy="128" r="68"/>
+<text class="note" x="790" y="148" text-anchor="middle">♪</text>
+<rect class="eq" style="animation-delay:0.00s" x="748" y="280" width="9" height="20" rx="4.5"/><rect class="eq" style="animation-delay:0.14s" x="766" y="266" width="9" height="34" rx="4.5"/><rect class="eq" style="animation-delay:0.28s" x="784" y="256" width="9" height="44" rx="4.5"/><rect class="eq" style="animation-delay:0.42s" x="802" y="272" width="9" height="28" rx="4.5"/><rect class="eq" style="animation-delay:0.56s" x="820" y="260" width="9" height="40" rx="4.5"/><rect class="eq" style="animation-delay:0.70s" x="838" y="276" width="9" height="24" rx="4.5"/>
 </svg>
