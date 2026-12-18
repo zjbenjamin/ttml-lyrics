@@ -36,28 +36,28 @@
 <rect width="898" height="250" x="1" y="1" rx="15" fill="none" stroke="#d0d7de"/>
 <text class="title" x="76" y="92">实时贡献统计</text>
 <text class="sub" x="76" y="120">// live stats · 随每次贡献自动更新</text>
-<rect x="716" y="64" width="136" height="34" rx="17" fill="#dafbe1" stroke="#aceebb"/>
-<circle class="livering" cx="742" cy="81" r="11"/>
-<circle class="dot" cx="742" cy="81" r="5"/>
-<text class="live" x="758" y="86">LIVE</text>
+<rect x="748" y="64" width="112" height="34" rx="17" fill="#dafbe1" stroke="#aceebb"/>
+<circle class="livering" cx="774" cy="81" r="11"/>
+<circle class="dot" cx="774" cy="81" r="5"/>
+<text class="live" x="790" y="86">LIVE</text>
 <g class="rise" style="animation-delay:0.00s">
-<rect class="tile" x="68" y="140" width="184" height="88" rx="14"/>
+<rect class="tile" x="68" y="140" width="186" height="88" rx="14"/>
 <rect x="68" y="156" width="4" height="56" rx="2" fill="#1a7f37"/>
-<text class="num" x="92" y="188">10<tspan class="unit"> 首</tspan></text>
+<text class="num" x="92" y="188">11<tspan class="unit"> 首</tspan></text>
 <text class="mlabel" x="92" y="214">歌词总数</text></g>
 <g class="rise" style="animation-delay:0.13s">
-<rect class="tile" x="266" y="140" width="184" height="88" rx="14"/>
-<rect x="266" y="156" width="4" height="56" rx="2" fill="#0969da"/>
-<text class="num" x="290" y="188">10<tspan class="unit"> 个</tspan></text>
-<text class="mlabel" x="290" y="214">发行版</text></g>
+<rect class="tile" x="270" y="140" width="186" height="88" rx="14"/>
+<rect x="270" y="156" width="4" height="56" rx="2" fill="#0969da"/>
+<text class="num" x="294" y="188">11<tspan class="unit"> 个</tspan></text>
+<text class="mlabel" x="294" y="214">发行版</text></g>
 <g class="rise" style="animation-delay:0.26s">
-<rect class="tile" x="464" y="140" width="184" height="88" rx="14"/>
-<rect x="464" y="156" width="4" height="56" rx="2" fill="#8250df"/>
-<text class="num" x="488" y="188">1<tspan class="unit"> 人</tspan></text>
-<text class="mlabel" x="488" y="214">贡献者</text></g>
+<rect class="tile" x="472" y="140" width="186" height="88" rx="14"/>
+<rect x="472" y="156" width="4" height="56" rx="2" fill="#8250df"/>
+<text class="num" x="496" y="188">1<tspan class="unit"> 人</tspan></text>
+<text class="mlabel" x="496" y="214">贡献者</text></g>
 <g class="rise" style="animation-delay:0.39s">
-<rect class="tile" x="662" y="140" width="184" height="88" rx="14"/>
-<rect x="662" y="156" width="4" height="56" rx="2" fill="#bc4c00"/>
-<text class="num" x="686" y="188">100<tspan class="unit"> 分</tspan></text>
-<text class="mlabel" x="686" y="214">总贡献值 · 每首 10 分</text></g>
+<rect class="tile" x="674" y="140" width="186" height="88" rx="14"/>
+<rect x="674" y="156" width="4" height="56" rx="2" fill="#bc4c00"/>
+<text class="num" x="698" y="188">110<tspan class="unit"> 分</tspan></text>
+<text class="mlabel" x="698" y="214">总贡献值 · 每首 10 分</text></g>
 </svg>

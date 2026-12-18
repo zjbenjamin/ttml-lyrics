@@ -45,7 +45,7 @@
 <text class="eyebrow rise" x="76" y="84">$ git clone ttml-lyrics &amp;&amp; sing</text>
 <text class="big rise" style="animation-delay:.08s" x="74" y="146">TTML 歌词仓库</text>
 <text class="bsub rise" style="animation-delay:.16s" x="76" y="184">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
-<rect class="cursor" x="470" y="164" width="10" height="22"/>
+<rect class="cursor" x="446" y="164" width="10" height="22"/>
 <g class="rise" style="animation-delay:0.15s"><rect x="76" y="208" width="108" height="34" rx="17" fill="#f6f8fa" stroke="#d0d7de"/><text class="hash" x="92" y="230">#</text><text class="pill" x="110" y="230">逐字注音</text></g>
 <g class="rise" style="animation-delay:0.27s"><rect x="198" y="208" width="108" height="34" rx="17" fill="#f6f8fa" stroke="#d0d7de"/><text class="hash" x="214" y="230">#</text><text class="pill" x="232" y="230">歌词翻译</text></g>
 <g class="rise" style="animation-delay:0.39s"><rect x="320" y="208" width="125" height="34" rx="17" fill="#f6f8fa" stroke="#d0d7de"/><text class="hash" x="336" y="230">#</text><text class="pill" x="354" y="230">时间轴对齐</text></g>
@@ -53,5 +53,5 @@
 <circle cx="790" cy="118" r="54" fill="#dafbe1" stroke="#aceebb"/>
 <circle class="orbit" cx="790" cy="118" r="68"/>
 <text class="note" x="790" y="138" text-anchor="middle">♪</text>
-<rect class="eq" style="animation-delay:0.00s" x="740" y="198" width="9" height="24" rx="4.5"/><rect class="eq" style="animation-delay:0.14s" x="758" y="180" width="9" height="42" rx="4.5"/><rect class="eq" style="animation-delay:0.28s" x="776" y="162" width="9" height="60" rx="4.5"/><rect class="eq" style="animation-delay:0.42s" x="794" y="186" width="9" height="36" rx="4.5"/><rect class="eq" style="animation-delay:0.56s" x="812" y="170" width="9" height="52" rx="4.5"/><rect class="eq" style="animation-delay:0.70s" x="830" y="194" width="9" height="28" rx="4.5"/>
+<rect class="eq" style="animation-delay:0.00s" x="748" y="208" width="9" height="20" rx="4.5"/><rect class="eq" style="animation-delay:0.14s" x="766" y="194" width="9" height="34" rx="4.5"/><rect class="eq" style="animation-delay:0.28s" x="784" y="184" width="9" height="44" rx="4.5"/><rect class="eq" style="animation-delay:0.42s" x="802" y="200" width="9" height="28" rx="4.5"/><rect class="eq" style="animation-delay:0.56s" x="820" y="188" width="9" height="40" rx="4.5"/><rect class="eq" style="animation-delay:0.70s" x="838" y="204" width="9" height="24" rx="4.5"/>
 </svg>

@@ -1,14 +1,20 @@
 <p align="center">
-  <img src="assets/banner.svg?v=4b249569" alt="TTML 歌词仓库" width="900">
+  <img src="assets/banner.svg?v=2ad84a05" alt="TTML 歌词仓库" width="900">
 </p>
 
-<p align="center">大家用 TTML 修改做好的逐字歌词，带注音、带翻译、时间轴对齐。</p>
+<!-- INTRO:START -->
+<p align="center"><strong>大家用「TTML 修改」做好的逐字歌词仓库</strong> —— 带逐字注音、歌词翻译、时间轴对齐，下载 .ttml 就能导入支持 TTML 的播放器（如光锥音乐），也可以先在线预览歌词板。</p>
+
+<p align="center"><sub>// 逐字注音 · 歌词翻译 · 时间轴对齐 · 直接下载 .ttml · 在线预览歌词板 · 一键贡献自动发行版</sub></p>
+
+这里收集的是社区贡献的 TTML 逐字歌词文件：每首歌都有「预览歌词」和「下载文件」两个按钮，预览在工具页的歌词板里逐字播放，下载是发行版附件直链、点开即落文件。想贡献自己的歌词不用懂 Git，在[TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)里补好注音和翻译后点「一键贡献」，合并后会自动生成发行版并注明来源，你的名字也会进下面的贡献者头像墙。
+<!-- INTRO:END -->
 
 <p align="center">
   <a href="https://zjbenjamin.github.io/ttml-xiu-gai/"><img alt="一键贡献歌词" src="https://img.shields.io/badge/TTML_修改-一键贡献歌词-38bdf8?style=flat-square"></a>
 </p>
 
-<img src="assets/head-search.svg?v=069c2e48" alt="搜索歌词" height="36">
+<img src="assets/head-search.svg?v=f1f7f0a6" alt="搜索歌词" height="36">
 
 想找哪首？不用登录，在工具里搜歌名 / 歌手就能下载、预览；也可以直接翻下面的[歌词列表](#歌词列表)。
 
@@ -17,24 +23,26 @@
   <a href="#歌词列表"><img alt="歌词列表" src="https://img.shields.io/badge/歌词列表-全部歌词-0969da?style=flat-square"></a>
 </p>
 
-<img src="assets/head-live.svg" alt="实时贡献" height="36">
+<img src="assets/head-live.svg?v=7d7335fa" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=8045fc1d" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=0f8b1b89" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=792d388e" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=af6a5a2d" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=5a7c765c" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=4d71ca23" alt="最近上传" width="900">
 </p>
 
-<img src="assets/head-lyrics.svg?v=d9a8c63f" alt="歌词列表" height="36">
+<a id="歌词列表"></a>
+<img src="assets/head-lyrics.svg?v=4083f9b9" alt="歌词列表" height="36">
 
 <!-- LYRICS:START -->
 <p><strong>Ai Đưa Em Về (降低皮质醇 Boblues Remix) - Tia Lê Thiện Hiếu Boblues</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Ai%20%C4%90%C6%B0a%20Em%20V%E1%BB%81%20%28%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87%20Boblues%20Remix%29%20-%20Tia%20L%C3%AA%20Thi%E1%BB%87n%20Hi%E1%BA%BFu%20Boblues.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-8250df?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Ai-%C4%90%C6%B0a-Em-V%E1%BB%81-%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87-Boblues-Remix-20261218/Ai-a-Em-V-Boblues-Remix-Tia-L-Thi-n-Hi-u-Boblues.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-1a7f37?style=flat-square"></a></p>
+<p><strong>Flamingo - 米津玄师</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-8250df?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Flamingo-20261218/flamingo.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-1a7f37?style=flat-square"></a></p>
 <p><strong>Lemon - 米津玄師（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-8250df?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon---%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB-%E5%86%85%E5%B5%8CTTML-20261217/Lemon-TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-1a7f37?style=flat-square"></a></p>
 <p><strong>Trouble Maker - Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-8250df?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/Trouble-Maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-1a7f37?style=flat-square"></a></p>
 <p><strong>ソシアルイル - 初音ミク v flower manika</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-8250df?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB-20261218/v-flower-manika.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-1a7f37?style=flat-square"></a></p>
@@ -46,13 +54,13 @@
 <p><strong>神のまにまに (神的随波逐流) - 初音未来 GUMI 镜音铃</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-8250df?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB-%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81-20261218/GUMI.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-1a7f37?style=flat-square"></a></p>
 <!-- LYRICS:END -->
 
-<img src="assets/head-contribute.svg?v=6a6bd79f" alt="怎么贡献" height="36">
+<img src="assets/head-contribute.svg?v=307af52a" alt="怎么贡献" height="36">
 
 1. 打开 <a href="https://zjbenjamin.github.io/ttml-xiu-gai/">TTML 修改</a>，载入歌词补好注音和翻译。
 2. 点「用 GitHub 登录」，再点「一键贡献」。
 3. 合并后自动发布发行版并注明来源，你的名字会进上面的头像墙。
 
-<img src="assets/head-thanks.svg?v=b7c510a9" alt="鸣谢" height="36">
+<img src="assets/head-thanks.svg?v=7d9a951c" alt="鸣谢" height="36">
 
 <p align="center">
   <img src="assets/thanks.svg?v=e17fac23" alt="鸣谢贡献者" width="900">

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="142" height="36" viewBox="0 0 142 36" role="img" aria-label="实时贡献">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="36" viewBox="0 0 128 36" role="img" aria-label="实时贡献">
 <style>
 .title{font:800 32px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#1f2328;letter-spacing:.5px}
 .sub{font:500 14px ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;fill:#59636e;letter-spacing:1px}
@@ -15,6 +15,6 @@
 @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .t{font:700 17px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#1f2328;letter-spacing:1px}</style>
-<rect width="140" height="34" x="1" y="1" rx="17" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect width="126" height="34" x="1" y="1" rx="17" fill="#f6f8fa" stroke="#d0d7de"/>
 <circle class="livering" cx="24" cy="18" r="10"/><circle class="dot" cx="24" cy="18" r="5"/><text class="t" x="40" y="24">实时贡献</text>
 </svg>
