@@ -42,28 +42,28 @@
 <circle class="dot" cx="774" cy="81" r="5"/>
 <text class="live" x="790" y="86">LIVE</text>
 <g class="rise" style="animation-delay:0.00s"><rect class="tile" x="68" y="140" width="792" height="102" rx="16"/><rect class="accent" x="68" y="158" width="4" height="66" rx="2"/><circle cx="118" cy="180" r="21" fill="#dafbe1" stroke="#aceebb"/><text class="numt" x="118" y="188" text-anchor="middle">01</text>
-<text class="song" x="158" y="186">春が灯り - When Spring Glows</text>
-<text class="artist" x="158" y="219">米津玄師</text>
+<text class="song" x="158" y="186">LOSER</text>
+<text class="artist" x="158" y="219">米津玄师</text>
 <text class="meta" x="832" y="226" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="rise" style="animation-delay:0.16s"><rect class="tile" x="68" y="258" width="792" height="102" rx="16"/><rect class="accent" x="68" y="276" width="4" height="66" rx="2"/><circle cx="118" cy="298" r="21" fill="#dafbe1" stroke="#aceebb"/><text class="numt" x="118" y="306" text-anchor="middle">02</text>
-<text class="song" x="158" y="304">Lemon</text>
-<text class="artist" x="158" y="337">米津玄师</text>
+<text class="song" x="158" y="304">春が灯り - When Spring Glows</text>
+<text class="artist" x="158" y="337">米津玄師</text>
 <text class="meta" x="832" y="344" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="rise" style="animation-delay:0.32s"><rect class="tile" x="68" y="376" width="792" height="102" rx="16"/><rect class="accent" x="68" y="394" width="4" height="66" rx="2"/><circle cx="118" cy="416" r="21" fill="#dafbe1" stroke="#aceebb"/><text class="numt" x="118" y="424" text-anchor="middle">03</text>
-<text class="song" x="158" y="422">Suzume (feat. Toaka)</text>
-<text class="artist" x="158" y="455">RADWIMPS</text>
+<text class="song" x="158" y="422">Lemon</text>
+<text class="artist" x="158" y="455">米津玄师</text>
 <text class="meta" x="832" y="462" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="rise" style="animation-delay:0.48s"><rect class="tile" x="68" y="494" width="792" height="102" rx="16"/><rect class="accent" x="68" y="512" width="4" height="66" rx="2"/><circle cx="118" cy="534" r="21" fill="#dafbe1" stroke="#aceebb"/><text class="numt" x="118" y="542" text-anchor="middle">04</text>
-<text class="song" x="158" y="540">Flamingo</text>
-<text class="artist" x="158" y="573">米津玄师</text>
+<text class="song" x="158" y="540">Suzume (feat. Toaka)</text>
+<text class="artist" x="158" y="573">RADWIMPS</text>
 <text class="meta" x="832" y="580" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="rise" style="animation-delay:0.64s"><rect class="tile" x="68" y="612" width="792" height="102" rx="16"/><rect class="accent" x="68" y="630" width="4" height="66" rx="2"/><circle cx="118" cy="652" r="21" fill="#dafbe1" stroke="#aceebb"/><text class="numt" x="118" y="660" text-anchor="middle">05</text>
-<text class="song" x="158" y="658">Trouble Maker</text>
-<text class="artist" x="158" y="691">Trouble Maker</text>
+<text class="song" x="158" y="658">Flamingo</text>
+<text class="artist" x="158" y="691">米津玄师</text>
 <text class="meta" x="832" y="698" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 </svg>
