@@ -11,15 +11,15 @@
 <img src="assets/head-live.svg" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=6d4d7078" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=011d4589" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=dcdb5c65" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=64156261" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=d50314a6" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=604621db" alt="最近上传" width="900">
 </p>
 
 <img src="assets/head-lyrics.svg" alt="歌词列表" height="36">
@@ -28,6 +28,7 @@
 <p><strong>Lemon - 米津玄師（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon---%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB-%E5%86%85%E5%B5%8CTTML-20261217/Lemon-TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/Trouble-Maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>ソシアルイル - 初音ミク v flower manika</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB-20261218/v-flower-manika.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
+<p><strong>タングステン - LIL LEAGUE from EXILE TRIBE</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3%20-%20LIL%20LEAGUE%20from%20EXILE%20TRIBE.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3-20261218/lil-league-from-exile-tribe.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>メロドラマ - なとり (natori) imase</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E%20-%20%E3%81%AA%E3%81%A8%E3%82%8A%20%28natori%29%20imase.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E-20261218/natori-imase.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>情蛊 - 白翎 &amp; 朱强（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%83%85%E8%9B%8A%20-%20%E7%99%BD%E7%BF%8E%20%26%20%E6%9C%B1%E5%BC%BA%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/qinggu-20261217/-.TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>打上花火</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB-20261217/lyrics.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
