@@ -11,15 +11,15 @@
 <img src="assets/head-live.svg" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=d37fb86b" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=15be2114" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=cee412ee" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=7710855e" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=501bffe8" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=45967eff" alt="最近上传" width="900">
 </p>
 
 <img src="assets/head-lyrics.svg" alt="歌词列表" height="36">
@@ -31,6 +31,7 @@
 <p><strong>ソシアルイル - 初音ミク v flower manika</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB-20261218/v-flower-manika.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>タングステン - LIL LEAGUE from EXILE TRIBE</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3%20-%20LIL%20LEAGUE%20from%20EXILE%20TRIBE.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3-20261218/lil-league-from-exile-tribe.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>メロドラマ - なとり (natori) imase</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E%20-%20%E3%81%AA%E3%81%A8%E3%82%8A%20%28natori%29%20imase.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E-20261218/natori-imase.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
+<p><strong>再会 - Vaundy</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E5%86%8D%E4%BC%9A-20261218/vaundy.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>情蛊 - 白翎 &amp; 朱强（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%83%85%E8%9B%8A%20-%20%E7%99%BD%E7%BF%8E%20%26%20%E6%9C%B1%E5%BC%BA%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/qinggu-20261217/-.TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>打上花火</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB-20261217/lyrics.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
 <p><strong>神のまにまに (神的随波逐流) - 初音未来 GUMI 镜音铃</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览歌词-歌词板-a78bfa?style=flat-square"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB-%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81-20261218/GUMI.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载文件-.ttml-38bdf8?style=flat-square"></a></p>
