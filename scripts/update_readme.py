@@ -124,7 +124,8 @@ def avatar_svg(user, cx, cy, r, clip_id):
     if uri:
         body = (f'<clipPath id="{clip_id}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
                 f'<image href="{uri}" x="{cx - r}" y="{cy - r}" width="{2 * r}" '
-                f'height="{2 * r}" clip-path="url(#{clip_id})"/>')
+                f'height="{2 * r}" preserveAspectRatio="xMidYMid slice" '
+                f'clip-path="url(#{clip_id})"/>')
     else:
         initial = escape((user[:1] or "?").upper())
         body = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#dafbe1"/>'
@@ -182,8 +183,9 @@ def _glass_bg(h, filename="lyrics.ttml"):
 <rect width="898" height="{h - 2}" x="1" y="1" rx="15" fill="none" stroke="{_LINE}"/>"""
 
 
-def _live_pill(x=716, y=64):
-    return f"""<rect x="{x}" y="{y}" width="136" height="34" rx="17" fill="#dafbe1" stroke="#aceebb"/>
+def _live_pill(x=748, y=64):
+    # 宽 112：圆点 + LIVE 左右留白均衡，右缘与下方卡片（860）对齐
+    return f"""<rect x="{x}" y="{y}" width="112" height="34" rx="17" fill="#dafbe1" stroke="#aceebb"/>
 <circle class="livering" cx="{x + 26}" cy="{y + 17}" r="11"/>
 <circle class="dot" cx="{x + 26}" cy="{y + 17}" r="5"/>
 <text class="live" x="{x + 42}" y="{y + 22}">LIVE</text>"""
@@ -203,10 +205,11 @@ def banner_svg():
             f'<text class="hash" x="{px + 16}" y="230">#</text>'
             f'<text class="pill" x="{px + 34}" y="230">{t}</text></g>')
         px += w + 14
+    # 均衡器压在音符圆下方（圆底 172，柱顶 ≥184），不与圆圈相交
     bars = "".join(
         f'<rect class="eq" style="animation-delay:{i * 0.14:.2f}s" '
-        f'x="{740 + i * 18}" y="{222 - bh}" width="9" height="{bh}" rx="4.5"/>'
-        for i, bh in enumerate([24, 42, 60, 36, 52, 28]))
+        f'x="{748 + i * 18}" y="{228 - bh}" width="9" height="{bh}" rx="4.5"/>'
+        for i, bh in enumerate([20, 34, 44, 28, 40, 24]))
     extra = f"""
 .eyebrow{{font:600 15px {_MONO};fill:{_GREEN}}}
 .big{{font:800 56px {_FONT};fill:{_INK};letter-spacing:1px}}
@@ -226,7 +229,7 @@ def banner_svg():
 <text class="eyebrow rise" x="76" y="84">$ git clone ttml-lyrics &amp;&amp; sing</text>
 <text class="big rise" style="animation-delay:.08s" x="74" y="146">TTML 歌词仓库</text>
 <text class="bsub rise" style="animation-delay:.16s" x="76" y="184">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
-<rect class="cursor" x="470" y="164" width="10" height="22"/>
+<rect class="cursor" x="446" y="164" width="10" height="22"/>
 {chr(10).join(pill_svg)}
 <circle cx="790" cy="118" r="54" fill="#dafbe1" stroke="#aceebb"/>
 <circle class="orbit" cx="790" cy="118" r="68"/>
@@ -238,7 +241,8 @@ def banner_svg():
 
 def head_pill_svg(text, live=False):
     """板块标题小胶囊：浅底 + // 注释符（实时板块绿点呼吸）。"""
-    w = 66 + len(text) * 19
+    # 文字 17px：左内边距（// 或绿点占位）+ 字宽 + 右内边距 18，左右均衡
+    w = 60 + len(text) * 17
     dot = ('<circle class="livering" cx="24" cy="18" r="10"/>'
            '<circle class="dot" cx="24" cy="18" r="5"/>') if live else \
           f'<text x="14" y="24" font-family="{_MONO}" font-size="15" font-weight="700" fill="{_GREEN}">//</text>'
@@ -262,9 +266,10 @@ def stats_svg(n_songs, n_releases, n_users, total_points):
     ]
     tiles = []
     for i, (num, unit, label, color) in enumerate(metrics):
-        x = 68 + i * 198
+        # 4 砖 ×186 + 3 间隔 ×16 = 792，与其他卡片同宽（68→860）
+        x = 68 + i * 202
         tiles.append(f'''<g class="rise" style="animation-delay:{i * 0.13:.2f}s">
-<rect class="tile" x="{x}" y="140" width="184" height="88" rx="14"/>
+<rect class="tile" x="{x}" y="140" width="186" height="88" rx="14"/>
 <rect x="{x}" y="156" width="4" height="56" rx="2" fill="{color}"/>
 <text class="num" x="{x + 24}" y="188">{escape(num)}<tspan class="unit"> {escape(unit)}</tspan></text>
 <text class="mlabel" x="{x + 24}" y="214">{escape(label)}</text></g>''')
@@ -313,7 +318,7 @@ def contributors_svg(per_user):
         y = top + i * (row_h + gap)
         cy = y + row_h // 2
         pts = f"{n * POINTS_PER_SONG} 分"
-        pw = 56 + len(pts) * 11
+        pw = 44 + len(pts) * 9
         parts.append(f'''<g class="rise" style="animation-delay:{i * 0.13:.2f}s">
 <rect class="tile" x="68" y="{y}" width="792" height="{row_h}" rx="16"/>
 <rect class="accent" x="68" y="{y + 18}" width="4" height="{row_h - 36}" rx="2"/>
@@ -377,15 +382,22 @@ def recent_uploads(files, releases, limit=5):
 
 
 def _wrap_text(text, max_w, font=20):
-    """按估算字宽折行（CJK 全宽、拉丁半宽），完整显示不截断不省略。"""
+    """按估算字宽折行（CJK 全宽、拉丁半宽），完整显示不截断不省略。
+
+    行首空格去掉；闭合标点不单独落到下一行行首（宁可本行略超宽）。
+    """
     lines, cur, w = [], "", 0.0
     for ch in text:
         cw = font if ord(ch) > 0x2E7F else font * 0.55
-        if cur and w + cw > max_w:
-            lines.append(cur); cur, w = ch, cw
+        if cur.strip() and w + cw > max_w and ch not in "）)】」』，。、；：！？,.!?;:%":
+            lines.append(cur.rstrip())
+            cur, w = ("" if ch == " " else ch), (0.0 if ch == " " else cw)
         else:
+            if not cur and ch == " ":
+                continue
             cur += ch; w += cw
-    if cur: lines.append(cur)
+    if cur.strip():
+        lines.append(cur.rstrip())
     return lines or [""]
 
 
@@ -394,20 +406,21 @@ def recent_svg(rows):
     items = rows or [("", "暂无歌词，期待第一首贡献。", "")]
     parts, y = [], 140
     for i, (date, stem, user) in enumerate(items):
-        song, sep, artist = stem.partition(" - ")
+        # 文件名约定「歌名 - 歌手」：从右拆，歌名里带「 - 」不误拆歌手
+        song, sep, artist = stem.rpartition(" - ")
         if not sep:
             song, artist = stem, ""
-        song_lines = _wrap_text(song, 640, 23)
-        artist_lines = _wrap_text(artist, 640, 18) if artist else []
-        row_h = 34 + len(song_lines) * 31 + len(artist_lines) * 25 + 30
+        song_lines = _wrap_text(song, 660, 23)
+        artist_lines = _wrap_text(artist, 660, 18) if artist else []
+        row_h = 26 + len(song_lines) * 31 + len(artist_lines) * 25 + 20
         delay = f"{i * 0.16:.2f}s"
         parts.append(
             f'<g class="rise" style="animation-delay:{delay}">'
             f'<rect class="tile" x="68" y="{y}" width="792" height="{row_h}" rx="16"/>'
             f'<rect class="accent" x="68" y="{y + 18}" width="4" height="{row_h - 36}" rx="2"/>'
-            f'<circle cx="118" cy="{y + 42}" r="21" fill="#dafbe1" stroke="#aceebb"/>'
-            f'<text class="numt" x="118" y="{y + 50}" text-anchor="middle">{i + 1:02d}</text>')
-        ty = y + 48
+            f'<circle cx="118" cy="{y + 40}" r="21" fill="#dafbe1" stroke="#aceebb"/>'
+            f'<text class="numt" x="118" y="{y + 48}" text-anchor="middle">{i + 1:02d}</text>')
+        ty = y + 46
         for tl in song_lines:
             parts.append(f'<text class="song" x="158" y="{ty}">{escape(tl)}</text>')
             ty += 31
@@ -450,7 +463,109 @@ def replace_between(text, start, end, body):
     pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     if not pat.search(text):
         return text
-    return pat.sub(f"{start}\n{body}\n{end}", text, count=1)
+    return pat.sub(lambda _m: f"{start}\n{body}\n{end}", text, count=1)
+
+
+# README 顶部简介（脚本托管，防回退）：一句话说清仓库是什么、能干什么。
+INTRO_MD = """<p align="center"><strong>大家用「TTML 修改」做好的逐字歌词仓库</strong> —— 带逐字注音、歌词翻译、时间轴对齐，下载 .ttml 就能导入支持 TTML 的播放器（如光锥音乐），也可以先在线预览歌词板。</p>
+
+<p align="center"><sub>// 逐字注音 · 歌词翻译 · 时间轴对齐 · 直接下载 .ttml · 在线预览歌词板 · 一键贡献自动发行版</sub></p>
+
+这里收集的是社区贡献的 TTML 逐字歌词文件：每首歌都有「预览歌词」和「下载文件」两个按钮，预览在工具页的歌词板里逐字播放，下载是发行版附件直链、点开即落文件。想贡献自己的歌词不用懂 Git，在[TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)里补好注音和翻译后点「一键贡献」，合并后会自动生成发行版并注明来源，你的名字也会进下面的贡献者头像墙。"""
+
+_SEARCH_BUTTONS = (
+    '<p align="center">\n'
+    '  <a href="https://zjbenjamin.github.io/ttml-xiu-gai/">'
+    '<img alt="搜索歌词" src="https://img.shields.io/badge/'
+    '搜索歌词-歌名%20%2F%20歌手-1a7f37?style=flat-square"></a>\n'
+    '  <a href="#歌词列表"><img alt="歌词列表" '
+    'src="https://img.shields.io/badge/歌词列表-全部歌词-0969da?style=flat-square"></a>\n'
+    '</p>\n')
+
+_SEARCH_BLOCK = (
+    '<img src="assets/head-search.svg" alt="搜索歌词" height="36">\n\n'
+    '想找哪首？不用登录，在工具里搜歌名 / 歌手就能下载、预览；'
+    '也可以直接翻下面的[歌词列表](#歌词列表)。\n\n' + _SEARCH_BUTTONS)
+
+
+def _insert_before(text, anchors, block):
+    """把 block 插到第一个命中的锚点正则之前；都不命中则追加到文末。"""
+    for pat in anchors:
+        m = re.search(pat, text)
+        if m:
+            return text[:m.start()] + block + "\n" + text[m.start():]
+    return text.rstrip() + "\n\n" + block
+
+
+def ensure_readme_sections(text):
+    """README 结构防回退 + 动态 SVG 缓存哈希。顺序固定：先补结构、后加哈希，
+    保证新补的引用也带 ?v=、已带哈希的引用不被补结构时剥掉。"""
+    # 本地 SVG（横幅/统计卡/头像墙/鸣谢卡/标题胶囊）一律不可点击：
+    # 去掉外层 <a> 链接，只留 <img>（下载/预览/搜索等功能按钮不受影响）。
+    text = text.replace("assets/contributors.svg", "assets/contributors-v2.svg")
+    text = re.sub(
+        r'<a\s[^>]*>\s*(<img\s[^>]*src="assets/[^"]+\.svg(?:\?v=[^"]*)?"[^>]*>)\s*</a>',
+        r"\1", text)
+    # 统计数字只在 stats.svg 卡片出现一次；旧版 STATS 数字行直接清掉防重复
+    text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->\n?", "", text, flags=re.S)
+
+    # 顶部简介：有托管标记就整段刷新；旧版一句话简介原地升级；
+    # 两者都没有则补到横幅下方。
+    if "<!-- INTRO:START -->" in text:
+        text = replace_between(text, "<!-- INTRO:START -->", "<!-- INTRO:END -->", INTRO_MD)
+    elif "大家用 TTML 修改做好的逐字歌词，带注音、带翻译、时间轴对齐。" in text:
+        text = re.sub(
+            r'<p align="center">大家用 TTML 修改做好的逐字歌词，带注音、带翻译、时间轴对齐。</p>',
+            lambda _m: f"<!-- INTRO:START -->\n{INTRO_MD}\n<!-- INTRO:END -->",
+            text, count=1)
+    else:
+        block = f"<!-- INTRO:START -->\n{INTRO_MD}\n<!-- INTRO:END -->\n"
+        m = re.search(r'<img src="assets/banner\.svg(?:\?v=[^"]*)?"[^>]*>\n</p>', text)
+        text = (text[:m.end()] + "\n\n" + block + text[m.end():]) if m \
+            else block + "\n" + text
+
+    # 搜索区防回退：标题胶囊、搜索按钮、歌词列表锚点各自独立检查补回，
+    # 任一被删/改坏都能恢复，不依赖其他部分还在。
+    if "assets/head-search.svg" not in text:
+        text = _insert_before(text, [
+            r'<img src="assets/head-live\.svg',
+            r'<img src="assets/stats\.svg',
+            r'<img src="assets/head-lyrics\.svg',
+            r'<!-- LYRICS:START -->',
+        ], _SEARCH_BLOCK)
+    elif "搜索歌词-歌名" not in text:
+        m = re.search(r'<img src="assets/head-search\.svg(?:\?v=[^"]*)?"[^>]*>', text)
+        if m:
+            text = text[:m.end()] + "\n\n" + _SEARCH_BUTTONS + text[m.end():]
+    if 'id="歌词列表"' not in text:
+        text = _insert_before(text, [
+            r'<img src="assets/head-lyrics\.svg',
+            r'<!-- LYRICS:START -->',
+        ], '<a id="歌词列表"></a>')
+
+    # 最近上传卡放实时贡献板块（头像墙下方）；缺失时自动补回防回退。
+    if "assets/recent.svg" not in text:
+        recent_block = ('<p align="center">\n'
+                        '  <img src="assets/recent.svg" alt="最近上传" width="900">\n'
+                        '</p>\n')
+        m = re.search(
+            r'<img src="assets/contributors-v2\.svg(?:\?v=[^"]*)?" '
+            r'alt="贡献者头像墙" width="900">\n</p>', text)
+        text = (text[:m.end()] + "\n\n" + recent_block + text[m.end():]) if m \
+            else _insert_before(text, [r'<img src="assets/head-lyrics\.svg',
+                                       r'<!-- LYRICS:START -->'], recent_block)
+
+    # 动态 SVG 引用加 ?v=<内容哈希> 绕 GitHub 图片缓存（camo）：
+    # 内容一变 URL 就变，README 立刻显示新卡，不等缓存过期。
+    for name in ("banner", "head-live", "head-search", "head-lyrics", "head-contribute",
+                 "head-thanks", "stats", "recent", "contributors-v2", "thanks"):
+        svg_path = ROOT / f"assets/{name}.svg"
+        if not svg_path.exists():
+            continue
+        ver = hashlib.sha256(svg_path.read_bytes()).hexdigest()[:8]
+        text = re.sub(rf'src="assets/{re.escape(name)}\.svg(?:\?v=[^"]*)?"',
+                      f'src="assets/{name}.svg?v={ver}"', text)
+    return text
 
 
 def main():
@@ -477,30 +592,32 @@ def main():
 
     # 统计数字只在 stats.svg 卡片出现一次；旧版 STATS 数字行直接清掉防重复
     def lyric_row(f):
-        rel = f.relative_to(ROOT).as_posix()
-        # raw 直链 .ttml 文件本身（text/plain，只作无发行版时的预览兜底）
-        raw = f"https://raw.githubusercontent.com/{REPO}/main/{quote(rel)}"
         # 发行版附件直链 releases/download/<tag>/<附件名>，点开即下载落文件，
         # 不跳发行版页面；优先用 API 给的 browser_download_url（附件名已被
         # GitHub 净化时以 API 为准）。
+        head = f.stem.split("（")[0].strip()
         asset_url = None
         for r in releases:
             name = r.get("name") or ""
             body = r.get("body") or ""
-            if not (f.stem in name or f.stem.split("（")[0].strip() in name
-                    or (name and name in f.stem) or f.name in body):
+            if not (f.stem in name or (head and head in name)
+                    or (len(name) >= 2 and name in f.stem) or f.name in body):
                 continue
-            for a in r.get("assets") or []:
-                if (a.get("name") or "").lower().endswith(".ttml"):
-                    asset_url = a.get("browser_download_url") or (
-                        f"https://github.com/{REPO}/releases/download/"
-                        f"{quote(r.get('tag_name') or '')}/{quote(a['name'])}")
-                    break
-            if asset_url:
+            ttml_assets = [a for a in r.get("assets") or []
+                           if (a.get("name") or "").lower().endswith(".ttml")]
+            # 多附件时优先选附件名与本首歌对应的，避免串到别的歌；
+            # 单附件直接用（附件名可能已被 GitHub 净化成 -.TTML.ttml 之类）。
+            pick = next((a for a in ttml_assets
+                         if head and head in (a.get("label") or a.get("name") or "")),
+                        ttml_assets[0] if len(ttml_assets) == 1 else None)
+            if pick:
+                asset_url = pick.get("browser_download_url") or (
+                    f"https://github.com/{REPO}/releases/download/"
+                    f"{quote(r.get('tag_name') or '')}/{quote(pick['name'])}")
                 break
-        # 只留一个下载按钮：优先发行版附件直链（真下载落文件）；
-        # raw 直链返回 text/plain，手机点开是文本预览，只在无发行版时
-        # 兜底并明确标注「预览」，不冒充下载。
+        # 每首歌两个按钮：预览歌词（工具页歌词板）+ 下载文件（发行版附件直链）。
+        # 尚无发行版时只给预览：raw 直链是 text/plain，手机点开是文本，
+        # 不冒充下载；等自动发行版生成后下次更新会自动补上下载按钮。
         # 预览歌词：跳工具页 ?preview=<文件名> 自动歌词板预览（只读）
         preview_url = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview="
                        + quote(f.name))
@@ -517,58 +634,7 @@ def main():
     lyrics_md = "\n".join([lyric_row(f) for f in files] or ["<p>暂无歌词，期待第一首贡献。</p>"])
 
     readme = ROOT / "README.md"
-    text = readme.read_text(encoding="utf-8")
-    text = text.replace("assets/contributors.svg", "assets/contributors-v2.svg")
-    # 除歌词列表下载按钮与「一键贡献」功能按钮外，本地 SVG
-    # （横幅/统计卡/头像墙/鸣谢卡/标题胶囊）一律不可点击：
-    # 去掉外层 <a> 链接，只留 <img>，自动更新不回退。
-    text = re.sub(
-        r'<a\s[^>]*>\s*(<img\s[^>]*src="assets/[^"]+\.svg(?:\?v=[^"]*)?"[^>]*>)\s*</a>',
-        r"\1", text)
-    text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->\n?", "", text, flags=re.S)
-    # 最近上传卡放实时贡献板块（头像墙下方）；README 缺失时自动补回防回退，
-    # 本地 SVG 不可点击，上面的剥离规则同样覆盖它。
-    if "assets/recent.svg" not in text:
-        recent_block = ('\n<p align="center">\n'
-                        '  <img src="assets/recent.svg" alt="最近上传" width="900">\n'
-                        '</p>\n')
-        m = re.search(
-            r'<img src="assets/contributors-v2\.svg(?:\?v=[^"]*)?" '
-            r'alt="贡献者头像墙" width="900">\n</p>', text)
-        if m:
-            text = text[:m.end()] + "\n" + recent_block + text[m.end():]
-    # 动态 SVG 引用加 ?v=<内容哈希> 绕 GitHub 图片缓存（camo）：
-    # 内容一变 URL 就变，README 立刻显示新卡，不等缓存过期。
-    for name in ("banner", "head-live", "head-search", "head-lyrics", "head-contribute",
-                 "head-thanks", "stats", "recent", "contributors-v2", "thanks"):
-        svg_path = ROOT / f"assets/{name}.svg"
-        if not svg_path.exists():
-            continue
-        ver = hashlib.sha256(svg_path.read_bytes()).hexdigest()[:8]
-        text = re.sub(rf'src="assets/{re.escape(name)}\.svg(?:\?v=[^"]*)?"',
-                      f'src="assets/{name}.svg?v={ver}"', text)
-    # 搜索区域防回退：工具搜索入口 + 歌词列表锚点，README 缺失时自动补回
-    if "assets/head-search.svg" not in text:
-        search_block = ('<img src="assets/head-search.svg" alt="搜索歌词" height="36">\n\n'
-                        '想找哪首？不用登录，在工具里搜歌名 / 歌手就能下载、预览；'
-                        '也可以直接翻下面的[歌词列表](#歌词列表)。\n\n'
-                        '<p align="center">\n'
-                        '  <a href="https://zjbenjamin.github.io/ttml-xiu-gai/">'
-                        '<img alt="搜索歌词" src="https://img.shields.io/badge/'
-                        '搜索歌词-歌名%20%2F%20歌手-1a7f37?style=flat-square"></a>\n'
-                        '  <a href="#歌词列表"><img alt="歌词列表" '
-                        'src="https://img.shields.io/badge/歌词列表-全部歌词-0969da?style=flat-square"></a>\n'
-                        '</p>\n')
-        text = re.sub(r'<img src="assets/head-live\.svg(?:\?v=[^"]*)?"',
-                      search_block + '\n<img src="assets/head-live.svg"', text, count=1)
-        _sv = ROOT / "assets/head-search.svg"
-        if _sv.exists():
-            _ver = hashlib.sha256(_sv.read_bytes()).hexdigest()[:8]
-            text = text.replace('src="assets/head-search.svg"',
-                                f'src="assets/head-search.svg?v={_ver}"', 1)
-        if 'id="歌词列表"' not in text:
-            text = text.replace('<img src="assets/head-lyrics.svg"',
-                                '<a id="歌词列表"></a>\n<img src="assets/head-lyrics.svg"', 1)
+    text = ensure_readme_sections(readme.read_text(encoding="utf-8"))
     text = replace_between(text, "<!-- LYRICS:START -->", "<!-- LYRICS:END -->", lyrics_md)
     readme.write_text(text, encoding="utf-8")
     print(f"歌词 {len(files)} 首，发行版 {len(releases)} 个，"
