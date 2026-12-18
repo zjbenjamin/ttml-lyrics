@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:itunes="http://music.apple.com/lyric-ttml-internal" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" itunes:timing="Word" xml:lang="ja">
+  <head>
+    <metadata>
+      <ttm:agent type="person" xml:id="v1"/>
+      <iTunesMetadata xmlns="http://music.apple.com/lyric-ttml-internal">
+        <translations>
+          <translation type="subtitle" xml:lang="zh-Hans">
+            <text for="L1">再来一次</text>
+            <text for="L2">马上就要唤起魔法了</text>
+            <text for="L3">全力一试</text>
+            <text for="L4">借我光芒吧，这副身躯</text>
+            <text for="L5">无论如何也好</text>
+            <text for="L6">请听我这一个心愿</text>
+            <text for="L7">与其多言其他</text>
+            <text for="L8">请领悟我这唯一的心意</text>
+            <text for="L9">伴着宇宙第一的悲伤</text>
+            <text for="L10">伴着迷雾散尽后的寂静</text>
+            <text for="L11">随着我的心跳</text>
+            <text for="L12">如果</text>
+            <text for="L13">如果</text>
+            <text for="L14">如果</text>
+            <text for="L15">如果从此刻起</text>
+            <text for="L16">我们还能再次相遇的话</text>
+            <text for="L17">从今往后</text>
+            <text for="L18">无论是每一瞬间还是每一寸角落</text>
+            <text for="L19">都绝不遗忘，全部铭记于心吧</text>
+            <text for="L20">每当彼此闭上双眼</text>
+            <text for="L21">便能在眼睑深处久违地</text>
+            <text for="L22">与你重逢</text>
+            <text for="L23">等到夏天我们再畅谈吧</text>
+            <text for="L24">再来一夜</text>
+            <text for="L25">马上就要唤起魔法了</text>
+            <text for="L26">极度亢奋</text>
+            <text for="L27">早就已经绷紧全身了，真的</text>
+            <text for="L28">怎么看都已经</text>
+            <text for="L29">是条鲁莽的绝路，宛如炼蛊一般呢</text>
+            <text for="L30">与其多言其他</text>
+            <text for="L31">请将深藏隐秘的情感挖掘出来吧</text>
+            <text for="L32">伴着宇宙第一的快感</text>
+            <text for="L33">伴着令人窒息呛咳的重压</text>
+            <text for="L34">凭着我的满腔热忱</text>
+            <text for="L35">如果</text>
+            <text for="L36">如果</text>
+            <text for="L37">如果</text>
+            <text for="L38">连接黄泉尽头的咒语与航路</text>
+            <text for="L39">若我从未得知它们的所在</text>
+            <text for="L40">你是否依然会在心底深处，将我残存的某种痕迹</text>
+            <text for="L41">依然会执着地去追寻它的所在吗</text>
+            <text for="L42">呐，如果说</text>
+            <text for="L43">如果从此刻起</text>
+            <text for="L44">我们还能再次相遇的话</text>
+            <text for="L45">迄今为止的</text>
+            <text for="L46">无论是每一瞬间还是每一寸角落</text>
+            <text for="L47">都绝不遗忘，全部铭记于心吧</text>
+            <text for="L48">每当彼此闭上双眼</text>
+            <text for="L49">便能在眼睑深处久违地</text>
+            <text for="L50">与你重逢</text>
+            <text for="L51">等到夏天我们再畅谈吧</text>
+          </translation>
+        </translations>
+        <songwriters>
+          <songwriter>Vaundy</songwriter>
+        </songwriters>
+      <transliterations><transliteration xml:lang="ja-Latn"><text for="L2" begin="20.552" end="23.066"><span begin="20.552" end="20.702">mou</span> <span begin="20.702" end="21.411">sukoshi de o</span> <span begin="21.411" end="22.200">kosuyo</span></text><text for="L3" begin="25.498" end="26.635"><span begin="25.498" end="25.887">chou</span></text><text for="L4" begin="26.918" end="29.454"><span begin="26.918" end="27.711">hikario</span> <span begin="27.711" end="28.235">kashi</span> <span begin="28.235" end="28.505">shite</span></text><text for="L5" begin="30.331" end="31.889"><span begin="30.331" end="30.967">douni</span> <span begin="30.967" end="31.370">ka</span> <span begin="31.370" end="31.889">shitedemo</span></text><text for="L6" begin="31.889" end="35.717"><span begin="31.889" end="32.387">hitotsu</span> <span begin="32.526" end="33.454">negai</span> <span begin="33.454" end="33.980">i、</span> <span begin="34.071" end="34.743">kiite</span> <span begin="34.743" end="34.910">teku</span> <span begin="34.910" end="35.717">re</span></text><text for="L7" begin="36.969" end="38.303"><span begin="36.969" end="37.715">doukou</span> <span begin="37.715" end="38.303">yorimo</span></text><text for="L8" begin="38.303" end="44.155"><span begin="38.303" end="38.988">hitotsu</span> <span begin="38.988" end="39.727">omou</span> <span begin="39.727" end="40.174">i、</span> <span begin="40.174" end="41.175">satto</span> <span begin="41.175" end="41.416">teku</span> <span begin="41.416" end="44.155">re</span></text><text for="L9" begin="45.200" end="48.294"><span begin="45.200" end="45.739">uchuu</span> <span begin="45.954" end="46.618">hito</span> <span begin="46.774" end="47.772">no kanashimi</span> <span begin="47.772" end="48.294">to</span></text><text for="L10" begin="48.345" end="51.460"><span begin="48.345" end="48.871">kiri</span> <span begin="49.112" end="49.405">sa</span> <span begin="49.405" end="50.104">meru</span> <span begin="50.104" end="50.949">shizukesa</span> <span begin="50.949" end="51.460">to</span></text><text for="L11" begin="51.815" end="53.936"><span begin="51.815" end="52.405">bokuno</span> <span begin="52.405" end="53.311">shinpaku</span> <span begin="53.311" end="53.936">de</span></text><text for="L12" begin="53.936" end="54.732"><span begin="53.936" end="54.084">mo</span> <span begin="54.084" end="54.732">shi</span></text><text for="L13" begin="54.732" end="55.528"><span begin="54.732" end="54.880">mo</span> <span begin="54.880" end="55.528">shi</span></text><text for="L14" begin="55.513" end="56.309"><span begin="55.513" end="55.661">mo</span> <span begin="55.661" end="56.309">shi</span></text><text for="L15" begin="56.107" end="57.530"><span begin="56.107" end="56.705">moshimo</span> <span begin="56.705" end="57.530">kokokara</span></text><text for="L16" begin="57.530" end="59.807"><span begin="57.530" end="58.786">mata deaeru no</span> <span begin="58.786" end="58.948">na</span> <span begin="58.948" end="59.807">ra</span></text><text for="L17" begin="59.981" end="1:03.213"><span begin="59.981" end="1:00.376">ko</span> <span begin="1:00.376" end="1:01.491">no</span> <span begin="1:01.491" end="1:02.675">saki</span> <span begin="1:02.675" end="1:03.213">wa</span></text><text for="L18" begin="1:03.213" end="1:06.996"><span begin="1:03.213" end="1:03.470">ichi</span> <span begin="1:03.470" end="1:04.173">shun</span> <span begin="1:04.396" end="1:04.721">mo</span> <span begin="1:04.721" end="1:05.052">ichi</span> <span begin="1:05.052" end="1:05.921">sun</span> <span begin="1:05.921" end="1:06.050">no</span> <span begin="1:06.050" end="1:06.523">sumi</span> <span begin="1:06.523" end="1:06.996">mo</span></text><text for="L19" begin="1:06.996" end="1:10.414"><span begin="1:06.996" end="1:07.762">wasurezu</span> <span begin="1:07.762" end="1:08.403">zenbu</span> <span begin="1:08.403" end="1:09.152">oboete</span> <span begin="1:09.152" end="1:09.532">oko</span> <span begin="1:09.532" end="1:10.414">u</span></text><text for="L20" begin="1:10.520" end="1:12.599"><span begin="1:10.520" end="1:11.803">me o tojiauta</span> <span begin="1:11.803" end="1:12.599">bi</span></text><text for="L21" begin="1:12.731" end="1:16.587"><span begin="1:12.731" end="1:13.557">mabu</span> <span begin="1:13.557" end="1:14.735">tade</span> <span begin="1:14.735" end="1:15.368">hisashi</span> <span begin="1:15.368" end="1:16.587">ku</span></text><text for="L22" begin="1:16.593" end="1:19.100"><span begin="1:16.593" end="1:18.108">kimi ni deaeru ka</span> <span begin="1:18.108" end="1:19.100">ra</span></text><text for="L23" begin="1:19.609" end="1:24.073"><span begin="1:19.609" end="1:19.826">ma</span> <span begin="1:19.826" end="1:20.920">ta</span> <span begin="1:21.182" end="1:22.151">natsude</span> <span begin="1:22.151" end="1:22.880">hanashi</span> <span begin="1:22.880" end="1:23.167">so</span> <span begin="1:23.167" end="1:24.073">u</span></text><text for="L25" begin="1:37.373" end="1:39.887"><span begin="1:37.373" end="1:37.523">mou</span> <span begin="1:37.523" end="1:38.232">sukoshi de o</span> <span begin="1:38.232" end="1:39.021">kosuyo</span></text><text for="L26" begin="1:42.329" end="1:43.563"><span begin="1:42.329" end="1:42.729">chou</span></text><text for="L27" begin="1:43.714" end="1:46.185"><span begin="1:43.714" end="1:43.918">mou</span> <span begin="1:43.918" end="1:44.670">sudenichikara</span> <span begin="1:44.670" end="1:45.334">nderu</span> <span begin="1:45.334" end="1:46.185">maji</span></text><text for="L28" begin="1:47.142" end="1:48.636"><span begin="1:47.142" end="1:47.778">dou mi</span> <span begin="1:47.778" end="1:48.341">tatte</span> <span begin="1:48.341" end="1:48.636">mou</span></text><text for="L29" begin="1:48.636" end="1:52.487"><span begin="1:48.636" end="1:48.756">mu</span> <span begin="1:48.756" end="1:49.312">bou no</span> <span begin="1:49.312" end="1:49.917">koosu</span> <span begin="1:49.917" end="1:50.175">kodoru</span> <span begin="1:50.175" end="1:50.776">doku</span> <span begin="1:50.776" end="1:51.524">mitai</span> <span begin="1:51.524" end="1:51.705">da</span> <span begin="1:51.705" end="1:52.487">ne</span></text><text for="L30" begin="1:53.666" end="1:55.000"><span begin="1:53.666" end="1:54.412">doukou</span> <span begin="1:54.412" end="1:55.000">yorimo</span></text><text for="L31" begin="1:55.102" end="2:01.337"><span begin="1:55.102" end="1:55.750">hitoku no</span> <span begin="1:55.750" end="1:56.313">jou o</span> <span begin="1:56.313" end="1:56.644">oho</span> <span begin="1:56.644" end="1:57.140">ri</span> <span begin="1:57.140" end="1:57.321">o</span> <span begin="1:57.321" end="1:57.854">ko</span> <span begin="1:57.854" end="1:58.058">shite</span> <span begin="1:58.058" end="1:58.244">ku</span> <span begin="1:58.244" end="2:01.337">re</span></text><text for="L32" begin="2:02.033" end="2:05.125"><span begin="2:02.033" end="2:02.463">uchuu</span> <span begin="2:02.724" end="2:03.218">ichi</span> <span begin="2:03.497" end="2:03.709">no</span> <span begin="2:03.709" end="2:04.586">kaikan</span> <span begin="2:04.586" end="2:05.125">to</span></text><text for="L33" begin="2:05.135" end="2:08.414"><span begin="2:05.135" end="2:05.339">se</span> <span begin="2:05.339" end="2:05.789">ki</span> <span begin="2:05.932" end="2:06.196">ko</span> <span begin="2:06.196" end="2:06.577">me</span> <span begin="2:06.577" end="2:06.917">ru</span> <span begin="2:06.917" end="2:07.790">juuatsu</span> <span begin="2:07.790" end="2:08.414">to</span></text><text for="L34" begin="2:08.555" end="2:10.717"><span begin="2:08.555" end="2:09.269">bokuno</span> <span begin="2:09.269" end="2:10.143">jounetsu</span> <span begin="2:10.143" end="2:10.717">de</span></text><text for="L35" begin="2:10.730" end="2:11.526"><span begin="2:10.730" end="2:10.878">mo</span> <span begin="2:10.878" end="2:11.526">shi</span></text><text for="L36" begin="2:11.598" end="2:12.394"><span begin="2:11.598" end="2:11.746">mo</span> <span begin="2:11.746" end="2:12.394">shi</span></text><text for="L37" begin="2:12.362" end="2:13.158"><span begin="2:12.362" end="2:12.510">mo</span> <span begin="2:12.510" end="2:13.158">shi</span></text><text for="L38" begin="2:52.745" end="2:58.108"><span begin="2:52.745" end="2:53.784">yomi</span> <span begin="2:53.784" end="2:54.833">no</span> <span begin="2:54.862" end="2:55.899">hate tsunagu</span> <span begin="2:55.899" end="2:56.542">jumon to</span> <span begin="2:56.542" end="2:57.139">kouro</span> <span begin="2:57.139" end="2:58.108">no</span></text><text for="L39" begin="2:58.982" end="3:04.705"><span begin="2:58.982" end="2:59.759">zaisho</span> <span begin="2:59.759" end="3:00.380">zaisho</span> <span begin="3:00.380" end="3:00.543">na</span> <span begin="3:00.543" end="3:01.282">do</span> <span begin="3:01.329" end="3:01.659">boku</span> <span begin="3:01.659" end="3:02.174">ga</span> <span begin="3:02.174" end="3:02.395">shi</span> <span begin="3:02.395" end="3:02.987">rana</span> <span begin="3:02.987" end="3:03.390">ka</span> <span begin="3:03.390" end="3:03.598">ta</span> <span begin="3:03.598" end="3:04.705">ra</span></text><text for="L40" begin="3:04.705" end="3:11.000"><span begin="3:04.705" end="3:05.561">kimihaso</span> <span begin="3:05.561" end="3:06.632">rede</span> <span begin="3:06.632" end="3:07.607">mo、</span> <span begin="3:07.758" end="3:08.719">mune no oku</span> <span begin="3:08.719" end="3:09.287">bokuno</span> <span begin="3:09.287" end="3:09.920">nanika</span> <span begin="3:09.920" end="3:11.000">no</span></text><text for="L41" begin="3:11.685" end="3:17.890"><span begin="3:11.685" end="3:12.456">Zai</span> <span begin="3:12.456" end="3:13.173">koro</span> <span begin="3:13.173" end="3:14.018">o</span> <span begin="3:14.088" end="3:14.889">soredemo、</span> <span begin="3:14.889" end="3:15.577">sagasu</span> <span begin="3:15.577" end="3:16.302">darou</span> <span begin="3:16.302" end="3:17.890">ka</span></text><text for="L42" begin="3:17.890" end="3:20.252"><span begin="3:17.890" end="3:18.131">nee、</span> <span begin="3:18.131" end="3:18.935">moshi</span> <span begin="3:18.935" end="3:20.252">mo</span></text><text for="L43" begin="3:24.148" end="3:25.571"><span begin="3:24.148" end="3:24.746">moshimo</span> <span begin="3:24.746" end="3:25.571">kokokara</span></text><text for="L44" begin="3:25.659" end="3:27.936"><span begin="3:25.659" end="3:26.915">mata deaeru no</span> <span begin="3:26.915" end="3:27.077">na</span> <span begin="3:27.077" end="3:27.936">ra</span></text><text for="L45" begin="3:27.957" end="3:31.192"><span begin="3:27.957" end="3:28.349">ko</span> <span begin="3:28.349" end="3:29.502">re</span> <span begin="3:29.502" end="3:29.932">ma</span> <span begin="3:29.932" end="3:30.707">de</span> <span begin="3:30.707" end="3:31.192">no</span></text><text for="L46" begin="3:31.192" end="3:34.975"><span begin="3:31.192" end="3:31.449">ichi</span> <span begin="3:31.449" end="3:32.152">shun</span> <span begin="3:32.393" end="3:32.700">mo</span> <span begin="3:32.700" end="3:33.031">ichi</span> <span begin="3:33.031" end="3:33.835">sun</span> <span begin="3:33.835" end="3:34.029">no</span> <span begin="3:34.029" end="3:34.369">sumi</span> <span begin="3:34.369" end="3:34.975">mo</span></text><text for="L47" begin="3:35.056" end="3:38.474"><span begin="3:35.056" end="3:35.822">wasurezu</span> <span begin="3:35.822" end="3:36.463">zenbu</span> <span begin="3:36.463" end="3:37.212">oboete</span> <span begin="3:37.212" end="3:37.592">oko</span> <span begin="3:37.592" end="3:38.474">u</span></text><text for="L48" begin="3:38.363" end="3:40.616"><span begin="3:38.363" end="3:39.759">me o tojiauta</span> <span begin="3:39.759" end="3:40.616">bi</span></text><text for="L49" begin="3:40.767" end="3:44.540"><span begin="3:40.767" end="3:41.159">ma</span> <span begin="3:41.159" end="3:41.606">bu</span> <span begin="3:41.606" end="3:42.398">ta</span> <span begin="3:42.398" end="3:42.790">de</span> <span begin="3:42.790" end="3:43.388">hisashi</span> <span begin="3:43.388" end="3:44.540">ku</span></text><text for="L50" begin="3:44.610" end="3:47.008"><span begin="3:44.610" end="3:46.119">kimi ni deaeru ka</span> <span begin="3:46.119" end="3:47.008">ra</span></text><text for="L51" begin="3:47.510" end="3:59.937"><span begin="3:47.510" end="3:47.771">ma</span> <span begin="3:47.771" end="3:49.002">ta</span> <span begin="3:49.172" end="3:49.962">natsu</span> <span begin="3:49.962" end="3:50.175">de</span> <span begin="3:50.175" end="3:50.935">hanashi</span> <span begin="3:50.935" end="3:51.282">so</span> <span begin="3:51.282" end="3:59.937">u</span></text></transliteration></transliterations></iTunesMetadata>
+    </metadata>
+  </head>
+  <body dur="4:20.830">
+    <div begin="19.167" end="29.454" itunes:songPart="Verse">
+      <p begin="19.167" end="20.098" itunes:key="L1" ttm:agent="v1"><span begin="19.167" end="19.568">one more</span> <span begin="19.568" end="20.098">time</span></p>
+      <p begin="20.552" end="23.066" itunes:key="L2" ttm:agent="v1" xml:lang="ja">
+        <span begin="20.552" end="20.702">もう</span>
+        <span begin="20.702" end="21.411">少しで起</span>
+        <span begin="21.411" end="22.200">こすよ</span>
+        <span begin="22.200" end="23.066">magic</span>
+      </p>
+      <p begin="25.498" end="26.635" itunes:key="L3" ttm:agent="v1">
+        <span begin="25.498" end="25.887">超</span>
+        <span begin="25.887" end="26.635">TRY</span>
+      </p>
+      <p begin="26.918" end="29.454" itunes:key="L4" ttm:agent="v1" xml:lang="ja">
+        <span begin="26.918" end="27.711">光を</span>
+        <span begin="27.711" end="28.235">貸</span>
+        <span begin="28.235" end="28.505">して</span>
+        <span begin="28.505" end="29.454">body</span>
+      </p>
+    </div>
+    <div begin="30.331" end="44.155" itunes:songPart="Verse">
+      <p begin="30.331" end="31.889" itunes:key="L5" ttm:agent="v1" xml:lang="ja">
+        <span begin="30.331" end="30.967">どうに</span>
+        <span begin="30.967" end="31.370">か</span>
+        <span begin="31.370" end="31.889">してでも</span>
+      </p>
+      <p begin="31.889" end="35.717" itunes:key="L6" ttm:agent="v1" xml:lang="ja">
+        <span begin="31.889" end="32.387">一つ</span>
+        <span begin="32.526" end="33.454">願</span>
+        <span begin="33.454" end="33.980">い、</span>
+        <span begin="34.071" end="34.743">聞い</span>
+        <span begin="34.743" end="34.910">てく</span>
+        <span begin="34.910" end="35.717">れ</span>
+      </p>
+      <p begin="36.969" end="38.303" itunes:key="L7" ttm:agent="v1" xml:lang="ja">
+        <span begin="36.969" end="37.715">どうこう</span>
+        <span begin="37.715" end="38.303">よりも</span>
+      </p>
+      <p begin="38.303" end="44.155" itunes:key="L8" ttm:agent="v1" xml:lang="ja">
+        <span begin="38.303" end="38.988">一つ</span>
+        <span begin="38.988" end="39.727">想</span>
+        <span begin="39.727" end="40.174">い、</span>
+        <span begin="40.174" end="41.175">悟っ</span>
+        <span begin="41.175" end="41.416">てく</span>
+        <span begin="41.416" end="44.155">れ</span>
+      </p>
+    </div>
+    <div begin="45.200" end="53.936" itunes:songPart="PreChorus">
+      <p begin="45.200" end="48.294" itunes:key="L9" ttm:agent="v1" xml:lang="ja">
+        <span begin="45.200" end="45.739">宇宙</span>
+        <span begin="45.954" end="46.618">一</span>
+        <span begin="46.774" end="47.772">の悲しみ</span>
+        <span begin="47.772" end="48.294">と</span>
+      </p>
+      <p begin="48.345" end="51.460" itunes:key="L10" ttm:agent="v1" xml:lang="ja">
+        <span begin="48.345" end="48.871">霧</span>
+        <span begin="49.112" end="49.405">覚</span>
+        <span begin="49.405" end="50.104">める</span>
+        <span begin="50.104" end="50.949">静けさ</span>
+        <span begin="50.949" end="51.460">と</span>
+      </p>
+      <p begin="51.815" end="53.936" itunes:key="L11" ttm:agent="v1" xml:lang="ja">
+        <span begin="51.815" end="52.405">僕の</span>
+        <span begin="52.405" end="53.311">心拍</span>
+        <span begin="53.311" end="53.936">で</span>
+      </p>
+    </div>
+    <div begin="53.936" end="56.309" itunes:songPart="PreChorus">
+      <p begin="53.936" end="54.732" itunes:key="L12" ttm:agent="v1" xml:lang="ja">
+        <span begin="53.936" end="54.084">も</span>
+        <span begin="54.084" end="54.732">し</span>
+      </p>
+      <p begin="54.732" end="55.528" itunes:key="L13" ttm:agent="v1" xml:lang="ja">
+        <span begin="54.732" end="54.880">も</span>
+        <span begin="54.880" end="55.528">し</span>
+      </p>
+      <p begin="55.513" end="56.309" itunes:key="L14" ttm:agent="v1" xml:lang="ja">
+        <span begin="55.513" end="55.661">も</span>
+        <span begin="55.661" end="56.309">し</span>
+      </p>
+    </div>
+    <div begin="56.107" end="1:24.073" itunes:songPart="Chorus">
+      <p begin="56.107" end="57.530" itunes:key="L15" ttm:agent="v1" xml:lang="ja">
+        <span begin="56.107" end="56.705">もしも</span>
+        <span begin="56.705" end="57.530">ここから</span>
+      </p>
+      <p begin="57.530" end="59.807" itunes:key="L16" ttm:agent="v1" xml:lang="ja">
+        <span begin="57.530" end="58.786">また出会えるの</span>
+        <span begin="58.786" end="58.948">な</span>
+        <span begin="58.948" end="59.807">ら</span>
+      </p>
+      <p begin="59.981" end="1:03.213" itunes:key="L17" ttm:agent="v1" xml:lang="ja">
+        <span begin="59.981" end="1:00.376">こ</span>
+        <span begin="1:00.376" end="1:01.491">の</span>
+        <span begin="1:01.491" end="1:02.675">先</span>
+        <span begin="1:02.675" end="1:03.213">は</span>
+      </p>
+      <p begin="1:03.213" end="1:06.996" itunes:key="L18" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:03.213" end="1:03.470">一</span>
+        <span begin="1:03.470" end="1:04.173">瞬</span>
+        <span begin="1:04.396" end="1:04.721">も</span>
+        <span begin="1:04.721" end="1:05.052">一</span>
+        <span begin="1:05.052" end="1:05.921">寸</span>
+        <span begin="1:05.921" end="1:06.050">の</span>
+        <span begin="1:06.050" end="1:06.523">隅</span>
+        <span begin="1:06.523" end="1:06.996">も</span>
+      </p>
+      <p begin="1:06.996" end="1:10.414" itunes:key="L19" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:06.996" end="1:07.762">忘れず</span>
+        <span begin="1:07.762" end="1:08.403">全部</span>
+        <span begin="1:08.403" end="1:09.152">覚えて</span>
+        <span begin="1:09.152" end="1:09.532">おこ</span>
+        <span begin="1:09.532" end="1:10.414">う</span>
+      </p>
+      <p begin="1:10.520" end="1:12.599" itunes:key="L20" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:10.520" end="1:11.803">目を閉じあうた</span>
+        <span begin="1:11.803" end="1:12.599">び</span>
+      </p>
+      <p begin="1:12.731" end="1:16.587" itunes:key="L21" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:12.731" end="1:13.557">まぶ</span>
+        <span begin="1:13.557" end="1:14.735">たで</span>
+        <span begin="1:14.735" end="1:15.368">久し</span>
+        <span begin="1:15.368" end="1:16.587">く</span>
+      </p>
+      <p begin="1:16.593" end="1:19.100" itunes:key="L22" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:16.593" end="1:18.108">君に出会えるか</span>
+        <span begin="1:18.108" end="1:19.100">ら</span>
+      </p>
+      <p begin="1:19.609" end="1:24.073" itunes:key="L23" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:19.609" end="1:19.826">ま</span>
+        <span begin="1:19.826" end="1:20.920">た</span>
+        <span begin="1:21.182" end="1:22.151">夏で</span>
+        <span begin="1:22.151" end="1:22.880">話</span>
+        <span begin="1:22.880" end="1:23.167">そ</span>
+        <span begin="1:23.167" end="1:24.073">う</span>
+      </p>
+    </div>
+    <div begin="1:36.001" end="1:46.185" itunes:songPart="Verse">
+      <p begin="1:36.001" end="1:36.933" itunes:key="L24" ttm:agent="v1"><span begin="1:36.001" end="1:36.348">one more</span> <span begin="1:36.348" end="1:36.933">night</span></p>
+      <p begin="1:37.373" end="1:39.887" itunes:key="L25" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:37.373" end="1:37.523">もう</span>
+        <span begin="1:37.523" end="1:38.232">少しで起</span>
+        <span begin="1:38.232" end="1:39.021">こすよ</span>
+        <span begin="1:39.021" end="1:39.887">magic</span>
+      </p>
+      <p begin="1:42.329" end="1:43.563" itunes:key="L26" ttm:agent="v1">
+        <span begin="1:42.329" end="1:42.729">超</span>
+        <span begin="1:42.729" end="1:43.563">HIGH</span>
+      </p>
+      <p begin="1:43.714" end="1:46.185" itunes:key="L27" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:43.714" end="1:43.918">もう</span>
+        <span begin="1:43.918" end="1:44.670">すでに力</span>
+        <span begin="1:44.670" end="1:45.334">んでる</span>
+        <span begin="1:45.334" end="1:46.185">マジ</span>
+      </p>
+    </div>
+    <div begin="1:47.142" end="2:01.337" itunes:songPart="Verse">
+      <p begin="1:47.142" end="1:48.636" itunes:key="L28" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:47.142" end="1:47.778">どう見</span>
+        <span begin="1:47.778" end="1:48.341">たって</span>
+        <span begin="1:48.341" end="1:48.636">もう</span>
+      </p>
+      <p begin="1:48.636" end="1:52.487" itunes:key="L29" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:48.636" end="1:48.756">無</span>
+        <span begin="1:48.756" end="1:49.312">謀の</span>
+        <span begin="1:49.312" end="1:49.917">コース</span>
+        <span begin="1:49.917" end="1:50.175">蠱</span>
+        <span begin="1:50.175" end="1:50.776">毒</span>
+        <span begin="1:50.776" end="1:51.524">みたい</span>
+        <span begin="1:51.524" end="1:51.705">だ</span>
+        <span begin="1:51.705" end="1:52.487">ね</span>
+      </p>
+      <p begin="1:53.666" end="1:55.000" itunes:key="L30" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:53.666" end="1:54.412">どうこう</span>
+        <span begin="1:54.412" end="1:55.000">よりも</span>
+      </p>
+      <p begin="1:55.102" end="2:01.337" itunes:key="L31" ttm:agent="v1" xml:lang="ja">
+        <span begin="1:55.102" end="1:55.750">秘匿の</span>
+        <span begin="1:55.750" end="1:56.313">情を</span>
+        <span begin="1:56.313" end="1:56.644">掘</span>
+        <span begin="1:56.644" end="1:57.140">り</span>
+        <span begin="1:57.140" end="1:57.321">お</span>
+        <span begin="1:57.321" end="1:57.854">こ</span>
+        <span begin="1:57.854" end="1:58.058">して</span>
+        <span begin="1:58.058" end="1:58.244">く</span>
+        <span begin="1:58.244" end="2:01.337">れ</span>
+      </p>
+    </div>
+    <div begin="2:02.033" end="2:10.717" itunes:songPart="PreChorus">
+      <p begin="2:02.033" end="2:05.125" itunes:key="L32" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:02.033" end="2:02.463">宇宙</span>
+        <span begin="2:02.724" end="2:03.218">一</span>
+        <span begin="2:03.497" end="2:03.709">の</span>
+        <span begin="2:03.709" end="2:04.586">快感</span>
+        <span begin="2:04.586" end="2:05.125">と</span>
+      </p>
+      <p begin="2:05.135" end="2:08.414" itunes:key="L33" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:05.135" end="2:05.339">咳</span>
+        <span begin="2:05.339" end="2:05.789">き</span>
+        <span begin="2:05.932" end="2:06.196">込</span>
+        <span begin="2:06.196" end="2:06.577">め</span>
+        <span begin="2:06.577" end="2:06.917">る</span>
+        <span begin="2:06.917" end="2:07.790">重圧</span>
+        <span begin="2:07.790" end="2:08.414">と</span>
+      </p>
+      <p begin="2:08.555" end="2:10.717" itunes:key="L34" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:08.555" end="2:09.269">僕の</span>
+        <span begin="2:09.269" end="2:10.143">情熱</span>
+        <span begin="2:10.143" end="2:10.717">で</span>
+      </p>
+    </div>
+    <div begin="2:10.730" end="2:13.158" itunes:songPart="PreChorus">
+      <p begin="2:10.730" end="2:11.526" itunes:key="L35" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:10.730" end="2:10.878">も</span>
+        <span begin="2:10.878" end="2:11.526">し</span>
+      </p>
+      <p begin="2:11.598" end="2:12.394" itunes:key="L36" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:11.598" end="2:11.746">も</span>
+        <span begin="2:11.746" end="2:12.394">し</span>
+      </p>
+      <p begin="2:12.362" end="2:13.158" itunes:key="L37" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:12.362" end="2:12.510">も</span>
+        <span begin="2:12.510" end="2:13.158">し</span>
+      </p>
+    </div>
+    <div begin="2:52.745" end="3:17.890" itunes:songPart="Bridge">
+      <p begin="2:52.745" end="2:58.108" itunes:key="L38" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:52.745" end="2:53.784">黄泉</span>
+        <span begin="2:53.784" end="2:54.833">の</span>
+        <span begin="2:54.862" end="2:55.899">果て繋ぐ</span>
+        <span begin="2:55.899" end="2:56.542">呪文と</span>
+        <span begin="2:56.542" end="2:57.139">航路</span>
+        <span begin="2:57.139" end="2:58.108">の</span>
+      </p>
+      <p begin="2:58.982" end="3:04.705" itunes:key="L39" ttm:agent="v1" xml:lang="ja">
+        <span begin="2:58.982" end="2:59.759">在</span>
+        <span begin="2:59.759" end="3:00.380">処</span>
+        <span begin="3:00.380" end="3:00.543">な</span>
+        <span begin="3:00.543" end="3:01.282">ど</span>
+        <span begin="3:01.329" end="3:01.659">僕</span>
+        <span begin="3:01.659" end="3:02.174">が</span>
+        <span begin="3:02.174" end="3:02.395">知</span>
+        <span begin="3:02.395" end="3:02.987">らな</span>
+        <span begin="3:02.987" end="3:03.390">かっ</span>
+        <span begin="3:03.390" end="3:03.598">た</span>
+        <span begin="3:03.598" end="3:04.705">ら</span>
+      </p>
+      <p begin="3:04.705" end="3:11.000" itunes:key="L40" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:04.705" end="3:05.561">君はそ</span>
+        <span begin="3:05.561" end="3:06.632">れで</span>
+        <span begin="3:06.632" end="3:07.607">も、</span>
+        <span begin="3:07.758" end="3:08.719">胸の奥</span>
+        <span begin="3:08.719" end="3:09.287">僕の</span>
+        <span begin="3:09.287" end="3:09.920">何か</span>
+        <span begin="3:09.920" end="3:11.000">の</span>
+      </p>
+      <p begin="3:11.685" end="3:17.890" itunes:key="L41" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:11.685" end="3:12.456">在</span>
+        <span begin="3:12.456" end="3:13.173">処</span>
+        <span begin="3:13.173" end="3:14.018">を</span>
+        <span begin="3:14.088" end="3:14.889">それでも、</span>
+        <span begin="3:14.889" end="3:15.577">探す</span>
+        <span begin="3:15.577" end="3:16.302">だろう</span>
+        <span begin="3:16.302" end="3:17.890">か</span>
+      </p>
+    </div>
+    <div begin="3:17.890" end="3:20.252" itunes:songPart="PreChorus">
+      <p begin="3:17.890" end="3:20.252" itunes:key="L42" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:17.890" end="3:18.131">ねぇ、</span>
+        <span begin="3:18.131" end="3:18.935">もし</span>
+        <span begin="3:18.935" end="3:20.252">も</span>
+      </p>
+    </div>
+    <div begin="3:24.148" end="3:59.937" itunes:songPart="Chorus">
+      <p begin="3:24.148" end="3:25.571" itunes:key="L43" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:24.148" end="3:24.746">もしも</span>
+        <span begin="3:24.746" end="3:25.571">ここから</span>
+      </p>
+      <p begin="3:25.659" end="3:27.936" itunes:key="L44" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:25.659" end="3:26.915">また出会えるの</span>
+        <span begin="3:26.915" end="3:27.077">な</span>
+        <span begin="3:27.077" end="3:27.936">ら</span>
+      </p>
+      <p begin="3:27.957" end="3:31.192" itunes:key="L45" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:27.957" end="3:28.349">こ</span>
+        <span begin="3:28.349" end="3:29.502">れ</span>
+        <span begin="3:29.502" end="3:29.932">ま</span>
+        <span begin="3:29.932" end="3:30.707">で</span>
+        <span begin="3:30.707" end="3:31.192">の</span>
+      </p>
+      <p begin="3:31.192" end="3:34.975" itunes:key="L46" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:31.192" end="3:31.449">一</span>
+        <span begin="3:31.449" end="3:32.152">瞬</span>
+        <span begin="3:32.393" end="3:32.700">も</span>
+        <span begin="3:32.700" end="3:33.031">一</span>
+        <span begin="3:33.031" end="3:33.835">寸</span>
+        <span begin="3:33.835" end="3:34.029">の</span>
+        <span begin="3:34.029" end="3:34.369">隅</span>
+        <span begin="3:34.369" end="3:34.975">も</span>
+      </p>
+      <p begin="3:35.056" end="3:38.474" itunes:key="L47" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:35.056" end="3:35.822">忘れず</span>
+        <span begin="3:35.822" end="3:36.463">全部</span>
+        <span begin="3:36.463" end="3:37.212">覚えて</span>
+        <span begin="3:37.212" end="3:37.592">おこ</span>
+        <span begin="3:37.592" end="3:38.474">う</span>
+      </p>
+      <p begin="3:38.363" end="3:40.616" itunes:key="L48" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:38.363" end="3:39.759">目を閉じあうた</span>
+        <span begin="3:39.759" end="3:40.616">び</span>
+      </p>
+      <p begin="3:40.767" end="3:44.540" itunes:key="L49" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:40.767" end="3:41.159">ま</span>
+        <span begin="3:41.159" end="3:41.606">ぶ</span>
+        <span begin="3:41.606" end="3:42.398">た</span>
+        <span begin="3:42.398" end="3:42.790">で</span>
+        <span begin="3:42.790" end="3:43.388">久し</span>
+        <span begin="3:43.388" end="3:44.540">く</span>
+      </p>
+      <p begin="3:44.610" end="3:47.008" itunes:key="L50" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:44.610" end="3:46.119">君に出会えるか</span>
+        <span begin="3:46.119" end="3:47.008">ら</span>
+      </p>
+      <p begin="3:47.510" end="3:59.937" itunes:key="L51" ttm:agent="v1" xml:lang="ja">
+        <span begin="3:47.510" end="3:47.771">ま</span>
+        <span begin="3:47.771" end="3:49.002">た</span>
+        <span begin="3:49.172" end="3:49.962">夏</span>
+        <span begin="3:49.962" end="3:50.175">で</span>
+        <span begin="3:50.175" end="3:50.935">話</span>
+        <span begin="3:50.935" end="3:51.282">そ</span>
+        <span begin="3:51.282" end="3:59.937">う</span>
+      </p>
+    </div>
+  </body>
+</tt>
