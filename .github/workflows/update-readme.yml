@@ -3,7 +3,12 @@ name: 规范化发行版并更新 README 贡献统计
 on:
   push:
     branches: [main]
-    paths: ['**.ttml', 'scripts/fix_asset_labels.py', '.github/workflows/update-readme.yml', 'scripts/update_readme.py]
+    paths:
+      - '**.ttml'
+      - scripts/fix_asset_labels.py
+      - scripts/update_readme.py
+      - .github/workflows/update-readme.yml
+
   release:
     types: [published, edited]
   workflow_dispatch:
