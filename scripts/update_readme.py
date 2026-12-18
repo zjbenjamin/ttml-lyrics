@@ -213,31 +213,68 @@ def recent_uploads(files, releases, limit=5):
     return [(date, stem, user) for _ts, date, stem, user in rows[:limit]]
 
 
+def _wrap_text(text, max_w, font=20):
+    """按估算字宽折行（CJK 全宽、拉丁半宽），完整显示不截断不省略。"""
+    lines, cur, w = [], "", 0.0
+    for ch in text:
+        cw = font if ord(ch) > 0x2E7F else font * 0.55
+        if cur and w + cw > max_w:
+            lines.append(cur); cur, w = ch, cw
+        else:
+            cur += ch; w += cw
+    if cur: lines.append(cur)
+    return lines or [""]
+
+
 def recent_svg(rows):
-    """最近上传卡：歌名 · 贡献者 · 日期，动态呼吸点，reduced-motion 关闭。"""
-    if rows:
-        lines = [f"{stem}　·　@{user}　·　{date}" for date, stem, user in rows]
-    else:
-        lines = ["暂无歌词，期待第一首贡献。"]
-    h = 78 + len(lines) * 36
-    texts = "".join(
-        f'<text class="line" x="50" y="{78 + i * 36}">{escape(l)}</text>'
-        for i, l in enumerate(lines))
+    """最近上传卡：深色毛玻璃渐变、逐行入场、呼吸点，歌名歌手完整折行不截断。"""
+    items = rows or [("", "暂无歌词，期待第一首贡献。", "")]
+    parts, y = [], 92
+    for i, (date, stem, user) in enumerate(items):
+        title_lines = _wrap_text(stem, 700, 20)
+        row_h = 30 + len(title_lines) * 27 + (24 if user else 6)
+        delay = f"{i * 0.18:.2f}s"
+        parts.append(f'<g class="row" style="animation-delay:{delay}">'
+                     f'<rect class="rowbg" x="36" y="{y}" width="828" height="{row_h}" rx="16"/>'
+                     f'<circle class="num" cx="74" cy="{y + 30}" r="17"/>'
+                     f'<text class="numt" x="74" y="{y + 37}" text-anchor="middle">{i + 1}</text>')
+        ty = y + 38
+        for tl in title_lines:
+            parts.append(f'<text class="song" x="108" y="{ty}">{escape(tl)}</text>')
+            ty += 27
+        if user:
+            parts.append(f'<text class="meta" x="108" y="{ty + 2}">@{escape(user)}'
+                         f'{"　·　" + escape(date) if date else ""}</text>')
+        parts.append('</g>')
+        y += row_h + 14
+    h = y + 22
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="最近上传">
 <style>
-.bg{{fill:#111827}}.bar{{fill:#facc15;animation:slide 2.6s ease-in-out infinite}}
 .title{{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}}
-.line{{font:400 21px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#e5e7eb}}
-.dot{{fill:#facc15;animation:slide 1.8s ease-in-out infinite}}
-@keyframes slide{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
+.sub{{font:400 16px system-ui,'PingFang SC',sans-serif;fill:#9aa7c7}}
+.song{{font:600 20px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f3f4f6}}
+.meta{{font:400 16px system-ui,sans-serif;fill:#93a7d8}}
+.rowbg{{fill:rgba(255,255,255,.055);stroke:rgba(255,255,255,.09)}}
+.num{{fill:#93a7d8}}.numt{{font:700 17px system-ui,sans-serif;fill:#10131c}}
+.dot{{fill:#7ee2a8;animation:pulse 1.8s ease-in-out infinite}}
+.glow{{animation:drift 14s ease-in-out infinite alternate}}
+.row{{animation:rise .7s ease both}}
+@keyframes pulse{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
+@keyframes drift{{from{{transform:translateX(-40px)}}to{{transform:translateX(40px)}}}}
+@keyframes rise{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
-<rect class="bg" width="900" height="{h}" rx="20"/><rect class="bar" x="0" y="0" width="10" height="{h}" rx="5"/>
-<circle class="dot" cx="250" cy="36" r="7"/>
-<text class="title" x="50" y="46">最近上传</text>{texts}
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#1b1e28"/><stop offset=".55" stop-color="#12141b"/><stop offset="1" stop-color="#0a0a0c"/>
+</linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#93a7d8" stop-opacity=".28"/><stop offset="1" stop-color="#93a7d8" stop-opacity="0"/></radialGradient></defs>
+<rect width="900" height="{h}" rx="24" fill="url(#bg)"/>
+<circle class="glow" cx="800" cy="10" r="260" fill="url(#gl)"/>
+<text class="title" x="50" y="52">🎵 最近上传</text>
+<circle class="dot" cx="268" cy="42" r="7"/>
+<text class="sub" x="50" y="78">最新贡献的歌词 · 歌名歌手完整显示</text>
+{chr(10).join(parts)}
 </svg>
 '''
-
 
 def thanks_svg(per_user=None):
     # 鸣谢卡不重复列贡献者（贡献者只在头像墙出现）
