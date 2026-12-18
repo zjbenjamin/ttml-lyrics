@@ -311,7 +311,7 @@ def contributors_svg(per_user):
     rows = sorted(per_user.items(), key=lambda kv: -kv[1])[:8]
     if not rows:
         rows = [(REPO.split("/")[0], 0)]
-    row_h, gap, top = 92, 16, 140
+    row_h, gap, top = 76, 12, 140
     h = top + len(rows) * (row_h + gap) - gap + 30
     parts = []
     for i, (user, n) in enumerate(rows):
@@ -322,9 +322,9 @@ def contributors_svg(per_user):
         parts.append(f'''<g class="rise" style="animation-delay:{i * 0.13:.2f}s">
 <rect class="tile" x="68" y="{y}" width="792" height="{row_h}" rx="16"/>
 <rect class="accent" x="68" y="{y + 18}" width="4" height="{row_h - 36}" rx="2"/>
-{avatar_svg(user, 134, cy, 33, f"a{i}")}
-<text class="name" x="192" y="{cy - 4}">@{escape(user)}</text>
-<text class="meta" x="192" y="{cy + 26}">贡献 {n} 首歌词</text>
+{avatar_svg(user, 130, cy, 27, f"a{i}")}
+<text class="name" x="176" y="{cy - 4}">@{escape(user)}</text>
+<text class="meta" x="176" y="{cy + 26}">贡献 {n} 首歌词</text>
 <rect x="{832 - pw}" y="{cy - 19}" width="{pw}" height="38" rx="19" fill="#dafbe1" stroke="#aceebb"/>
 <text class="pts" x="{832 - pw / 2:.0f}" y="{cy + 7}" text-anchor="middle">{pts}</text>
 </g>''')
@@ -467,25 +467,21 @@ def replace_between(text, start, end, body):
 
 
 # README 顶部简介（脚本托管，防回退）：一句话说清仓库是什么、能干什么。
-INTRO_MD = """<p align="center"><strong>大家用「TTML 修改」做好的逐字歌词仓库</strong> —— 带逐字注音、歌词翻译、时间轴对齐，下载 .ttml 就能导入支持 TTML 的播放器（如光锥音乐），也可以先在线预览歌词板。</p>
+INTRO_MD = """<p align="center"><strong>大家用「TTML 修改」做好的逐字歌词</strong> —— 带注音、带翻译、时间轴对齐。</p>
 
-<p align="center"><sub>// 逐字注音 · 歌词翻译 · 时间轴对齐 · 直接下载 .ttml · 在线预览歌词板 · 一键贡献自动发行版</sub></p>
-
-这里收集的是社区贡献的 TTML 逐字歌词文件：每首歌都有「预览歌词」和「下载文件」两个按钮，预览在工具页的歌词板里逐字播放，下载是发行版附件直链、点开即落文件。想贡献自己的歌词不用懂 Git，在[TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)里补好注音和翻译后点「一键贡献」，合并后会自动生成发行版并注明来源，你的名字也会进下面的贡献者头像墙。"""
-
+<p align="center"><sub>// 直接下载 .ttml · 在线预览歌词板 · 一键贡献自动发行版</sub></p>"""
 _SEARCH_BUTTONS = (
     '<p align="center">\n'
     '  <a href="https://zjbenjamin.github.io/ttml-xiu-gai/">'
     '<img alt="搜索歌词" src="https://img.shields.io/badge/'
-    '搜索歌词-歌名%20%2F%20歌手-1a7f37?style=flat-square"></a>\n'
+    '搜索歌词-歌名%20%2F%20歌手-1a7f37?style=flat"></a>\n'
     '  <a href="#歌词列表"><img alt="歌词列表" '
-    'src="https://img.shields.io/badge/歌词列表-全部歌词-0969da?style=flat-square"></a>\n'
+    'src="https://img.shields.io/badge/歌词列表-全部歌词-0969da?style=flat"></a>\n'
     '</p>\n')
 
 _SEARCH_BLOCK = (
     '<img src="assets/head-search.svg" alt="搜索歌词" height="36">\n\n'
-    '想找哪首？不用登录，在工具里搜歌名 / 歌手就能下载、预览；'
-    '也可以直接翻下面的[歌词列表](#歌词列表)。\n\n' + _SEARCH_BUTTONS)
+    '不用登录，在工具里搜歌名 / 歌手就能下载、预览；也可以直接翻下面的[歌词列表](#歌词列表)。\n\n' + _SEARCH_BUTTONS)
 
 
 def _insert_before(text, anchors, block):
@@ -508,6 +504,17 @@ def ensure_readme_sections(text):
         r"\1", text)
     # 统计数字只在 stats.svg 卡片出现一次；旧版 STATS 数字行直接清掉防重复
     text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->\n?", "", text, flags=re.S)
+
+    # 旧版顶部重复的「一键贡献」徽章删掉（搜索区已有入口），防回退
+    text = re.sub(
+        r'<p align="center">\s*<a href="https://zjbenjamin\.github\.io/ttml-xiu-gai/">'
+        r'<img alt="一键贡献歌词"[^>]*></a>\s*</p>\n?', "", text)
+    # 长简介（无托管标记的旧生成版）整段升级为精简版
+    if "<!-- INTRO:START -->" not in text and "这里收集的是社区贡献" in text:
+        text = re.sub(
+            r'<p align="center"><strong>大家用「TTML 修改」.*?(?:头像墙。|一键贡献[^<]*。)',
+            lambda _m: f"<!-- INTRO:START -->\n{INTRO_MD}\n<!-- INTRO:END -->",
+            text, count=1, flags=re.S)
 
     # 顶部简介：有托管标记就整段刷新；旧版一句话简介原地升级；
     # 两者都没有则补到横幅下方。
@@ -542,6 +549,28 @@ def ensure_readme_sections(text):
             r'<img src="assets/head-lyrics\.svg',
             r'<!-- LYRICS:START -->',
         ], '<a id="歌词列表"></a>')
+
+    # 搜索区规范化：已有搜索区整段换成精简版（文案/按钮不回退成长版）
+    if "assets/head-search.svg" in text:
+        text = re.sub(
+            r'<img src="assets/head-search\.svg(?:\?v=[^"]*)?"[^>]*>.*?'
+            r'(?=<img src="assets/head-live\.svg|<img src="assets/stats\.svg|'
+            r'<img src="assets/head-lyrics\.svg|<!-- LYRICS:START -->)',
+            lambda _m: _SEARCH_BLOCK + "\n", text, count=1, flags=re.S)
+    # 怎么贡献规范化为两步；鸣谢卡与头像墙重复，整段去掉防回退
+    if "assets/head-contribute.svg" in text:
+        text = re.sub(
+            r'<img src="assets/head-contribute\.svg(?:\?v=[^"]*)?"[^>]*>.*?'
+            r'(?=<img src="assets/head-thanks\.svg|<p align="center"><sub>歌词版权|\Z)',
+            '<img src="assets/head-contribute.svg" alt="怎么贡献" height="36">\n\n'
+            '1. 打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，'
+            '补好注音和翻译，登录 GitHub 后点「一键贡献」。\n'
+            '2. 合并后自动生成发行版并注明来源，你的名字会进上面的头像墙。\n\n',
+            text, count=1, flags=re.S)
+    text = re.sub(r'<img src="assets/head-thanks\.svg(?:\?v=[^"]*)?"[^>]*>\n?', "", text)
+    text = re.sub(
+        r'<p align="center">\s*<img src="assets/thanks\.svg(?:\?v=[^"]*)?"[^>]*>\s*</p>\n?',
+        "", text)
 
     # 最近上传卡放实时贡献板块（头像墙下方）；缺失时自动补回防回退。
     if "assets/recent.svg" not in text:
@@ -623,11 +652,11 @@ def main():
                        + quote(f.name))
         preview_btn = (
             f'<a href="{escape(preview_url, quote=True)}"><img alt="预览歌词" '
-            f'src="https://img.shields.io/badge/预览歌词-歌词板-8250df?style=flat-square"></a>')
+            f'src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a>')
         if asset_url:
             buttons = preview_btn + " " + (
                 f'<a href="{escape(asset_url, quote=True)}"><img alt="下载文件" '
-                f'src="https://img.shields.io/badge/下载文件-.ttml-1a7f37?style=flat-square"></a>')
+                f'src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a>')
         else:
             buttons = preview_btn
         return f'<p><strong>{escape(f.stem)}</strong><br>{buttons}</p>'
