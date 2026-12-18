@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=7d7335fa" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=4c49f058" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=24d1861d" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=36bbab5a" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=c9c115b0" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=5a65a548" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=cb9d40e7" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -38,6 +38,7 @@
 <!-- LYRICS:START -->
 <p><strong>Ai Đưa Em Về (降低皮质醇 Boblues Remix) - Tia Lê Thiện Hiếu Boblues</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Ai%20%C4%90%C6%B0a%20Em%20V%E1%BB%81%20%28%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87%20Boblues%20Remix%29%20-%20Tia%20L%C3%AA%20Thi%E1%BB%87n%20Hi%E1%BA%BFu%20Boblues.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Ai-%C4%90%C6%B0a-Em-V%E1%BB%81-%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87-Boblues-Remix-20261218/Ai-a-Em-V-Boblues-Remix-Tia-L-Thi-n-Hi-u-Boblues.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Flamingo - 米津玄师</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Flamingo-20261218/flamingo.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
+<p><strong>Lemon - 米津玄师</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon-20261218/lemon.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Lemon - 米津玄師（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon---%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB-%E5%86%85%E5%B5%8CTTML-20261217/Lemon-TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Suzume (feat. Toaka) - RADWIMPS</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Suzume-feat.-Toaka-20261218/suzume-feat-toaka-radwimps.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Trouble Maker - Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/Trouble-Maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
