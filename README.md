@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=7d7335fa" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=6e58c605" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=7dc5044f" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=2060dbe4" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=7e1850b2" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=9d08e450" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=f28b6687" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -41,6 +41,7 @@
 <p><strong>LOSER - 米津玄师</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/LOSER-20261218/loser.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Lemon - 米津玄师</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon-20261218/lemon.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Lemon - 米津玄師（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon---%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB-%E5%86%85%E5%B5%8CTTML-20261217/Lemon-TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
+<p><strong>One Last Kiss - 宇多田ヒカル</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/One-Last-Kiss-20261218/one-last-kiss.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Suzume (feat. Toaka) - RADWIMPS</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Suzume-feat.-Toaka-20261218/suzume-feat-toaka-radwimps.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>Trouble Maker - Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/trouble-maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
 <p><strong>ソシアルイル - 初音ミク v flower manika</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB-20261218/v-flower-manika.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a></p>
