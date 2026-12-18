@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""给已有发行版补附件 / 补 label 原文件名。
+"""把发行版、仓库文件与附件统一补全为「歌名 - 歌手」。
 
-GitHub 会净化附件名（中文被去掉，情蛊…ttml 变 -.TTML.ttml），
-页面显示 label 优先。查全部 releases：
-- 无 .ttml 附件的发行版：把仓库对应 .ttml 补传上去
-  （英文安全名 + label 原文件名），不留空发行版；
-- 已有附件 label 为空且 name 被净化：PATCH label 为原文件名；
-- 已带 label 的不动。
+查全部 releases，逐个规范化：
+- 标题补全为「歌名 - 歌手」（去掉「（内嵌TTML）」一类尾缀）；
+- 说明改为新样式：标题 + 表格（歌名/歌手/文件/贡献者）+
+  下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
+- 仓库 .ttml 文件名缺歌手时，按说明里的歌名/歌手在本地重命名
+  （由工作流一并提交），下载按钮指向 raw 文件，保存名即完整文件名；
+- 附件 label 一律改为完整文件名（已有但不完整的也改）。
+  GitHub 会净化附件实际文件名（非 ASCII 被去掉），无法保留中文名，
+  故页面以完整 label 显示，完整文件名的下载走下载按钮；
+- 无 .ttml 附件的发行版补传附件（英文安全名 + 完整 label）。
 
 由 update-readme 工作流运行（push .ttml / 发行版发布后触发），
 需要 GH_TOKEN/GITHUB_TOKEN 与 GITHUB_REPOSITORY 环境变量。
@@ -34,87 +38,192 @@ def api(path, method="GET", payload=None):
                  "Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        return json.load(r) if r.status != 204 else None
 
 
-def safe_asset_name(name):
-    """与工具 ghSafeAssetName 一致的 ASCII 安全附件名。"""
-    safe = re.sub(r"[^A-Za-z0-9._-]+", "-", name)
-    safe = re.sub(r"-+", "-", safe).lstrip("-.")
-    safe = re.sub(r"-+(\.ttml)$", r"\1", safe, flags=re.I)
-    if not safe.lower().endswith(".ttml"):
-        safe = (safe or "lyrics") + ".ttml"
-    if re.fullmatch(r"(ttml)?\.ttml", safe, flags=re.I):
-        safe = "lyrics.ttml"
-    return safe
+def ascii_slug(name):
+    stem = re.sub(r"\.ttml$", "", name, flags=re.I)
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", stem).strip("-").lower()
+    return (slug or "lyrics") + ".ttml"
 
 
-def upload_asset(release_id, filepath):
-    """补传附件：安全名上传、原文件名作 label，上传后校验非空。"""
-    name = filepath.name
-    url = (f"https://uploads.github.com/repos/{REPO}/releases/"
-           f"{release_id}/assets?name={urllib.parse.quote(safe_asset_name(name))}"
-           f"&label={urllib.parse.quote(name)}")
+def repo_ttml_files():
+    return sorted(p.name for p in ROOT.glob("*.ttml"))
+
+
+def list_releases():
+    out, page = [], 1
+    while True:
+        batch = api(f"/repos/{REPO}/releases?per_page=100&page={page}")
+        out += batch
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
+def upload_asset(release, filepath, label):
+    name = ascii_slug(label)
+    url = (f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets"
+           f"?name={urllib.parse.quote(name)}&label={urllib.parse.quote(label)}")
     req = urllib.request.Request(
         url, method="POST", data=filepath.read_bytes(),
         headers={"Accept": "application/vnd.github+json",
                  "Authorization": f"Bearer {TOKEN}",
-                 "Content-Type": "application/ttml+xml;charset=utf-8"},
+                 "Content-Type": "application/octet-stream"},
     )
     with urllib.request.urlopen(req, timeout=60) as r:
-        asset = json.load(r)
-    rel = api(f"/repos/{REPO}/releases/{release_id}")
-    if not (rel.get("assets") or []):
-        raise RuntimeError(f"发行版 {release_id} 补传后附件仍为空")
-    return asset
+        return json.load(r)
 
 
-def match_filename(release, filenames):
-    """发行版对应的仓库 .ttml 文件名：说明里写了仓库文件优先，
-    其次标题与文件名 stem 互含。找不到返回 None。"""
-    body = release.get("body") or ""
-    for name in filenames:
-        if name in body:
+def clean(value):
+    return (value or "").strip().strip("`").strip().strip("*").strip()
+
+
+def parse_field(body, field):
+    m = re.search(rf"^\|\s*{field}\s*\|\s*(.+?)\s*\|\s*$", body, re.M)
+    if not m:
+        m = re.search(rf"^[-*]?\s*{field}\s*[:：]\s*(.+?)\s*$", body, re.M)
+    value = clean(m.group(1)) if m else ""
+    return "" if value in ("-", "—", "–") else value
+
+
+def strip_tail_paren(text):
+    return re.sub(r"\s*[（(][^（）()]*[）)]\s*$", "", text).strip()
+
+
+def filename_part(text):
+    text = text.replace("/", " & ")
+    text = re.sub(r'[\\:*?"<>|]', " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def match_file(body, title, song, file_field, repo_files):
+    if file_field in repo_files:
+        return file_field
+    decoded = urllib.parse.unquote(body)
+    for name in repo_files:
+        if name in body or name in decoded:
             return name
-    title = release.get("name") or ""
-    for name in filenames:
-        stem = name[:-5] if name.lower().endswith(".ttml") else name
-        if stem and (stem in title or title in stem
-                     or stem.split("（")[0].strip() in title):
-            return name
-    return None
+    for key in (song, title):
+        if not key:
+            continue
+        for name in repo_files:
+            stem = name[:-5]
+            if stem == key or stem.startswith(key + " - "):
+                return name
+    return file_field if file_field.endswith(".ttml") else ""
+
+
+def extract_sources(body):
+    urls = []
+    for url in re.findall(r"https?://[^\s)>\]]+", body):
+        url = url.rstrip(".,，。")
+        if f"github.com/{REPO}/" in url or f"raw.githubusercontent.com/{REPO}/" in url:
+            continue
+        if url not in urls:
+            urls.append(url)
+    return urls
+
+
+def build_body(title, song, artist, target_file, contributor, sources):
+    quoted = urllib.parse.quote(target_file)
+    raw = f"https://raw.githubusercontent.com/{REPO}/main/{quoted}"
+    blob = f"https://github.com/{REPO}/blob/main/{quoted}"
+    lines = [
+        f"# 🎵 {title}",
+        "",
+        "| 项目 | 内容 |",
+        "| --- | --- |",
+        f"| 歌名 | {song} |",
+        f"| 歌手 | {artist or '—'} |",
+        f"| 文件 | `{target_file}` |",
+        f"| 贡献者 | {contributor} |",
+        "",
+        f"[⬇️ 下载歌词]({raw})　[👀 在线预览]({blob})",
+        "",
+        "> 下载按钮保存的文件名即完整的「歌名 - 歌手」；下方附件因 GitHub "
+        "会净化非 ASCII 附件名，页面以完整 label 显示。",
+    ]
+    if sources:
+        links = " · ".join(f"[来源{i + 1}]({u})" for i, u in enumerate(sources))
+        lines += ["", f"歌词来源：{links}"]
+    return "\n".join(lines) + "\n"
 
 
 def main():
     if not TOKEN:
-        print("无 GH_TOKEN，跳过附件 label 修复", file=sys.stderr)
-        return 0
-    files = {p.name: p for p in ROOT.rglob("*.ttml") if ".git" not in p.parts}
-    filenames = list(files)
-    releases = api(f"/repos/{REPO}/releases?per_page=100")
-    fixed = uploaded = 0
-    for rel in releases:
-        target = match_filename(rel, filenames)
-        if not target:
+        print("缺少 GH_TOKEN/GITHUB_TOKEN", file=sys.stderr)
+        return 1
+    repo_files = repo_ttml_files()
+    changed = 0
+    for rel in list_releases():
+        if rel.get("draft"):
             continue
-        assets = [a for a in (rel.get("assets") or [])
-                  if (a.get("name") or "").lower().endswith(".ttml")]
+        body = rel.get("body") or ""
+        old_title = (rel.get("name") or "").strip()
+        song = parse_field(body, "歌名")
+        artist = parse_field(body, "歌手")
+        file_field = parse_field(body, "文件")
+        contributor = parse_field(body, "贡献者")
+        matched = match_file(body, old_title, song, file_field, repo_files)
+        file_song = file_artist = ""
+        if matched.endswith(".ttml") and " - " in matched[:-5]:
+            file_song, file_artist = matched[:-5].split(" - ", 1)
+        if song and " - " in song:
+            head, tail = song.split(" - ", 1)
+            if not artist:
+                song, artist = head.strip(), tail.strip()
+            else:
+                song = head.strip()
+        song = song or file_song or strip_tail_paren(old_title)
+        artist = artist or file_artist
+        artist_title = filename_part(strip_tail_paren(artist))
+        title = f"{song} - {artist_title}" if artist_title else song
+        if matched and " - " in matched[:-5]:
+            target_file = matched
+        elif song and artist_title:
+            target_file = f"{filename_part(song)} - {artist_title}.ttml"
+        else:
+            target_file = matched or f"{filename_part(song)}.ttml"
+            print(f"警告：{old_title} 缺歌手信息，无法补全文件名")
+        if matched and matched != target_file and (ROOT / matched).exists():
+            if (ROOT / target_file).exists():
+                print(f"警告：{target_file} 已存在，跳过重命名 {matched}")
+                target_file = matched
+            else:
+                (ROOT / matched).rename(ROOT / target_file)
+                repo_files = [target_file if n == matched else n for n in repo_files]
+                print(f"重命名仓库文件：{matched} -> {target_file}")
+                changed += 1
+        if not contributor:
+            login = (rel.get("author") or {}).get("login", "")
+            contributor = ("自动发布（@github-actions）" if login in ("github-actions[bot]", "github-actions")
+                           else f"@{login}" if login else "—")
+        new_body = build_body(title, song, strip_tail_paren(artist), target_file,
+                              contributor, extract_sources(body))
+        if old_title != title or body.strip() != new_body.strip():
+            api(f"/repos/{REPO}/releases/{rel['id']}", method="PATCH",
+                payload={"name": title, "body": new_body})
+            print(f"更新发行版：{old_title} -> {title}")
+            changed += 1
+        assets = [a for a in rel.get("assets", [])
+                  if a["name"].lower().endswith(".ttml")
+                  or (a.get("label") or "").lower().endswith(".ttml")]
         if not assets:
-            upload_asset(rel["id"], files[target])
-            print(f"已补传附件：{rel.get('tag_name')} ← 「{target}」")
-            uploaded += 1
-            continue
+            local = ROOT / target_file
+            if local.exists():
+                upload_asset(rel, local, target_file)
+                print(f"{title}：补传附件 label={target_file}")
+                changed += 1
+            else:
+                print(f"警告：{title} 无附件且仓库无 {target_file}")
         for asset in assets:
-            if asset.get("label"):
-                continue  # 已有显示名，不动
-            if asset.get("name") == target:
-                continue  # 名字没被净化
-            api(f"/repos/{REPO}/releases/assets/{asset['id']}",
-                method="PATCH", payload={"label": target})
-            print(f"已补 label：{rel.get('tag_name')} 附件 "
-                  f"{asset.get('name')} → 显示「{target}」")
-            fixed += 1
-    print(f"附件修复完成：补传 {uploaded} 个，补 label {fixed} 个。")
+            if asset.get("label") != target_file:
+                api(f"/repos/{REPO}/releases/assets/{asset['id']}", method="PATCH",
+                    payload={"label": target_file})
+                print(f"{title}：附件 label {asset.get('label')} -> {target_file}")
+                changed += 1
+    print(f"完成，共 {changed} 处更新")
     return 0
 
 
