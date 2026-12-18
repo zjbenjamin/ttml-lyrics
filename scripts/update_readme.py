@@ -128,18 +128,21 @@ def avatar_svg(user, cx, cy, r, clip_id):
                 f'clip-path="url(#{clip_id})"/>')
     else:
         initial = escape((user[:1] or "?").upper())
-        body = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#dafbe1"/>'
+        body = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#1d2b4f"/>'
                 f'<text x="{cx}" y="{cy + r * 0.36:.0f}" text-anchor="middle" '
-                f'font-size="{r:.0f}" font-weight="700" fill="#1a7f37" '
+                f'font-size="{r:.0f}" font-weight="700" fill="#3ddc97" '
                 f'font-family="system-ui,sans-serif">{initial}</text>')
     return body + f'<circle class="aring" cx="{cx}" cy="{cy}" r="{r + 2}"/>'
 
 
-# ---- 清新码农风设计系统（浅色代码窗 + 终端绿/代码蓝）----
+# ---- 深夜歌词板设计系统（深蓝紫渐变 + 珊瑚红/薄荷/天蓝，与主页/TTML 仓库同调）----
+# 夜间模式：卡片自带深色底 + 蓝紫夜光描边，在 GitHub 深色底 #0d1117 上不糊成一片；
+# 白天深卡压白底同样成立。正文 Markdown 随 GitHub 主题自动变色。
 _FONT = "'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif"
 _MONO = "ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace"
-_INK, _MUTED, _LINE = "#1f2328", "#59636e", "#d0d7de"
-_GREEN, _BLUE, _PURPLE = "#1a7f37", "#0969da", "#8250df"
+_INK, _MUTED, _LINE = "#f5f7ff", "#a7b0d8", "#2e3768"
+_CORAL, _MINT, _SKY, _VIOLET, _AMBER = "#ff5c7a", "#3ddc97", "#56c8ff", "#b18cff", "#ffc24b"
+_GREEN, _BLUE, _PURPLE = _MINT, _SKY, _VIOLET  # 旧名别名
 
 
 def _glass_css(extra=""):
@@ -147,12 +150,12 @@ def _glass_css(extra=""):
 .title{{font:800 32px {_FONT};fill:{_INK};letter-spacing:.5px}}
 .sub{{font:500 14px {_MONO};fill:{_MUTED};letter-spacing:1px}}
 .rise{{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}}
-.dot{{fill:#2da44e;animation:pulse 1.8s ease-in-out infinite}}
-.livering{{fill:none;stroke:#2da44e;stroke-width:1.5;animation:livering 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}}
-.live{{font:700 12px {_MONO};fill:{_GREEN};letter-spacing:2px}}
-.tile{{fill:#ffffff;stroke:{_LINE}}}
-.accent{{fill:{_GREEN}}}
-.cursor{{fill:{_GREEN};animation:blink 1.1s steps(1) infinite}}
+.dot{{fill:{_MINT};animation:pulse 1.8s ease-in-out infinite}}
+.livering{{fill:none;stroke:{_MINT};stroke-width:1.5;animation:livering 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+.live{{font:700 12px {_MONO};fill:{_MINT};letter-spacing:2px}}
+.tile{{fill:#161b36;stroke:{_LINE}}}
+.accent{{fill:{_CORAL}}}
+.cursor{{fill:{_CORAL};animation:blink 1.1s steps(1) infinite}}
 @keyframes pulse{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
 @keyframes livering{{0%{{transform:scale(.45);opacity:.9}}100%{{transform:scale(1.7);opacity:0}}}}
 @keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
@@ -162,115 +165,135 @@ def _glass_css(extra=""):
 
 
 def _glass_bg(h, filename="lyrics.ttml"):
-    """浅色代码窗：白底 + 顶栏圆点/文件名 + 左侧行号槽 + 细边框。"""
-    nums = "".join(
-        f'<text class="ln" x="26" y="{86 + i * 34}" text-anchor="end">{i + 1}</text>'
-        for i in range(max(0, (h - 96) // 34)))
+    """深夜歌词板底：蓝紫渐变 + 珊瑚/天蓝光晕 + 顶栏 + 夜光描边。"""
     return f"""<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0b1026"/><stop offset=".55" stop-color="#1a0f2e"/>
+<stop offset="1" stop-color="#2b0f1e"/></linearGradient>
+<radialGradient id="glowA"><stop offset="0" stop-color="#fa2c55" stop-opacity=".38"/>
+<stop offset="1" stop-color="#fa2c55" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB"><stop offset="0" stop-color="#56c8ff" stop-opacity=".30"/>
+<stop offset="1" stop-color="#56c8ff" stop-opacity="0"/></radialGradient>
 <clipPath id="clip"><rect width="900" height="{h}" rx="16"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
-<rect width="900" height="{h}" fill="#ffffff"/>
-<rect width="900" height="44" fill="#f6f8fa"/>
-<rect y="44" width="900" height="1" fill="{_LINE}"/>
-<rect y="45" width="44" height="{h - 45}" fill="#f6f8fa"/>
-<rect x="44" y="45" width="1" height="{h - 45}" fill="#eaeef2"/>
+<rect width="900" height="{h}" fill="url(#bg)"/>
+<circle cx="830" cy="-30" r="260" fill="url(#glowA)"/>
+<circle cx="40" cy="{h + 30}" r="240" fill="url(#glowB)"/>
+<rect width="900" height="44" fill="#ffffff" fill-opacity=".05"/>
+<rect y="44" width="900" height="1" fill="#aab8ff" fill-opacity=".22"/>
 </g>
 <circle cx="26" cy="22" r="6" fill="#ff5f57"/><circle cx="46" cy="22" r="6" fill="#febc2e"/><circle cx="66" cy="22" r="6" fill="#28c840"/>
 <text x="88" y="27" font-family="{_MONO}" font-size="13.5" fill="{_MUTED}">{escape(filename)}</text>
-<style>.ln{{font:400 12px {_MONO};fill:#b6bfc9}}</style>
-{nums}
-<rect width="898" height="{h - 2}" x="1" y="1" rx="15" fill="none" stroke="{_LINE}"/>"""
+<rect width="897" height="{h - 3}" x="1.5" y="1.5" rx="15" fill="none" stroke="#aab8ff" stroke-opacity=".5" stroke-width="1.6"/>"""
 
 
 def _live_pill(x=748, y=64):
-    # 宽 112：圆点 + LIVE 左右留白均衡，右缘与下方卡片（860）对齐
-    return f"""<rect x="{x}" y="{y}" width="112" height="34" rx="17" fill="#dafbe1" stroke="#aceebb"/>
+    return f"""<rect x="{x}" y="{y}" width="112" height="34" rx="17" fill="#0e2a22" stroke="#1f6f52"/>
 <circle class="livering" cx="{x + 26}" cy="{y + 17}" r="11"/>
 <circle class="dot" cx="{x + 26}" cy="{y + 17}" r="5"/>
 <text class="live" x="{x + 42}" y="{y + 22}">LIVE</text>"""
 
 
 def banner_svg():
-    """横幅：清新代码窗 + $ 命令行 + 功能小胶囊 + 均衡器。"""
-    h = 268
+    """横幅：深夜歌词板 + 音译/原文/翻译三行扫光 + 功能胶囊 + 均衡器。"""
+    h = 332
     pills = ["逐字注音", "歌词翻译", "时间轴对齐", "一键贡献"]
     pill_svg, px = [], 76
     for i, t in enumerate(pills):
         w = 40 + len(t) * 17
         pill_svg.append(
             f'<g class="rise" style="animation-delay:{0.15 + i * 0.12:.2f}s">'
-            f'<rect x="{px}" y="208" width="{w}" height="34" rx="17" '
-            f'fill="#f6f8fa" stroke="{_LINE}"/>'
-            f'<text class="hash" x="{px + 16}" y="230">#</text>'
-            f'<text class="pill" x="{px + 34}" y="230">{t}</text></g>')
+            f'<rect x="{px}" y="282" width="{w}" height="34" rx="17" '
+            f'fill="#161b36" stroke="{_LINE}"/>'
+            f'<text class="hash" x="{px + 16}" y="304">#</text>'
+            f'<text class="pill" x="{px + 34}" y="304">{t}</text></g>')
         px += w + 14
-    # 均衡器压在音符圆下方（圆底 172，柱顶 ≥184），不与圆圈相交
     bars = "".join(
         f'<rect class="eq" style="animation-delay:{i * 0.14:.2f}s" '
-        f'x="{748 + i * 18}" y="{228 - bh}" width="9" height="{bh}" rx="4.5"/>'
+        f'x="{748 + i * 18}" y="{300 - bh}" width="9" height="{bh}" rx="4.5"/>'
         for i, bh in enumerate([20, 34, 44, 28, 40, 24]))
     extra = f"""
-.eyebrow{{font:600 15px {_MONO};fill:{_GREEN}}}
+.eyebrow{{font:600 15px {_MONO};fill:{_MINT}}}
 .big{{font:800 56px {_FONT};fill:{_INK};letter-spacing:1px}}
 .bsub{{font:400 19px {_FONT};fill:{_MUTED}}}
 .pill{{font:600 15px {_FONT};fill:{_INK}}}
-.hash{{font:700 15px {_MONO};fill:{_GREEN}}}
-.note{{font-size:56px;fill:{_GREEN};animation:float 3.6s ease-in-out infinite}}
-.eq{{fill:#2da44e;opacity:.75;transform-box:fill-box;transform-origin:bottom;animation:eq 1.15s ease-in-out infinite alternate}}
-.orbit{{fill:none;stroke:#aceebb;stroke-width:1.4;stroke-dasharray:4 7;animation:spin 26s linear infinite;transform-box:fill-box;transform-origin:center}}
+.hash{{font:700 15px {_MONO};fill:{_CORAL}}}
+.note{{font-size:56px;fill:#ffffff;animation:float 3.6s ease-in-out infinite}}
+.eq{{fill:{_CORAL};opacity:.85;transform-box:fill-box;transform-origin:bottom;animation:eq 1.15s ease-in-out infinite alternate}}
+.orbit{{fill:none;stroke:#aab8ff;stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:4 7;animation:spin 26s linear infinite;transform-box:fill-box;transform-origin:center}}
+.roman{{font:500 13px {_MONO};fill:{_MINT};letter-spacing:2px}}
+.lyric{{font:800 23px {_FONT};fill:{_INK};letter-spacing:3px}}
+.trans{{font:400 13.5px {_FONT};fill:{_MUTED}}}
+.sweep{{animation:sweep 3.4s ease-in-out infinite}}
 @keyframes float{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-9px)}}}}
 @keyframes eq{{from{{transform:scaleY(.45)}}to{{transform:scaleY(1)}}}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
+@keyframes sweep{{0%{{transform:translateX(-180px)}}55%,100%{{transform:translateX(640px)}}}}
 """
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="TTML 歌词仓库">
 {_glass_css(extra)}
 {_glass_bg(h, "ttml-lyrics/README.md")}
-<text class="eyebrow rise" x="76" y="84">$ git clone ttml-lyrics &amp;&amp; sing</text>
-<text class="big rise" style="animation-delay:.08s" x="74" y="146">TTML 歌词仓库</text>
-<text class="bsub rise" style="animation-delay:.16s" x="76" y="184">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
-<rect class="cursor" x="446" y="164" width="10" height="22"/>
+<defs>
+<linearGradient id="noteGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fa2c55"/><stop offset="1" stop-color="#8250df"/></linearGradient>
+<linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+<stop offset=".5" stop-color="#ffffff" stop-opacity=".16"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<clipPath id="strip"><rect x="68" y="200" width="572" height="66" rx="14"/></clipPath>
+</defs>
+<text class="eyebrow rise" x="76" y="82">$ git clone ttml-lyrics &amp;&amp; sing</text>
+<text class="big rise" style="animation-delay:.08s" x="74" y="144">TTML 歌词仓库</text>
+<text class="bsub rise" style="animation-delay:.16s" x="76" y="180">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
+<rect class="cursor" x="446" y="160" width="10" height="22"/>
+<g class="rise" style="animation-delay:.24s">
+<rect x="68" y="200" width="572" height="66" rx="14" fill="#10142c" stroke="{_LINE}"/>
+<g clip-path="url(#strip)"><rect class="sweep" x="68" y="200" width="180" height="66" fill="url(#sweepGrad)"/></g>
+<text class="roman" x="92" y="224">zhu zi zhu yin · shi jian zhou dui qi</text>
+<text class="lyric" x="92" y="250">逐字注音，时间轴对齐</text>
+<rect x="92" y="256" width="44" height="3" rx="1.5" fill="{_CORAL}"/>
+</g>
 {chr(10).join(pill_svg)}
-<circle cx="790" cy="118" r="54" fill="#dafbe1" stroke="#aceebb"/>
-<circle class="orbit" cx="790" cy="118" r="68"/>
-<text class="note" x="790" y="138" text-anchor="middle">♪</text>
+<circle cx="790" cy="128" r="54" fill="url(#noteGrad)"/>
+<circle class="orbit" cx="790" cy="128" r="68"/>
+<text class="note" x="790" y="148" text-anchor="middle">♪</text>
 {bars}
 </svg>
 '''
 
 
 def head_pill_svg(text, live=False):
-    """板块标题小胶囊：浅底 + // 注释符（实时板块绿点呼吸）。"""
-    # 文字 17px：左内边距（// 或绿点占位）+ 字宽 + 右内边距 18，左右均衡
+    """板块标题小胶囊：深色底 + 夜光描边 + 珊瑚 //（实时板块绿点呼吸）。"""
     w = 60 + len(text) * 17
     dot = ('<circle class="livering" cx="24" cy="18" r="10"/>'
            '<circle class="dot" cx="24" cy="18" r="5"/>') if live else \
-          f'<text x="14" y="24" font-family="{_MONO}" font-size="15" font-weight="700" fill="{_GREEN}">//</text>'
+          f'<text x="14" y="24" font-family="{_MONO}" font-size="15" font-weight="700" fill="{_CORAL}">//</text>'
     tx = 40 if live else 42
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="36" viewBox="0 0 {w} 36" role="img" aria-label="{escape(text)}">
 {_glass_css(f".t{{font:700 17px {_FONT};fill:{_INK};letter-spacing:1px}}")}
-<rect width="{w - 2}" height="34" x="1" y="1" rx="17" fill="#f6f8fa" stroke="{_LINE}"/>
+<rect width="{w - 2}" height="34" x="1" y="1" rx="17" fill="#141a38" stroke="#aab8ff" stroke-opacity=".5" stroke-width="1.4"/>
 {dot}<text class="t" x="{tx}" y="24">{escape(text)}</text>
 </svg>
 '''
 
 
 def stats_svg(n_songs, n_releases, n_users, total_points):
-    """实时贡献统计：四块浅色指标砖，等宽大数字。"""
+    """实时贡献统计：四块深色指标砖，等宽大数字 + 彩色侧条。"""
     h = 252
     metrics = [
-        (str(n_songs), "首", "歌词总数", _GREEN),
-        (str(n_releases), "个", "发行版", _BLUE),
-        (str(n_users), "人", "贡献者", _PURPLE),
-        (str(total_points), "分", f"总贡献值 · 每首 {POINTS_PER_SONG} 分", "#bc4c00"),
+        (str(n_songs), "首", "歌词总数", _CORAL),
+        (str(n_releases), "个", "发行版", _SKY),
+        (str(n_users), "人", "贡献者", _VIOLET),
+        (str(total_points), "分", f"总贡献值 · 每首 {POINTS_PER_SONG} 分", _AMBER),
     ]
     tiles = []
     for i, (num, unit, label, color) in enumerate(metrics):
-        # 4 砖 ×186 + 3 间隔 ×16 = 792，与其他卡片同宽（68→860）
         x = 68 + i * 202
         tiles.append(f'''<g class="rise" style="animation-delay:{i * 0.13:.2f}s">
 <rect class="tile" x="{x}" y="140" width="186" height="88" rx="14"/>
 <rect x="{x}" y="156" width="4" height="56" rx="2" fill="{color}"/>
+<circle cx="{x + 164}" cy="160" r="4" fill="{color}"/>
 <text class="num" x="{x + 24}" y="188">{escape(num)}<tspan class="unit"> {escape(unit)}</tspan></text>
 <text class="mlabel" x="{x + 24}" y="214">{escape(label)}</text></g>''')
     extra = f"""
@@ -290,12 +313,12 @@ def stats_svg(n_songs, n_releases, n_users, total_points):
 
 
 def card(title, lines, h=200):
-    """通用浅色卡（鸣谢等）：标题 + 正文行。"""
+    """通用深色卡（鸣谢等）：标题 + 正文行。"""
     texts = "".join(
         f'<text class="line rise" style="animation-delay:{0.1 + i * 0.13:.2f}s" '
         f'x="76" y="{140 + i * 36}">{escape(l)}</text>'
         for i, l in enumerate(lines))
-    extra = f".line{{font:400 20px {_FONT};fill:#424a53}}"
+    extra = f".line{{font:400 20px {_FONT};fill:#d6dcf5}}"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="{escape(title)}">
 {_glass_css(extra)}
 {_glass_bg(h, "thanks.md")}
@@ -307,7 +330,7 @@ def card(title, lines, h=200):
 
 
 def contributors_svg(per_user):
-    """头像墙：每位贡献者一行浅色卡，头像绿环，右侧贡献值胶囊。"""
+    """头像墙：每位贡献者一行深色卡，头像珊瑚环，右侧贡献值胶囊。"""
     rows = sorted(per_user.items(), key=lambda kv: -kv[1])[:8]
     if not rows:
         rows = [(REPO.split("/")[0], 0)]
@@ -325,14 +348,14 @@ def contributors_svg(per_user):
 {avatar_svg(user, 130, cy, 27, f"a{i}")}
 <text class="name" x="176" y="{cy - 4}">@{escape(user)}</text>
 <text class="meta" x="176" y="{cy + 26}">贡献 {n} 首歌词</text>
-<rect x="{832 - pw}" y="{cy - 19}" width="{pw}" height="38" rx="19" fill="#dafbe1" stroke="#aceebb"/>
+<rect x="{832 - pw}" y="{cy - 19}" width="{pw}" height="38" rx="19" fill="#0e2a22" stroke="#1f6f52"/>
 <text class="pts" x="{832 - pw / 2:.0f}" y="{cy + 7}" text-anchor="middle">{pts}</text>
 </g>''')
     extra = f"""
 .name{{font:700 22px {_MONO};fill:{_INK}}}
 .meta{{font:400 16px {_FONT};fill:{_MUTED}}}
-.pts{{font:700 17px {_FONT};fill:{_GREEN}}}
-.aring{{fill:none;stroke:#2da44e;stroke-width:2.5;animation:pulse 2.6s ease-in-out infinite}}
+.pts{{font:700 17px {_FONT};fill:{_MINT}}}
+.aring{{fill:none;stroke:{_CORAL};stroke-width:2.5;animation:pulse 2.6s ease-in-out infinite}}
 """
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="贡献者头像墙">
 {_glass_css(extra)}
@@ -402,11 +425,10 @@ def _wrap_text(text, max_w, font=20):
 
 
 def recent_svg(rows):
-    """最近上传卡：浅色代码窗、歌名/歌手分行、完整折行不截断。"""
+    """最近上传卡：深夜歌词板、歌名/歌手分行、完整折行不截断。"""
     items = rows or [("", "暂无歌词，期待第一首贡献。", "")]
     parts, y = [], 140
     for i, (date, stem, user) in enumerate(items):
-        # 文件名约定「歌名 - 歌手」：从右拆，歌名里带「 - 」不误拆歌手
         song, sep, artist = stem.rpartition(" - ")
         if not sep:
             song, artist = stem, ""
@@ -418,7 +440,7 @@ def recent_svg(rows):
             f'<g class="rise" style="animation-delay:{delay}">'
             f'<rect class="tile" x="68" y="{y}" width="792" height="{row_h}" rx="16"/>'
             f'<rect class="accent" x="68" y="{y + 18}" width="4" height="{row_h - 36}" rx="2"/>'
-            f'<circle cx="118" cy="{y + 40}" r="21" fill="#dafbe1" stroke="#aceebb"/>'
+            f'<circle cx="118" cy="{y + 40}" r="21" fill="#2b1230" stroke="{_CORAL}" stroke-opacity=".65"/>'
             f'<text class="numt" x="118" y="{y + 48}" text-anchor="middle">{i + 1:02d}</text>')
         ty = y + 46
         for tl in song_lines:
@@ -435,9 +457,9 @@ def recent_svg(rows):
     h = y + 22
     extra = f"""
 .song{{font:700 23px {_FONT};fill:{_INK}}}
-.artist{{font:500 18px {_FONT};fill:{_BLUE}}}
+.artist{{font:500 18px {_FONT};fill:{_SKY}}}
 .meta{{font:400 14px {_MONO};fill:{_MUTED}}}
-.numt{{font:800 16px {_MONO};fill:{_GREEN}}}
+.numt{{font:800 16px {_MONO};fill:{_CORAL}}}
 """
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="最近上传">
 {_glass_css(extra)}
@@ -474,9 +496,9 @@ _SEARCH_BUTTONS = (
     '<p align="center">\n'
     '  <a href="https://zjbenjamin.github.io/ttml-xiu-gai/">'
     '<img alt="搜索歌词" src="https://img.shields.io/badge/'
-    '搜索歌词-歌名%20%2F%20歌手-1a7f37?style=flat"></a>\n'
+    '搜索歌词-歌名%20%2F%20歌手-fa2c55?style=flat&labelColor=141a38"></a>\n'
     '  <a href="#歌词列表"><img alt="歌词列表" '
-    'src="https://img.shields.io/badge/歌词列表-全部歌词-0969da?style=flat"></a>\n'
+    'src="https://img.shields.io/badge/歌词列表-全部歌词-56c8ff?style=flat&labelColor=141a38"></a>\n'
     '</p>\n')
 
 _SEARCH_BLOCK = (
@@ -652,11 +674,11 @@ def main():
                        + quote(f.name))
         preview_btn = (
             f'<a href="{escape(preview_url, quote=True)}"><img alt="预览歌词" '
-            f'src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat"></a>')
+            f'src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a>')
         if asset_url:
             buttons = preview_btn + " " + (
                 f'<a href="{escape(asset_url, quote=True)}"><img alt="下载文件" '
-                f'src="https://img.shields.io/badge/下载-.ttml-1a7f37?style=flat"></a>')
+                f'src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a>')
         else:
             buttons = preview_btn
         return f'<p><strong>{escape(f.stem)}</strong><br>{buttons}</p>'
