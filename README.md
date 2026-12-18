@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=45967eff" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=5d49ed23" alt="最近上传" width="900">
 </p>
 
 <img src="assets/head-lyrics.svg" alt="歌词列表" height="36">
