@@ -12,10 +12,9 @@ on:
     paths: ['**.ttml']
   workflow_dispatch:
     inputs:
-      file:
-        description: '手动补跑：填歌词文件路径，或填提交 SHA 重跑该提交新增的歌词；留空处理最近一次提交'
+      target:
+        description: '歌词文件路径或提交 SHA（补跑用）'
         required: false
-        type: string
 
 permissions:
   contents: write
@@ -37,7 +36,7 @@ jobs:
           ACTOR: ${{ github.actor }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
-          MANUAL_FILE: ${{ inputs.file }}
+          TARGET: ${{ inputs.target }}
         run: |
           python3 - <<'PY'
           import hashlib
@@ -163,28 +162,43 @@ jobs:
                       pass  # tag 可能已被占用/不存在，不掩盖主错误
 
 
+          def md_escape(s):
+              return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", s or "")
+
+
           def notes_for(path):
               name = stem_clean(Path(path).stem)
+              parts = re.split(r"\s+[-–—]\s+", name, maxsplit=1)
+              title = parts[0]
+              artist = parts[1] if len(parts) > 1 else ""
               size = Path(path).stat().st_size
+              size_text = f"{size / 1024:.1f} KB" if size >= 1024 else f"{size} 字节"
               blob = f"https://github.com/{REPO}/blob/main/{urllib.parse.quote(path)}"
-              return f"""## 🎵 {name}
+              raw = f"https://raw.githubusercontent.com/{REPO}/main/{urllib.parse.quote(path)}"
+              preview = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview="
+                         + urllib.parse.quote(Path(path).name))
+              rows = [f"| 🎤 歌名 | {md_escape(title)} |"]
+              if artist:
+                  rows.append(f"| 🌟 歌手 | {md_escape(artist)} |")
+              rows += [
+                  f"| 📄 文件 | `{Path(path).name}` |",
+                  f"| 💾 大小 | {size_text} |",
+                  f"| 🙌 贡献者 | @{ACTOR} |",
+                  "| 🛠️ 来源 | [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献 |",
+              ]
+              return f"""## 🎵 {md_escape(name)}
 
-          ### 歌词来源
-          - 贡献者：@{ACTOR}
-          - 贡献者头像：<img src="https://github.com/{ACTOR}.png?size=64" width="36" height="36" alt="@{ACTOR}">
-          - 来源：由 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献
-          - 仓库文件：[`{path}`]({blob})
+          > TTML 逐字歌词 · 由 @{ACTOR} 一键贡献
 
-          ### 文件信息
-          - 文件名：`{Path(path).name}`
-          - 格式：TTML（逐字时间轴，含注音/翻译以文件实际内容为准）
-          - 大小：{size} 字节
+          | 项目 | 内容 |
+          | --- | --- |
+          {chr(10).join(rows)}
 
-          ### 下载说明
-          点下方附件 `{Path(path).name}` 即可直接下载歌词文件，导入支持 TTML 的播放器（如光锥音乐）使用。
+          [⬇️ **下载歌词**]({raw})　[▶️ **预览歌词**]({preview})　[📂 **仓库文件**]({blob})
 
-          ### 鸣谢
-          感谢 @{ACTOR} 的贡献。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
+          ---
+
+          附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。感谢 @{ACTOR} 的贡献。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
           """
 
 
@@ -245,26 +259,29 @@ jobs:
 
 
           def added_files():
-              manual = os.environ.get("MANUAL_FILE", "").strip()
-              if manual and manual.endswith(".ttml"):
-                  return [manual]
-              if manual:  # 提交 SHA：重跑该提交新增的歌词
-                  os.environ["BEFORE"] = manual + "^"
-                  os.environ["AFTER"] = manual
+              target = (os.environ.get("TARGET") or "").strip()
+              if target:
+                  if Path(target).is_file():
+                      return [target]
+                  out = subprocess.run(
+                      ["git", "-c", "core.quotepath=false", "diff-tree",
+                       "--no-commit-id", "--name-only", "-r", "-z",
+                       "--diff-filter=A", target, "--", "*.ttml"],
+                      capture_output=True, text=True)
+                  return [x for x in out.stdout.split("\0") if x.strip()]
               before = os.environ.get("BEFORE", "")
               after = os.environ.get("AFTER", "HEAD")
               if not before or set(before) == {"0"}:
                   before = "HEAD^"
-              out = subprocess.run(
-                  ["git", "-c", "core.quotepath=false", "diff", "--name-only", "-z", "--diff-filter=A",
-                   before, after, "--", "*.ttml"],
-                  capture_output=True, text=True)
-              if out.returncode != 0:
+              for rng in [(before, after), ("HEAD^", "HEAD")]:
                   out = subprocess.run(
-                      ["git", "-c", "core.quotepath=false", "diff", "--name-only", "-z", "--diff-filter=A",
-                       "HEAD^", "HEAD", "--", "*.ttml"],
+                      ["git", "-c", "core.quotepath=false", "diff",
+                       "--name-only", "-z", "--diff-filter=A",
+                       rng[0], rng[1], "--", "*.ttml"],
                       capture_output=True, text=True)
-              return [p for p in out.stdout.split("\0") if p.strip()]
+                  if out.returncode == 0:
+                      return [x for x in out.stdout.split("\0") if x.strip()]
+              return []
 
 
           def main():
