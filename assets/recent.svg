@@ -53,28 +53,28 @@
 <circle class="dot" cx="742" cy="49" r="5"/>
 <text class="live" x="758" y="54">LIVE</text>
 <g class="row" style="animation-delay:0.00s"><rect class="rowbg" x="40" y="118" width="820" height="120" rx="20"/><rect class="accent" x="40" y="136" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="160" r="21"/><text class="numt" x="92" y="168" text-anchor="middle">01</text>
-<text class="song" x="132" y="166">打上花火</text>
-<text class="artist" x="132" y="199">DAOKO &amp; 米津玄師</text>
+<text class="song" x="132" y="166">Trouble Maker</text>
+<text class="artist" x="132" y="199">Trouble Maker</text>
 <text class="meta" x="828" y="222" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="row" style="animation-delay:0.16s"><rect class="rowbg" x="40" y="254" width="820" height="120" rx="20"/><rect class="accent" x="40" y="272" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="296" r="21"/><text class="numt" x="92" y="304" text-anchor="middle">02</text>
-<text class="song" x="132" y="302">再会</text>
-<text class="artist" x="132" y="335">Vaundy</text>
+<text class="song" x="132" y="302">打上花火</text>
+<text class="artist" x="132" y="335">DAOKO &amp; 米津玄師</text>
 <text class="meta" x="828" y="358" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="row" style="animation-delay:0.32s"><rect class="rowbg" x="40" y="390" width="820" height="120" rx="20"/><rect class="accent" x="40" y="408" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="432" r="21"/><text class="numt" x="92" y="440" text-anchor="middle">03</text>
-<text class="song" x="132" y="438">Ai Đưa Em Về (降低皮质醇 Boblues Remix)</text>
-<text class="artist" x="132" y="471">Tia Lê Thiện Hiếu Boblues</text>
+<text class="song" x="132" y="438">再会</text>
+<text class="artist" x="132" y="471">Vaundy</text>
 <text class="meta" x="828" y="494" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="row" style="animation-delay:0.48s"><rect class="rowbg" x="40" y="526" width="820" height="120" rx="20"/><rect class="accent" x="40" y="544" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="568" r="21"/><text class="numt" x="92" y="576" text-anchor="middle">04</text>
-<text class="song" x="132" y="574">タングステン</text>
-<text class="artist" x="132" y="607">LIL LEAGUE from EXILE TRIBE</text>
+<text class="song" x="132" y="574">Ai Đưa Em Về (降低皮质醇 Boblues Remix)</text>
+<text class="artist" x="132" y="607">Tia Lê Thiện Hiếu Boblues</text>
 <text class="meta" x="828" y="630" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 <g class="row" style="animation-delay:0.64s"><rect class="rowbg" x="40" y="662" width="820" height="120" rx="20"/><rect class="accent" x="40" y="680" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="704" r="21"/><text class="numt" x="92" y="712" text-anchor="middle">05</text>
-<text class="song" x="132" y="710">メロドラマ</text>
-<text class="artist" x="132" y="743">なとり (natori) imase</text>
+<text class="song" x="132" y="710">タングステン</text>
+<text class="artist" x="132" y="743">LIL LEAGUE from EXILE TRIBE</text>
 <text class="meta" x="828" y="766" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 </svg>
