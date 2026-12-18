@@ -1,46 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="616" viewBox="0 0 900 616" role="img" aria-label="最近上传">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="824" viewBox="0 0 900 824" role="img" aria-label="最近上传">
 <style>
-.title{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}
-.sub{font:400 16px system-ui,'PingFang SC',sans-serif;fill:#9aa7c7}
-.song{font:600 20px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f3f4f6}
-.meta{font:400 16px system-ui,sans-serif;fill:#93a7d8}
-.rowbg{fill:rgba(255,255,255,.055);stroke:rgba(255,255,255,.09)}
-.num{fill:#93a7d8}.numt{font:700 17px system-ui,sans-serif;fill:#10131c}
+.title{font:800 34px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff;letter-spacing:1px}
+.sub{font:400 15px 'MiSans',system-ui,'PingFang SC',sans-serif;fill:#8b96b5;letter-spacing:2px}
+.song{font:700 23px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#ffffff}
+.artist{font:500 18px 'MiSans',system-ui,'PingFang SC',sans-serif;fill:#aebadd}
+.meta{font:400 14px 'MiSans',system-ui,sans-serif;fill:#7f8cab}
+.numt{font:800 16px system-ui,sans-serif;fill:#dbe4ff}
+.numring{fill:rgba(147,167,216,.14);stroke:rgba(147,167,216,.45);stroke-width:1.2}
+.rowbg{fill:rgba(255,255,255,.045);stroke:rgba(255,255,255,.10)}
+.accent{fill:url(#acc)}
+.live{font:700 12px system-ui,sans-serif;fill:#7ee2a8;letter-spacing:2px}
 .dot{fill:#7ee2a8;animation:pulse 1.8s ease-in-out infinite}
-.glow{animation:drift 14s ease-in-out infinite alternate}
-.row{animation:rise .7s ease both}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ring{fill:none;stroke:#7ee2a8;stroke-width:1.5;animation:ring 1.8s ease-out infinite;transform-origin:742px 49px}
+.glow1{animation:drift 16s ease-in-out infinite alternate}
+.glow2{animation:drift2 20s ease-in-out infinite alternate}
+.sweep{animation:sweep 7s ease-in-out infinite}
+.row{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes drift{from{transform:translate(-50px,-20px)}to{transform:translate(60px,30px)}}
+@keyframes drift2{from{transform:translate(40px,20px)}to{transform:translate(-60px,-30px)}}
+@keyframes sweep{0%,55%{transform:translateX(-420px) skewX(-18deg);opacity:0}70%{opacity:.06}100%{transform:translateX(980px) skewX(-18deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#1b1e28"/><stop offset=".55" stop-color="#12141b"/><stop offset="1" stop-color="#0a0a0c"/>
-</linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#93a7d8" stop-opacity=".28"/><stop offset="1" stop-color="#93a7d8" stop-opacity="0"/></radialGradient></defs>
-<rect width="900" height="616" rx="24" fill="url(#bg)"/>
-<circle class="glow" cx="800" cy="10" r="260" fill="url(#gl)"/>
-<text class="title" x="50" y="52">🎵 最近上传</text>
-<circle class="dot" cx="268" cy="42" r="7"/>
-<text class="sub" x="50" y="78">最新贡献的歌词 · 歌名歌手完整显示</text>
-<g class="row" style="animation-delay:0.00s"><rect class="rowbg" x="36" y="92" width="828" height="81" rx="16"/><circle class="num" cx="74" cy="122" r="17"/><text class="numt" x="74" y="129" text-anchor="middle">1</text>
-<text class="song" x="108" y="130">再会 - Vaundy</text>
-<text class="meta" x="108" y="159">@zjbenjamin　·　2026-12-18</text>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#20242f"/><stop offset=".5" stop-color="#12141b"/><stop offset="1" stop-color="#08090c"/>
+</linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#c7d4f5"/><stop offset="1" stop-color="#5f76b8"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="gl1"><stop offset="0" stop-color="#93a7d8" stop-opacity=".34"/><stop offset="1" stop-color="#93a7d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2"><stop offset="0" stop-color="#ffffff" stop-opacity=".13"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<clipPath id="clip"><rect width="900" height="824" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="900" height="824" fill="url(#bg)"/>
+<circle class="glow1" cx="820" cy="-40" r="320" fill="url(#gl1)"/>
+<circle class="glow2" cx="40" cy="824" r="300" fill="url(#gl2)"/>
+<rect width="900" height="824" fill="url(#glass)"/>
+<rect class="sweep" x="0" y="0" width="150" height="824" fill="#ffffff" opacity="0"/>
 </g>
-<g class="row" style="animation-delay:0.18s"><rect class="rowbg" x="36" y="187" width="828" height="108" rx="16"/><circle class="num" cx="74" cy="217" r="17"/><text class="numt" x="74" y="224" text-anchor="middle">2</text>
-<text class="song" x="108" y="225">Ai Đưa Em Về (降低皮质醇 Boblues Remix) - Tia Lê Thiện Hiếu Bobl</text>
-<text class="song" x="108" y="252">ues</text>
-<text class="meta" x="108" y="281">@zjbenjamin　·　2026-12-18</text>
+<rect width="898" height="822" x="1" y="1" rx="27" fill="none" stroke="rgba(255,255,255,.14)"/>
+<text class="title" x="48" y="60">最近上传</text>
+<text class="sub" x="50" y="90">RECENT UPLOADS · 最新贡献歌词</text>
+<rect x="716" y="32" width="136" height="34" rx="17" fill="rgba(126,226,168,.10)" stroke="rgba(126,226,168,.35)"/>
+<circle class="ring" cx="742" cy="49" r="11"/>
+<circle class="dot" cx="742" cy="49" r="5"/>
+<text class="live" x="758" y="54">LIVE</text>
+<g class="row" style="animation-delay:0.00s"><rect class="rowbg" x="40" y="118" width="820" height="120" rx="20"/><rect class="accent" x="40" y="136" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="160" r="21"/><text class="numt" x="92" y="168" text-anchor="middle">01</text>
+<text class="song" x="132" y="166">再会</text>
+<text class="artist" x="132" y="199">Vaundy</text>
+<text class="meta" x="828" y="222" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
-<g class="row" style="animation-delay:0.36s"><rect class="rowbg" x="36" y="309" width="828" height="81" rx="16"/><circle class="num" cx="74" cy="339" r="17"/><text class="numt" x="74" y="346" text-anchor="middle">3</text>
-<text class="song" x="108" y="347">タングステン - LIL LEAGUE from EXILE TRIBE</text>
-<text class="meta" x="108" y="376">@zjbenjamin　·　2026-12-18</text>
+<g class="row" style="animation-delay:0.16s"><rect class="rowbg" x="40" y="254" width="820" height="120" rx="20"/><rect class="accent" x="40" y="272" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="296" r="21"/><text class="numt" x="92" y="304" text-anchor="middle">02</text>
+<text class="song" x="132" y="302">Ai Đưa Em Về (降低皮质醇 Boblues Remix)</text>
+<text class="artist" x="132" y="335">Tia Lê Thiện Hiếu Boblues</text>
+<text class="meta" x="828" y="358" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
-<g class="row" style="animation-delay:0.54s"><rect class="rowbg" x="36" y="404" width="828" height="81" rx="16"/><circle class="num" cx="74" cy="434" r="17"/><text class="numt" x="74" y="441" text-anchor="middle">4</text>
-<text class="song" x="108" y="442">メロドラマ - なとり (natori) imase</text>
-<text class="meta" x="108" y="471">@zjbenjamin　·　2026-12-18</text>
+<g class="row" style="animation-delay:0.32s"><rect class="rowbg" x="40" y="390" width="820" height="120" rx="20"/><rect class="accent" x="40" y="408" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="432" r="21"/><text class="numt" x="92" y="440" text-anchor="middle">03</text>
+<text class="song" x="132" y="438">タングステン</text>
+<text class="artist" x="132" y="471">LIL LEAGUE from EXILE TRIBE</text>
+<text class="meta" x="828" y="494" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
-<g class="row" style="animation-delay:0.72s"><rect class="rowbg" x="36" y="499" width="828" height="81" rx="16"/><circle class="num" cx="74" cy="529" r="17"/><text class="numt" x="74" y="536" text-anchor="middle">5</text>
-<text class="song" x="108" y="537">神のまにまに (神的随波逐流) - 初音未来 GUMI 镜音铃</text>
-<text class="meta" x="108" y="566">@zjbenjamin　·　2026-12-18</text>
+<g class="row" style="animation-delay:0.48s"><rect class="rowbg" x="40" y="526" width="820" height="120" rx="20"/><rect class="accent" x="40" y="544" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="568" r="21"/><text class="numt" x="92" y="576" text-anchor="middle">04</text>
+<text class="song" x="132" y="574">メロドラマ</text>
+<text class="artist" x="132" y="607">なとり (natori) imase</text>
+<text class="meta" x="828" y="630" text-anchor="end">@zjbenjamin · 2026-12-18</text>
+</g>
+<g class="row" style="animation-delay:0.64s"><rect class="rowbg" x="40" y="662" width="820" height="120" rx="20"/><rect class="accent" x="40" y="680" width="4" height="84" rx="2"/><circle class="numring" cx="92" cy="704" r="21"/><text class="numt" x="92" y="712" text-anchor="middle">05</text>
+<text class="song" x="132" y="710">神のまにまに (神的随波逐流)</text>
+<text class="artist" x="132" y="743">初音未来 GUMI 镜音铃</text>
+<text class="meta" x="828" y="766" text-anchor="end">@zjbenjamin · 2026-12-18</text>
 </g>
 </svg>

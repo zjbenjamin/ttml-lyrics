@@ -227,54 +227,92 @@ def _wrap_text(text, max_w, font=20):
 
 
 def recent_svg(rows):
-    """最近上传卡：深色毛玻璃渐变、逐行入场、呼吸点，歌名歌手完整折行不截断。"""
+    """最近上传卡 v2：动态深色毛玻璃、歌名/歌手分行、完整折行不截断。"""
     items = rows or [("", "暂无歌词，期待第一首贡献。", "")]
-    parts, y = [], 92
+    parts, y = [], 118
     for i, (date, stem, user) in enumerate(items):
-        title_lines = _wrap_text(stem, 700, 20)
-        row_h = 30 + len(title_lines) * 27 + (24 if user else 6)
-        delay = f"{i * 0.18:.2f}s"
-        parts.append(f'<g class="row" style="animation-delay:{delay}">'
-                     f'<rect class="rowbg" x="36" y="{y}" width="828" height="{row_h}" rx="16"/>'
-                     f'<circle class="num" cx="74" cy="{y + 30}" r="17"/>'
-                     f'<text class="numt" x="74" y="{y + 37}" text-anchor="middle">{i + 1}</text>')
-        ty = y + 38
-        for tl in title_lines:
-            parts.append(f'<text class="song" x="108" y="{ty}">{escape(tl)}</text>')
-            ty += 27
-        if user:
-            parts.append(f'<text class="meta" x="108" y="{ty + 2}">@{escape(user)}'
-                         f'{"　·　" + escape(date) if date else ""}</text>')
+        song, sep, artist = stem.partition(" - ")
+        if not sep:
+            song, artist = stem, ""
+        song_lines = _wrap_text(song, 660, 23)
+        artist_lines = _wrap_text(artist, 660, 18) if artist else []
+        row_h = 34 + len(song_lines) * 31 + len(artist_lines) * 25 + 30
+        delay = f"{i * 0.16:.2f}s"
+        parts.append(
+            f'<g class="row" style="animation-delay:{delay}">'
+            f'<rect class="rowbg" x="40" y="{y}" width="820" height="{row_h}" rx="20"/>'
+            f'<rect class="accent" x="40" y="{y + 18}" width="4" height="{row_h - 36}" rx="2"/>'
+            f'<circle class="numring" cx="92" cy="{y + 42}" r="21"/>'
+            f'<text class="numt" x="92" y="{y + 50}" text-anchor="middle">{i + 1:02d}</text>')
+        ty = y + 48
+        for tl in song_lines:
+            parts.append(f'<text class="song" x="132" y="{ty}">{escape(tl)}</text>')
+            ty += 31
+        for tl in artist_lines:
+            parts.append(f'<text class="artist" x="132" y="{ty + 2}">{escape(tl)}</text>')
+            ty += 25
+        meta = " · ".join(x for x in ((f"@{user}" if user else ""), date) if x)
+        if meta:
+            parts.append(f'<text class="meta" x="828" y="{y + row_h - 16}" text-anchor="end">{escape(meta)}</text>')
         parts.append('</g>')
-        y += row_h + 14
-    h = y + 22
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="最近上传">
+        y += row_h + 16
+    h = y + 26
+    head = """<svg xmlns="http://www.w3.org/2000/svg" width="900" height="__H__" viewBox="0 0 900 __H__" role="img" aria-label="最近上传">
 <style>
-.title{{font:700 30px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff}}
-.sub{{font:400 16px system-ui,'PingFang SC',sans-serif;fill:#9aa7c7}}
-.song{{font:600 20px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f3f4f6}}
-.meta{{font:400 16px system-ui,sans-serif;fill:#93a7d8}}
-.rowbg{{fill:rgba(255,255,255,.055);stroke:rgba(255,255,255,.09)}}
-.num{{fill:#93a7d8}}.numt{{font:700 17px system-ui,sans-serif;fill:#10131c}}
-.dot{{fill:#7ee2a8;animation:pulse 1.8s ease-in-out infinite}}
-.glow{{animation:drift 14s ease-in-out infinite alternate}}
-.row{{animation:rise .7s ease both}}
-@keyframes pulse{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
-@keyframes drift{{from{{transform:translateX(-40px)}}to{{transform:translateX(40px)}}}}
-@keyframes rise{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+.title{font:800 34px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#fff;letter-spacing:1px}
+.sub{font:400 15px 'MiSans',system-ui,'PingFang SC',sans-serif;fill:#8b96b5;letter-spacing:2px}
+.song{font:700 23px 'MiSans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#ffffff}
+.artist{font:500 18px 'MiSans',system-ui,'PingFang SC',sans-serif;fill:#aebadd}
+.meta{font:400 14px 'MiSans',system-ui,sans-serif;fill:#7f8cab}
+.numt{font:800 16px system-ui,sans-serif;fill:#dbe4ff}
+.numring{fill:rgba(147,167,216,.14);stroke:rgba(147,167,216,.45);stroke-width:1.2}
+.rowbg{fill:rgba(255,255,255,.045);stroke:rgba(255,255,255,.10)}
+.accent{fill:url(#acc)}
+.live{font:700 12px system-ui,sans-serif;fill:#7ee2a8;letter-spacing:2px}
+.dot{fill:#7ee2a8;animation:pulse 1.8s ease-in-out infinite}
+.ring{fill:none;stroke:#7ee2a8;stroke-width:1.5;animation:ring 1.8s ease-out infinite;transform-origin:742px 49px}
+.glow1{animation:drift 16s ease-in-out infinite alternate}
+.glow2{animation:drift2 20s ease-in-out infinite alternate}
+.sweep{animation:sweep 7s ease-in-out infinite}
+.row{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes drift{from{transform:translate(-50px,-20px)}to{transform:translate(60px,30px)}}
+@keyframes drift2{from{transform:translate(40px,20px)}to{transform:translate(-60px,-30px)}}
+@keyframes sweep{0%,55%{transform:translateX(-420px) skewX(-18deg);opacity:0}70%{opacity:.06}100%{transform:translateX(980px) skewX(-18deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#1b1e28"/><stop offset=".55" stop-color="#12141b"/><stop offset="1" stop-color="#0a0a0c"/>
-</linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#93a7d8" stop-opacity=".28"/><stop offset="1" stop-color="#93a7d8" stop-opacity="0"/></radialGradient></defs>
-<rect width="900" height="{h}" rx="24" fill="url(#bg)"/>
-<circle class="glow" cx="800" cy="10" r="260" fill="url(#gl)"/>
-<text class="title" x="50" y="52">🎵 最近上传</text>
-<circle class="dot" cx="268" cy="42" r="7"/>
-<text class="sub" x="50" y="78">最新贡献的歌词 · 歌名歌手完整显示</text>
-{chr(10).join(parts)}
-</svg>
-'''
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#20242f"/><stop offset=".5" stop-color="#12141b"/><stop offset="1" stop-color="#08090c"/>
+</linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#c7d4f5"/><stop offset="1" stop-color="#5f76b8"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="gl1"><stop offset="0" stop-color="#93a7d8" stop-opacity=".34"/><stop offset="1" stop-color="#93a7d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2"><stop offset="0" stop-color="#ffffff" stop-opacity=".13"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<clipPath id="clip"><rect width="900" height="__H__" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="900" height="__H__" fill="url(#bg)"/>
+<circle class="glow1" cx="820" cy="-40" r="320" fill="url(#gl1)"/>
+<circle class="glow2" cx="40" cy="__H__" r="300" fill="url(#gl2)"/>
+<rect width="900" height="__H__" fill="url(#glass)"/>
+<rect class="sweep" x="0" y="0" width="150" height="__H__" fill="#ffffff" opacity="0"/>
+</g>
+<rect width="898" height="__HM2__" x="1" y="1" rx="27" fill="none" stroke="rgba(255,255,255,.14)"/>
+<text class="title" x="48" y="60">最近上传</text>
+<text class="sub" x="50" y="90">RECENT UPLOADS · 最新贡献歌词</text>
+<rect x="716" y="32" width="136" height="34" rx="17" fill="rgba(126,226,168,.10)" stroke="rgba(126,226,168,.35)"/>
+<circle class="ring" cx="742" cy="49" r="11"/>
+<circle class="dot" cx="742" cy="49" r="5"/>
+<text class="live" x="758" y="54">LIVE</text>
+"""
+    return head.replace("__H__", str(h)).replace("__HM2__", str(h - 2)) + "\n".join(parts) + "\n</svg>\n"
 
 def thanks_svg(per_user=None):
     # 鸣谢卡不重复列贡献者（贡献者只在头像墙出现）
