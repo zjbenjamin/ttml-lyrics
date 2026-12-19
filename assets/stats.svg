@@ -55,7 +55,7 @@
 <rect class="tile" x="270" y="140" width="186" height="88" rx="14"/>
 <rect x="270" y="156" width="4" height="56" rx="2" fill="#56c8ff"/>
 <circle cx="434" cy="160" r="4" fill="#56c8ff"/>
-<text class="num" x="294" y="188">20<tspan class="unit"> 个</tspan></text>
+<text class="num" x="294" y="188">21<tspan class="unit"> 个</tspan></text>
 <text class="mlabel" x="294" y="214">发行版</text></g>
 <g class="rise" style="animation-delay:0.26s">
 <rect class="tile" x="472" y="140" width="186" height="88" rx="14"/>
