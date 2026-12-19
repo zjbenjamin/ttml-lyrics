@@ -136,29 +136,51 @@ jobs:
 
 
           def desired_asset_name(path):
-              # 附件名保持上传样式：原「歌名 - 歌手.ttml」，不再转
-              # ASCII slug+哈希（同名不同歌手文件名本就不同，不撞名）
-              return Path(path).name
+              # 附件实际名用可读 ASCII 安全名（与网页端 ghSafeAssetName
+              # 同算法：FNV-1a 哈希）。实测 GitHub 上传/PATCH 都会净化
+              # 实际名，原「歌名 - 歌手.ttml」会变「-.Vaundy.ttml」
+              # 乱名且改不回去；完整原名只放 label。
+              name = Path(path).name
+              h = 0x811C9DC5
+              data = name.encode("utf-16-be", "surrogatepass")
+              for i in range(0, len(data), 2):
+                  h ^= (data[i] << 8) | data[i + 1]
+                  h = (h * 0x01000193) & 0xFFFFFFFF
+              safe = re.sub(r"[^A-Za-z0-9._-]+", "-", name)
+              safe = re.sub(r"-+", "-", safe).lstrip("-.")
+              safe = re.sub(r"-+(\.ttml)$", r"\1", safe, flags=re.I)
+              if not re.search(r"\.ttml$", safe, re.I):
+                  safe = (safe or "lyrics") + ".ttml"
+              if re.fullmatch(r"(ttml)?\.ttml", safe, re.I):
+                  safe = "lyrics.ttml"
+              if not re.search(r"[A-Za-z]",
+                               re.sub(r"\.ttml$", "", safe, flags=re.I)):
+                  return f"lyrics-{h:08x}.ttml"
+              if re.search(r"[^\x00-\x7F]", name):
+                  safe = re.sub(r"\.ttml$", "", safe, flags=re.I) + \
+                      f"-{h:08x}.ttml"
+              return safe
 
 
           def upload_asset(release_id, path, name=None):
               base = Path(path).name
-              # 附件名保持上传样式：name 与 label 都是原「歌名 -
-              # 歌手.ttml」。GitHub 上传时可能净化实际名（手机 App
-              # 只显示实际名），上传后 PATCH 改回原文件名
+              # 实际名用安全名（原名会被 GitHub 净化成乱名），
+              # label 是完整原「歌名 - 歌手.ttml」
               query = urllib.parse.urlencode(
-                  {"name": name or base, "label": base})
+                  {"name": name or desired_asset_name(path), "label": base})
               asset = api(f"/repos/{REPO}/releases/{release_id}/assets?{query}",
                           method="POST", data=Path(path).read_bytes(),
                           host="uploads.github.com")
-              if name is None and asset.get("id") and asset.get("name") != base:
+              if name is None and asset.get("id") and \
+                      asset.get("name") != desired_asset_name(path):
                   try:
                       asset = api(
                           f"/repos/{REPO}/releases/assets/{asset['id']}",
                           method="PATCH",
-                          payload={"name": base, "label": base})
+                          payload={"name": desired_asset_name(path),
+                                   "label": base})
                   except Exception as e:
-                      print(f"附件名改回原文件名失败（label 已是原名）：{e}")
+                      print(f"附件名规范化失败（label 已是原名）：{e}")
               return asset
 
 
@@ -390,7 +412,7 @@ jobs:
                   print(f"已有发行版 {release['tag_name']} 附件与仓库一致，跳过")
                   return
               # 先传新附件（临时名防与旧附件同名冲突）、校验，再删旧附件，
-              # 最后改回原「歌名 - 歌手.ttml」；任一步失败旧附件都还在
+              # 最后改成安全名（label 原文件名）；任一步失败旧附件都还在
               tmp_name = desired_asset_name(path)[:-5] + "-new.ttml"
               new_asset = upload_asset(release["id"], path, name=tmp_name)
               if (new_asset.get("digest") or "") != digest:
