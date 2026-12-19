@@ -3,7 +3,9 @@ name: 歌词自动发行版
 # 每首新歌词合入 main 后自动发布发行版，附件即 .ttml 文件，
 # 发行描述详细注明歌名、贡献者、来源与下载说明。
 # 防重复：工具一键贡献会自己建发行版，工作流建版前先查已有发行版，
-# 同歌名 / 同仓库文件名已有发行版（含附件）则跳过，不再建第二个。
+# 同歌名-歌手 / 同仓库文件名已有发行版（含附件）则不建第二个；
+# 覆盖（PR 合并微改等）时比对附件 digest，不同则替换附件并在
+# 发行说明追加覆盖记录，标题与原文件名保持不变。
 # 防无附件：先建草稿、上传附件、校验 assets 非空后才发布；
 # 上传或校验失败删草稿并报错，绝不发布无附件的发行版。
 on:
@@ -46,6 +48,7 @@ jobs:
           import subprocess
           import sys
           import unicodedata
+          from datetime import datetime, timedelta, timezone
           import urllib.error
           import urllib.parse
           import urllib.request
@@ -78,8 +81,10 @@ jobs:
 
 
           def stem_clean(stem):
-              # 去「（内嵌TTML）」等括号后缀，与工具建的发行版标题对齐
-              return re.sub(r"[（(][^）)]*[）)]\s*$", "", stem).strip()
+              # 只去副本类括号后缀；(Live) 等版本后缀是歌名的一部分，保留
+              return re.sub(
+                  r"[（(]\s*(?:内嵌\s*TTML|已处理|副本|copy)\s*[）)]\s*$",
+                  "", stem, flags=re.I).strip()
 
 
           def slugify(stem):
@@ -113,30 +118,113 @@ jobs:
               """同歌名 / 同仓库文件名的已有发行版（工具已建的也认）。"""
               base = Path(path).name
               stem = stem_clean(Path(path).stem)
-              song = re.split(r"\s*[-–—]\s*", stem, maxsplit=1)[0]
               matches = []
               for rel in releases:
                   title = rel.get("name") or ""
                   body = rel.get("body") or ""
                   labels = [(a.get("label") or "") for a in rel.get("assets") or []]
                   names = [(a.get("name") or "") for a in rel.get("assets") or []]
+                  # 只认完整「歌名 - 歌手」/原文件名，同歌名不同歌手不算同歌
                   if (base in labels or base in names
-                          or base in body or path in body
+                          or f"`{base}`" in body
                           or (normalize(stem_clean(title))
-                              and normalize(stem_clean(title))
-                              in (normalize(stem), normalize(song)))):
+                              and normalize(stem_clean(title)) == normalize(stem))):
                       matches.append(rel)
               return matches
 
 
-          def upload_asset(release_id, path):
+          def desired_asset_name(path):
+              stem = stem_clean(Path(path).stem)
+              # 带 stem 哈希防同歌名不同歌手安全名撞名（如 Lemon 两位歌手）
+              return (slugify(stem) + "-"
+                      + hashlib.sha1(stem.encode()).hexdigest()[:8] + ".ttml")
+
+
+          def upload_asset(release_id, path, name=None):
               base = Path(path).name
               # 附件名用 ASCII 安全名防 GitHub 净化，label 保留原中文文件名
-              safe = slugify(stem_clean(Path(path).stem)) + ".ttml"
+              safe = name or desired_asset_name(path)
               query = urllib.parse.urlencode({"name": safe, "label": base})
               return api(f"/repos/{REPO}/releases/{release_id}/assets?{query}",
                          method="POST", data=Path(path).read_bytes(),
                          host="uploads.github.com")
+
+
+          def local_digest(path):
+              return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+          def commit_info():
+              sha = (os.environ.get("TARGET") or "").strip() or os.environ.get("AFTER", "")
+              author, when = ACTOR or "贡献者", ""
+              if sha and Path(".git").exists():
+                  out = subprocess.run(
+                      ["git", "log", "-1", "--format=%H%x00%an%x00%cI", sha],
+                      capture_output=True, text=True)
+                  parts = out.stdout.strip().split("\0")
+                  if out.returncode == 0 and len(parts) == 3:
+                      sha, author, iso = parts
+                      try:
+                          dt = datetime.fromisoformat(iso).astimezone(
+                              timezone(timedelta(hours=8)))
+                          when = dt.strftime("%Y-%m-%d %H:%M:%S")
+                      except ValueError:
+                          pass
+              if not when:
+                  when = datetime.now(timezone(timedelta(hours=8))).strftime(
+                      "%Y-%m-%d %H:%M:%S")
+              if "[bot]" in author:
+                  author = ACTOR or author
+              return sha, author, when
+
+
+          def append_overwrite_record(body, path):
+              sha, author, when = commit_info()
+              marker = sha[:7] if sha else when
+              for ln in (body or "").splitlines():
+                  if "覆盖更新" in ln and marker in ln:
+                      return body, False
+              line = (f"- 覆盖更新：{when}（北京时间），由 {author} "
+                      f"覆盖替换歌词文件「{Path(path).name}」（提交 {marker}）")
+              body = (body or "").rstrip()
+              if "【覆盖记录】" in body:
+                  return body + "\n" + line + "\n", True
+              return body + "\n\n---\n\n【覆盖记录】\n" + line + "\n", True
+
+
+          def replace_asset_if_changed(release, path):
+              """已有发行版附件与仓库文件不一致时替换附件并记覆盖记录。"""
+              assets = ttml_assets(release)
+              digest = local_digest(path)
+              if any((a.get("digest") or "") == digest for a in assets):
+                  print(f"已有发行版 {release['tag_name']} 附件与仓库一致，跳过")
+                  return
+              # 先传新附件（临时名防与旧附件同名冲突）、校验，再删旧附件，
+              # 最后改回正式安全名；任一步失败旧附件都还在，不留无附件发行版
+              tmp_name = desired_asset_name(path)[:-5] + "-new.ttml"
+              new_asset = upload_asset(release["id"], path, name=tmp_name)
+              if (new_asset.get("digest") or "") != digest:
+                  api(f"/repos/{REPO}/releases/assets/{new_asset['id']}",
+                      method="DELETE")
+                  raise RuntimeError("新附件 digest 与仓库文件不一致，已删新附件")
+              for old in assets:
+                  api(f"/repos/{REPO}/releases/assets/{old['id']}", method="DELETE")
+              try:
+                  api(f"/repos/{REPO}/releases/assets/{new_asset['id']}",
+                      method="PATCH",
+                      payload={"name": desired_asset_name(path),
+                               "label": Path(path).name})
+              except Exception as e:
+                  print(f"附件改名失败（label 已是原文件名，不影响下载）：{e}")
+              body, added = append_overwrite_record(release.get("body") or "", path)
+              payload = {"body": body}
+              if release.get("draft"):
+                  payload["draft"] = False
+              if added or release.get("draft"):
+                  # 只改说明（及草稿状态），发行标题保持原来的
+                  api(f"/repos/{REPO}/releases/{release['id']}",
+                      method="PATCH", payload=payload)
+              print(f"已覆盖更新发行版 {release['tag_name']} 附件并记录覆盖时间")
 
 
           def verify_assets(release_id):
@@ -207,13 +295,9 @@ jobs:
               matches = find_matches(list_releases(), path)
               with_asset = [r for r in matches if ttml_assets(r)]
               if with_asset:
-                  rel = with_asset[0]
-                  if rel.get("draft"):
-                      api(f"/repos/{REPO}/releases/{rel['id']}",
-                          method="PATCH", payload={"draft": False})
-                      print(f"已有草稿发行版 {rel['tag_name']} 附件齐全，已发布，跳过新建")
-                  else:
-                      print(f"已有发行版 {rel['tag_name']}（{rel.get('name')}），跳过不重复建")
+                  # 不建第二个；覆盖微改时同步附件内容（digest 相同则跳过，
+                  # 工具直写已更新过的发行版不会被重复覆盖/重复记记录）
+                  replace_asset_if_changed(with_asset[0], path)
                   return
               if matches:
                   # 已有同名发行版但无附件：补传附件修复，不再建第二个
@@ -258,7 +342,7 @@ jobs:
               print(f"已发布发行版 {release['tag_name']}，附件校验通过")
 
 
-          def added_files():
+          def changed_files():
               target = (os.environ.get("TARGET") or "").strip()
               if target:
                   if Path(target).is_file():
@@ -266,7 +350,7 @@ jobs:
                   out = subprocess.run(
                       ["git", "-c", "core.quotepath=false", "diff-tree",
                        "--no-commit-id", "--name-only", "-r", "-z",
-                       "--diff-filter=A", target, "--", "*.ttml"],
+                       "--diff-filter=AMR", target, "--", "*.ttml"],
                       capture_output=True, text=True)
                   return [x for x in out.stdout.split("\0") if x.strip()]
               before = os.environ.get("BEFORE", "")
@@ -276,7 +360,7 @@ jobs:
               for rng in [(before, after), ("HEAD^", "HEAD")]:
                   out = subprocess.run(
                       ["git", "-c", "core.quotepath=false", "diff",
-                       "--name-only", "-z", "--diff-filter=A",
+                       "--name-only", "-z", "--diff-filter=AMR",
                        rng[0], rng[1], "--", "*.ttml"],
                       capture_output=True, text=True)
                   if out.returncode == 0:
@@ -288,9 +372,9 @@ jobs:
               if not TOKEN:
                   print("无 GH_TOKEN，无法建发行版", file=sys.stderr)
                   return 1
-              files = added_files()
+              files = changed_files()
               if not files:
-                  print("无新增歌词")
+                  print("无新增或覆盖歌词")
                   return 0
               failed = []
               for f in files:
