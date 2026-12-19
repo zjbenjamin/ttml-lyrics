@@ -1,0 +1,163 @@
+name: PR 自动审核合并（仅 TTML）
+
+# 规则：
+# - 目标分支为 main、非草稿，且全部变更都是 .ttml 文件（新增或同路径同名覆盖）时，
+#   先查重与 TTML 格式校验，通过后自动 approve 并 squash 合并；
+# - 只要含非 .ttml 变更或删除文件，就不自动合并，转人工审核（工作流本身不报错）；
+# - 查重允许同名覆盖：覆盖已有同路径文件时检出树中只有一个文件，不会误报重复；
+#   不同路径的同文件名 / 同歌名-艺人 / 内容相同仍会被查重拦截。
+# 使用 pull_request_target 是为了让 fork 贡献的 PR 也能拿到写权限完成 approve/merge；
+# 工作流文件取自 main 分支，且仅在确认全部变更为 .ttml 后才检出 PR 内容，
+# 合并时用 --match-head-commit 锁定已检查的提交，避免检查后偷换内容。
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-ttml-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge:
+    name: 仅 .ttml 变更时自动 approve 并合并
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检查变更文件（仅 .ttml，同名覆盖允许）
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          pr = os.environ["PR_NUMBER"]
+          out = subprocess.check_output(
+              ["gh", "api", "--paginate", "--slurp",
+               f"repos/{repo}/pulls/{pr}/files?per_page=100"],
+              text=True,
+          )
+          files = [f for page in json.loads(out) for f in page]
+
+          reasons = []
+          if not files:
+              reasons.append("PR 没有文件变更")
+          for f in files:
+              name, status = f["filename"], f["status"]
+              prev = f.get("previous_filename")
+              if status == "removed":
+                  reasons.append(f"删除文件需人工审核：{name}")
+              elif status not in ("added", "modified", "renamed", "copied"):
+                  reasons.append(f"未知变更类型 {status}：{name}")
+              if not name.endswith(".ttml"):
+                  reasons.append(f"非 .ttml 变更：{name}")
+              if prev and not prev.endswith(".ttml"):
+                  reasons.append(f"由非 .ttml 文件改名而来：{prev} -> {name}")
+
+          print(f"变更文件 {len(files)} 个：")
+          for f in files:
+              # modified 即同路径同名覆盖，允许
+              print(f"  [{f['status']}] {f['filename']}")
+          if reasons:
+              print("不自动合并，转人工审核：")
+              for r in reasons:
+                  print(f"  - {r}")
+          else:
+              print("全部为 .ttml 新增/同名覆盖，符合自动合并条件。")
+
+          changed = [f["filename"] for f in files if f["status"] != "removed"]
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "changed-files.json"),
+                    "w", encoding="utf-8") as fh:
+              json.dump(changed, fh, ensure_ascii=False)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"eligible={'false' if reasons else 'true'}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("## PR 自动审核合并\n\n")
+              for f in files:
+                  fh.write(f"- [{f['status']}] `{f['filename']}`\n")
+              if reasons:
+                  fh.write("\n不自动合并，转人工审核：\n")
+                  for r in reasons:
+                      fh.write(f"- {r}\n")
+          PY
+
+      - name: 检出 PR 头部提交（固定 SHA）
+        if: steps.check.outputs.eligible == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          # 已确认全部变更为 .ttml，scripts/ 未被 PR 修改，
+          # 下面执行的查重脚本与 main 分支一致，故允许检出 fork 的 PR 内容。
+          allow-unsafe-pr-checkout: true
+
+      - name: 查重（同名覆盖允许）与 TTML 格式校验
+        if: steps.check.outputs.eligible == 'true'
+        run: |
+          # 同路径覆盖在检出树中只有一个文件，不会误报同名重复；
+          # 不同路径同文件名 / 同歌名-艺人 / 内容相同仍会拦截。
+          python3 scripts/dedupe_check.py
+          python3 - <<'PY'
+          import json, os, sys
+          import xml.etree.ElementTree as ET
+
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "changed-files.json"),
+                    encoding="utf-8") as fh:
+              changed = json.load(fh)
+          bad = []
+          for name in changed:
+              try:
+                  root = ET.parse(name).getroot()
+              except Exception as e:
+                  bad.append(f"{name}：XML 解析失败（{e}）")
+                  continue
+              if root.tag.rsplit("}", 1)[-1] != "tt":
+                  bad.append(f"{name}：根元素不是 TTML 的 <tt>")
+          if bad:
+              print("TTML 格式校验未通过，不自动合并：")
+              for b in bad:
+                  print(f"  - {b}")
+              sys.exit(1)
+          print(f"TTML 格式校验通过：{len(changed)} 个文件。")
+          PY
+
+      - name: 自动 approve 并合并
+        if: steps.check.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          # 合并前复核：PR 仍开放、目标仍为 main、头部未被偷换
+          read -r state base_ref head_sha <<EOF
+          $(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '[.state, .base.ref, .head.sha] | @tsv')
+          EOF
+          if [ "$state" != "open" ] || [ "$base_ref" != "main" ] || [ "$head_sha" != "$HEAD_SHA" ]; then
+            echo "PR 状态已变化（state=$state base=$base_ref head=$head_sha），跳过自动合并。"
+            exit 0
+          fi
+          # github-actions[bot] 不能 approve 自己开的 PR，此时跳过 approve 直接合并
+          if [ "$PR_AUTHOR" != "github-actions[bot]" ]; then
+            gh pr review "$PR_NUMBER" --approve --body "自动审核通过：本 PR 全部变更均为 .ttml（新增或同名覆盖），且已通过查重与 TTML 格式校验，自动合并。感谢贡献！"
+          fi
+          # mergeable 状态可能需要几秒计算，冲突时重试几次后转人工
+          for i in 1 2 3 4 5 6; do
+            if gh pr merge "$PR_NUMBER" --squash --match-head-commit "$HEAD_SHA"; then
+              echo "已自动合并 PR #${PR_NUMBER}。"
+              exit 0
+            fi
+            echo "第 $i 次合并未成功，10 秒后重试…"
+            sleep 10
+          done
+          echo "::error::自动合并失败（可能存在冲突），请人工处理 PR #${PR_NUMBER}。"
+          exit 1
