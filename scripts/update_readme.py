@@ -503,7 +503,9 @@ _SEARCH_BUTTONS = (
 
 _SEARCH_BLOCK = (
     '<img src="assets/head-search.svg" alt="搜索歌词" height="36">\n\n'
-    '不用登录，在工具里搜歌名 / 歌手就能下载、预览；也可以直接翻下面的[歌词列表](#歌词列表)。\n\n' + _SEARCH_BUTTONS)
+    '不用登录，在工具里搜歌名 / 歌手就能下载、预览；也可以直接翻下面的[歌词列表](#歌词列表)。\n\n'
+    '> 说明：GitHub 发行版附件名不支持中文/日文，资产列表里显示的是英文安全名；'
+    '在网页内点「下载歌词」或在工具里下载，保存到本地就是正常的「歌名 - 歌手.ttml」。\n\n' + _SEARCH_BUTTONS)
 
 
 def _insert_before(text, anchors, block):
