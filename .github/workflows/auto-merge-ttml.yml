@@ -9,6 +9,8 @@ name: PR 自动审核合并（仅 TTML）
 # 使用 pull_request_target 是为了让 fork 贡献的 PR 也能拿到写权限完成 approve/merge；
 # 工作流文件取自 main 分支，且仅在确认全部变更为 .ttml 后才检出 PR 内容，
 # 合并时用 --match-head-commit 锁定已检查的提交，避免检查后偷换内容。
+# 注意：GITHUB_TOKEN 合并产生的 push 不会触发其他 push 工作流，
+# 故合并后显式 workflow_dispatch 补触发发行与 README 更新。
 
 on:
   pull_request_target:
@@ -18,6 +20,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: auto-merge-ttml-${{ github.event.pull_request.number }}
@@ -151,13 +154,24 @@ jobs:
             gh pr review "$PR_NUMBER" --approve --body "自动审核通过：本 PR 全部变更均为 .ttml（新增或同名覆盖），且已通过查重与 TTML 格式校验，自动合并。感谢贡献！"
           fi
           # mergeable 状态可能需要几秒计算，冲突时重试几次后转人工
+          merged=""
           for i in 1 2 3 4 5 6; do
             if gh pr merge "$PR_NUMBER" --squash --match-head-commit "$HEAD_SHA"; then
-              echo "已自动合并 PR #${PR_NUMBER}。"
-              exit 0
+              merged=1
+              break
             fi
             echo "第 $i 次合并未成功，10 秒后重试…"
             sleep 10
           done
-          echo "::error::自动合并失败（可能存在冲突），请人工处理 PR #${PR_NUMBER}。"
-          exit 1
+          if [ -z "$merged" ]; then
+            echo "::error::自动合并失败（可能存在冲突），请人工处理 PR #${PR_NUMBER}。"
+            exit 1
+          fi
+          echo "已自动合并 PR #${PR_NUMBER}。"
+          # GITHUB_TOKEN 合并的 push 不触发其他 push 工作流，显式补触发：
+          # 发行（以合并提交为 target，只处理新增 .ttml）与 README/索引更新。
+          merge_sha=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.merge_commit_sha')
+          gh workflow run release-lyrics.yml --ref main -f "target=${merge_sha}" \
+            || echo "::warning::补触发 release-lyrics 失败，请手动运行（target=${merge_sha}）。"
+          gh workflow run update-readme.yml --ref main \
+            || echo "::warning::补触发 update-readme 失败，请手动运行。"
