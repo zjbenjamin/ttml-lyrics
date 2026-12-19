@@ -19,18 +19,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+try:
+    from cleanup_duplicate_releases import TRAD2SIMP
+except Exception:
+    TRAD2SIMP = {}
+
 def normalize(s):
-    """归一化：全半角统一、转小写、去空格与标点符号。"""
-    s = unicodedata.normalize("NFKC", s).lower()
+    """归一化：全半角、简繁、大小写统一，去空格与标点符号。
+    与网页端查重同一思路，米津玄师/米津玄師不再漏检。"""
+    s = unicodedata.normalize("NFKC", s).translate(TRAD2SIMP).lower()
     return "".join(ch for ch in s if ch.isalnum())
 
 
 def song_artist(stem):
     """从文件名解析 (歌名, 艺人) 归一化键；解析不出艺人时艺人为空。"""
-    name = re.sub(r"[（(][^）)]*[）)]\s*$", "", stem).strip()  # 去（内嵌TTML）等后缀
+    # 只剥副本类后缀（内嵌TTML/已处理/副本/copy/(1)），(Live) 等版本后缀保留
+    name = stem.strip()
+    for _ in range(4):
+        new = re.sub(r"\s*[（(\[【]\s*(?:\d{1,2}|副本|copy|内嵌[^）)\]】]*|已处理)\s*[）)\]】]\s*$",
+                     "", name, flags=re.I)
+        new = re.sub(r"\s*[-_—]\s*(?:副本|copy|已处理)\s*$", "", new, flags=re.I)
+        if new == name:
+            break
+        name = new.strip()
     parts = re.split(r"\s*[-–—]\s*", name, maxsplit=1)
     if len(parts) == 2 and parts[0] and parts[1]:
-        return normalize(parts[0]), normalize(parts[1])
+        # 歌手尾随裸数字按副本折叠（CHROMANCE 2 = CHROMANCE）；
+        # 歌名尾随数字不折（续作可能是真名）
+        artist = re.sub(r"\s+\d{1,2}$", "", parts[1].strip())
+        return normalize(parts[0]), normalize(artist)
     return normalize(name), ""
 
 

@@ -658,7 +658,10 @@ def main():
                            if (a.get("name") or "").lower().endswith(".ttml")]
             # 多附件时优先选附件名与本首歌对应的，避免串到别的歌；
             # 单附件直接用（附件名可能已被 GitHub 净化成 -.TTML.ttml 之类）。
+            # label 与文件名完全一致优先，子串命中可能串到同名前缀的另一首
             pick = next((a for a in ttml_assets
+                         if (a.get("label") or "") == f.name), None) or next(
+                        (a for a in ttml_assets
                          if head and head in (a.get("label") or a.get("name") or "")),
                         ttml_assets[0] if len(ttml_assets) == 1 else None)
             if pick:

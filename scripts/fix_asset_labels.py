@@ -46,10 +46,25 @@ def api(path, method="GET", payload=None):
         return json.load(r) if r.status != 204 else None
 
 
+def _fnv8(text):
+    # 与网页端 ghHashKey 同算法，安全名两边一致
+    h = 0x811C9DC5
+    for ch in text:
+        h ^= ord(ch)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
+
+
 def ascii_slug(name):
     stem = re.sub(r"\.ttml$", "", name, flags=re.I)
-    slug = re.sub(r"[^A-Za-z0-9]+", "-", stem).strip("-").lower()
-    return (slug or "lyrics") + ".ttml"
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", stem).strip("-")
+    # 全非 ASCII 时可能只剩尾随数字（…歌手 2 -> 2.ttml），看不出是哪首
+    if not re.search(r"[A-Za-z]", slug):
+        return "lyrics-" + _fnv8(name) + ".ttml"
+    # 剥掉非 ASCII 后同 slug 会撞名（Lemon-米津玄师 / Lemon-另一歌手），带哈希区分
+    if any(ord(c) > 127 for c in stem):
+        slug += "-" + _fnv8(name)
+    return slug + ".ttml"
 
 
 def repo_ttml_files():
@@ -109,13 +124,24 @@ def match_file(body, title, song, file_field, repo_files):
     for name in repo_files:
         if name in body or name in decoded:
             return name
+    # 歌名+歌手全对上优先；只对歌名时须歌手也对得上或缺歌手，
+    # 不能按字母序拿同歌名另一歌手的版本顶替
+    artist = parse_field(body, "歌手")
+    for name in repo_files:
+        stem = name[:-5]
+        if song and artist and stem == f"{song} - {artist}":
+            return name
     for key in (song, title):
         if not key:
             continue
         for name in repo_files:
             stem = name[:-5]
-            if stem == key or stem.startswith(key + " - "):
+            if stem == key:
                 return name
+            if stem.startswith(key + " - "):
+                file_artist = stem[len(key) + 3:]
+                if not artist or file_artist == artist:
+                    return name
     return file_field if file_field.endswith(".ttml") else ""
 
 
@@ -131,8 +157,13 @@ def extract_sources(body):
 
 
 def overwrite_lines(body):
-    return [ln.strip().lstrip("-* ").strip() for ln in (body or "").splitlines()
-            if re.match(r"^[-*]?\s*覆盖更新[:：]", ln.strip())]
+    out = []
+    for ln in (body or "").splitlines():
+        if re.match(r"^[-*]?\s*覆盖更新[:：]", ln.strip()):
+            line = ln.strip().lstrip("-* ").strip()
+            if line not in out:
+                out.append(line)
+    return out
 
 
 def build_body(title, song, artist, target_file, contributor, sources,
@@ -194,8 +225,9 @@ def main():
             head, tail = song.split(" - ", 1)
             if not artist:
                 song, artist = head.strip(), tail.strip()
-            else:
+            elif tail.strip() == artist.strip():
                 song = head.strip()
+            # 歌名本身带「 - 」且尾段不是歌手：保留完整歌名，不截断
         song = song or file_song or strip_tail_paren(old_title)
         artist = artist or file_artist
         artist_title = filename_part(strip_tail_paren(artist))

@@ -186,6 +186,14 @@ def keeper_score(release):
         score += 2
     if " - " in (release.get("name") or ""):
         score += 1
+    # 带副本后缀的标题/label 不是正版，干净的优先
+    title = (release.get("name") or "").strip()
+    if re.search(r"\s+\d{1,2}$", title) or \
+            re.search(r"[（(]\d{1,2}[）)]\s*$", title):
+        score -= 4
+    if any(re.search(r"\s+\d{1,2}\.ttml$", a.get("label") or "", re.I)
+           for a in ttml_assets(release)):
+        score -= 2
     return score
 
 
