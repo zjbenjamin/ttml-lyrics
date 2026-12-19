@@ -134,20 +134,30 @@ jobs:
 
 
           def desired_asset_name(path):
-              stem = stem_clean(Path(path).stem)
-              # 带 stem 哈希防同歌名不同歌手安全名撞名（如 Lemon 两位歌手）
-              return (slugify(stem) + "-"
-                      + hashlib.sha1(stem.encode()).hexdigest()[:8] + ".ttml")
+              # 附件名保持上传样式：原「歌名 - 歌手.ttml」，不再转
+              # ASCII slug+哈希（同名不同歌手文件名本就不同，不撞名）
+              return Path(path).name
 
 
           def upload_asset(release_id, path, name=None):
               base = Path(path).name
-              # 附件名用 ASCII 安全名防 GitHub 净化，label 保留原中文文件名
-              safe = name or desired_asset_name(path)
-              query = urllib.parse.urlencode({"name": safe, "label": base})
-              return api(f"/repos/{REPO}/releases/{release_id}/assets?{query}",
-                         method="POST", data=Path(path).read_bytes(),
-                         host="uploads.github.com")
+              # 附件名保持上传样式：name 与 label 都是原「歌名 -
+              # 歌手.ttml」。GitHub 上传时可能净化实际名（手机 App
+              # 只显示实际名），上传后 PATCH 改回原文件名
+              query = urllib.parse.urlencode(
+                  {"name": name or base, "label": base})
+              asset = api(f"/repos/{REPO}/releases/{release_id}/assets?{query}",
+                          method="POST", data=Path(path).read_bytes(),
+                          host="uploads.github.com")
+              if name is None and asset.get("id") and asset.get("name") != base:
+                  try:
+                      asset = api(
+                          f"/repos/{REPO}/releases/assets/{asset['id']}",
+                          method="PATCH",
+                          payload={"name": base, "label": base})
+                  except Exception as e:
+                      print(f"附件名改回原文件名失败（label 已是原名）：{e}")
+              return asset
 
 
           def local_digest(path):
@@ -353,7 +363,7 @@ jobs:
                   print(f"已有发行版 {release['tag_name']} 附件与仓库一致，跳过")
                   return
               # 先传新附件（临时名防与旧附件同名冲突）、校验，再删旧附件，
-              # 最后改回正式安全名；任一步失败旧附件都还在，不留无附件发行版
+              # 最后改回原「歌名 - 歌手.ttml」；任一步失败旧附件都还在
               tmp_name = desired_asset_name(path)[:-5] + "-new.ttml"
               new_asset = upload_asset(release["id"], path, name=tmp_name)
               if (new_asset.get("digest") or "") != digest:
