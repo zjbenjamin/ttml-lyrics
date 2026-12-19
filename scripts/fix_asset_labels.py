@@ -100,7 +100,7 @@ def clean(value):
 
 
 def parse_field(body, field):
-    m = re.search(rf"^\|\s*{field}\s*\|\s*(.+?)\s*\|\s*$", body, re.M)
+    m = re.search(rf"^\|[^|]*?{field}\s*\|\s*(.+?)\s*\|\s*$", body, re.M)
     if not m:
         m = re.search(rf"^[-*]?\s*{field}\s*[:：]\s*(.+?)\s*$", body, re.M)
     value = clean(m.group(1)) if m else ""
@@ -146,14 +146,35 @@ def match_file(body, title, song, file_field, repo_files):
 
 
 def extract_sources(body):
+    # 与网页端 ghExtractSources 同口径：GitHub/仓库/raw/工具站
+    # （含预览链接）都不算歌词来源，免得规范化时把工具链接
+    # 当「来源1」写回去、越积越多还裸露
     urls = []
-    for url in re.findall(r"https?://[^\s)>\]]+", body):
-        url = url.rstrip(".,，。")
-        if f"github.com/{REPO}/" in url or f"raw.githubusercontent.com/{REPO}/" in url:
+    for url in re.findall(r"https?://[^\s)>\]]+", body or ""):
+        url = url.rstrip(".,，。)）】>")
+        if re.search(r"github\.com/|raw\.githubusercontent\.com/"
+                     r"|zjbenjamin\.github\.io/", url):
             continue
         if url not in urls:
             urls.append(url)
-    return urls
+    return urls[:8]
+
+
+def md_escape(s):
+    return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", s or "")
+
+
+def source_links_md(sources):
+    # 来源链接不裸露：只显示「来源 N · 域名」，URL 空格/括号编码
+    out = []
+    for i, u in enumerate((sources or [])[:8]):
+        host = urllib.parse.urlparse(u).hostname or ""
+        host = re.sub(r"^www\.", "", host)
+        safe = (u.strip().replace(" ", "%20").replace("(", "%28")
+                .replace(")", "%29").replace("<", "%3C").replace(">", "%3E"))
+        label = f"来源 {i + 1}" + (f" · {host}" if host else "")
+        out.append(f"[{label}]({safe})")
+    return "　·　".join(out)
 
 
 def overwrite_lines(body):
@@ -168,32 +189,59 @@ def overwrite_lines(body):
 
 def build_body(title, song, artist, target_file, contributor, sources,
                keep_overwrite=()):
+    # 发行说明美化标准（与网页端 ghReleaseBody、工作流 notes_for
+    # 同一模板，改一处须三处同步）：标题+引用+emoji 表格+按钮行，
+    # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节
     quoted = urllib.parse.quote(target_file)
     raw = f"https://raw.githubusercontent.com/{REPO}/main/{quoted}"
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
+    preview = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview=" + quoted)
+    who = contributor if contributor and contributor != "—" else ""
+    size_row = ""
+    try:
+        size = (ROOT / target_file).stat().st_size
+        size_text = f"{size / 1024:.1f} KB" if size >= 1024 else f"{size} 字节"
+        size_row = f"| 💾 大小 | {size_text} |\n"
+    except OSError:
+        pass
     lines = [
-        f"# 🎵 {title}",
+        f"## 🎵 {md_escape(title)}",
+        "",
+        "> TTML 逐字歌词" + (f" · 由 {who} 一键贡献" if who else ""),
         "",
         "| 项目 | 内容 |",
         "| --- | --- |",
-        f"| 歌名 | {song} |",
-        f"| 歌手 | {artist or '—'} |",
-        f"| 文件 | `{target_file}` |",
-        f"| 贡献者 | {contributor} |",
+        f"| 🎤 歌名 | {md_escape(song)} |",
+    ]
+    if artist:
+        lines.append(f"| 🌟 歌手 | {md_escape(artist)} |")
+    lines += [
+        f"| 📄 文件 | `{target_file.replace('`', '')}` |",
+    ]
+    if size_row:
+        lines.append(size_row.rstrip("\n"))
+    if who:
+        lines.append(f"| 🙌 贡献者 | {who} |")
+    lines += [
+        "| 🛠️ 来源 | [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献 |",
         "",
-        f"[⬇️ 下载歌词]({raw})　[👀 在线预览]({blob})",
+        f"[⬇️ **下载歌词**]({raw})　[▶️ **预览歌词**]({preview})　"
+        f"[📂 **仓库文件**]({blob})",
         "",
-        "> 下载按钮保存的文件名即完整的「歌名 - 歌手」；下方附件因 GitHub "
-        "会净化非 ASCII 附件名，页面以完整 label 显示。",
+        "---",
+        "",
+        "附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
+        + (f"感谢 {who} 的贡献。" if who.startswith("@") else "")
+        + "想贡献你的歌词：打开 [TTML 修改]"
+          "(https://zjbenjamin.github.io/ttml-xiu-gai/)，"
+          "登录 GitHub 后一键贡献即可。",
     ]
     if sources:
-        links = " · ".join(f"[来源{i + 1}]({u})" for i, u in enumerate(sources))
-        lines += ["", f"歌词来源：{links}"]
+        lines += ["", f"**🔗 歌词来源**　{source_links_md(sources)}"]
     if keep_overwrite:
-        lines += ["", "---", "", "【覆盖记录】"] + \
+        lines += ["", "---", "", "### 🕘 覆盖记录", ""] + \
             [f"- {ln}" for ln in keep_overwrite]
     return "\n".join(lines) + "\n"
-
 
 def main():
     if not TOKEN:
