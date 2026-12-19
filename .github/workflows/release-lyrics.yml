@@ -178,18 +178,171 @@ jobs:
               return sha, author, when
 
 
-          def append_overwrite_record(body, path):
+          def _ttml_lines(text):
+              lines = []
+              for attrs, inner in re.findall(r"<p\b([^>]*)>([\s\S]*?)</p>", text or ""):
+                  def role(r):
+                      vals = re.findall(
+                          r'<span\b[^>]*ttm:role\s*=\s*["\']' + r +
+                          r'["\'][^>]*>([\s\S]*?)</span>', inner)
+                      return " ".join(_strip_tags(v) for v in vals).strip()
+                  main = re.sub(
+                      r'<span\b[^>]*ttm:role\s*=\s*["\']x-(?:translation|roman|romanization|bg)["\'][^>]*>[\s\S]*?</span>',
+                      "", inner)
+                  lines.append({
+                      "text": _strip_tags(main),
+                      "begin": (re.search(r'\bbegin\s*=\s*["\']([^"\']*)', attrs) or [None, ""])[1],
+                      "end": (re.search(r'\bend\s*=\s*["\']([^"\']*)', attrs) or [None, ""])[1],
+                      "translation": role("x-translation"),
+                      "roman": role("x-roman") or role("x-romanization"),
+                      "bg": role("x-bg"),
+                      "timed": len(re.findall(r"<span\b[^>]*\bbegin\s*=", inner)),
+                  })
+              return lines
+
+
+          def _strip_tags(t):
+              import html as _html
+              return re.sub(r"\s+", " ",
+                            _html.unescape(re.sub(r"<[^>]*>", "", t or ""))).strip()
+
+
+          def _meta_field(text, tag):
+              m = re.search(r"<ttm:" + tag + r"\b[^>]*>([\s\S]*?)</ttm:" + tag + ">",
+                            text or "")
+              return _strip_tags(m.group(1)) if m else ""
+
+
+          def _trunc(t, n):
+              return t[:n] + "…" if len(t) > n else t
+
+
+          def diff_summary(old_text, new_text):
+              """覆盖记录 diff 摘要，与工具网页端 ghDiffSummary 同口径。"""
+              try:
+                  old = (old_text or "").replace("\r\n", "\n")
+                  new = (new_text or "").replace("\r\n", "\n")
+                  if not old:
+                      return ""
+                  if old == new:
+                      return "内容与上一版相同"
+                  a, b = _ttml_lines(old), _ttml_lines(new)
+                  parts = []
+                  for tag, label in (("title", "歌名"), ("artist", "歌手")):
+                      ov, nv = _meta_field(old, tag), _meta_field(new, tag)
+                      if ov != nv and (ov or nv):
+                          parts.append(f"{label}「{_trunc(ov or '（无）', 20)}」"
+                                       f"→「{_trunc(nv or '（无）', 20)}」")
+                  if len(a) != len(b):
+                      delta = (f"新增 {len(b) - len(a)}" if len(b) > len(a)
+                               else f"删除 {len(a) - len(b)}")
+                      parts.append(f"歌词行 {len(a)}→{len(b)} 行（{delta} 行）")
+                  n, m = len(a), len(b)
+                  dp = [[0] * (m + 1) for _ in range(n + 1)]
+                  for i in range(n - 1, -1, -1):
+                      for j in range(m - 1, -1, -1):
+                          dp[i][j] = (dp[i + 1][j + 1] + 1
+                                      if a[i]["text"] == b[j]["text"]
+                                      else max(dp[i + 1][j], dp[i][j + 1]))
+                  changed, added, removed = [], 0, 0
+                  timing = tr_changed = roman_changed = 0
+                  i = j = 0
+                  while i < n or j < m:
+                      if i < n and j < m and a[i]["text"] == b[j]["text"]:
+                          timing += (a[i]["begin"] != b[j]["begin"]
+                                     or a[i]["end"] != b[j]["end"])
+                          tr_changed += a[i]["translation"] != b[j]["translation"]
+                          roman_changed += a[i]["roman"] != b[j]["roman"]
+                          i += 1; j += 1
+                      else:
+                          old_seg, new_seg = [], []
+                          while i < n or j < m:
+                              if i < n and j < m and a[i]["text"] == b[j]["text"]:
+                                  break
+                              if j < m and (i >= n or dp[i][j + 1] >= dp[i + 1][j]):
+                                  new_seg.append(b[j]); j += 1
+                              elif i < n:
+                                  old_seg.append(a[i]); i += 1
+                              else:
+                                  break
+                          pair = min(len(old_seg), len(new_seg))
+                          for k in range(pair):
+                              changed.append((old_seg[k]["text"], new_seg[k]["text"]))
+                              timing += (old_seg[k]["begin"] != new_seg[k]["begin"]
+                                         or old_seg[k]["end"] != new_seg[k]["end"])
+                              tr_changed += (old_seg[k]["translation"]
+                                             != new_seg[k]["translation"])
+                              roman_changed += (old_seg[k]["roman"]
+                                                != new_seg[k]["roman"])
+                          removed += len(old_seg) - pair
+                          added += len(new_seg) - pair
+                  if changed:
+                      ex = "、".join(f"「{_trunc(c[0], 24)}」→「{_trunc(c[1], 24)}」"
+                                     for c in changed[:2])
+                      parts.append(f"修改歌词文字 {len(changed)} 行（如 {ex}）")
+                  if len(a) == len(b) and (added or removed):
+                      parts.append(f"增删歌词行 {added + removed} 行")
+                  if timing:
+                      parts.append(f"调整时间轴 {timing} 行")
+                  for key, label, ch in (("translation", "翻译", tr_changed),
+                                         ("roman", "注音", roman_changed)):
+                      ca = sum(1 for l in a if l[key])
+                      cb = sum(1 for l in b if l[key])
+                      if ca != cb:
+                          parts.append(f"{label} {ca}→{cb} 行")
+                      elif ch:
+                          parts.append(f"修改{label} {ch} 行")
+                  bg_a = sum(1 for l in a if l["bg"])
+                  bg_b = sum(1 for l in b if l["bg"])
+                  if bg_a != bg_b:
+                      parts.append(f"背景歌词 {bg_a}→{bg_b} 行")
+                  timed_a = sum(l["timed"] for l in a)
+                  timed_b = sum(l["timed"] for l in b)
+                  if not timing and timed_a != timed_b:
+                      parts.append(f"逐字时间点 {timed_a}→{timed_b} 个")
+                  if not parts:
+                      parts.append("仅格式/元数据变化（歌词文字与时间轴未变）")
+                  parts.append(f"文件 {len(old.encode())}→{len(new.encode())} 字节")
+                  summary = "；".join(parts)
+                  return summary[:317] + "…" if len(summary) > 320 else summary
+              except Exception:
+                  return ""
+
+
+          def old_file_text(path):
+              """上一版歌词文本：push 前的提交 / 本次提交的父提交。"""
+              refs = []
+              before = (os.environ.get("BEFORE") or "").strip()
+              after = (os.environ.get("AFTER") or "").strip()
+              target = (os.environ.get("TARGET") or "").strip()
+              if before and set(before) != {"0"}:
+                  refs.append(before)
+              if target and re.fullmatch(r"[0-9a-fA-F]{7,40}", target):
+                  refs.append(target + "^")
+              if after:
+                  refs.append(after + "^")
+              refs.append("HEAD^")
+              for ref in refs:
+                  out = subprocess.run(["git", "show", f"{ref}:{path}"],
+                                       capture_output=True, text=True)
+                  if out.returncode == 0 and out.stdout:
+                      return out.stdout
+              return ""
+
+
+          def append_overwrite_record(body, path, summary=""):
               sha, author, when = commit_info()
               marker = sha[:7] if sha else when
               for ln in (body or "").splitlines():
                   if "覆盖更新" in ln and marker in ln:
                       return body, False
               line = (f"- 覆盖更新：{when}（北京时间），由 {author} "
-                      f"覆盖替换歌词文件「{Path(path).name}」（提交 {marker}）")
+                      f"覆盖替换歌词文件「{Path(path).name}」（提交 {marker}）"
+                      + (f"。相比上一版：{summary}" if summary else ""))
               body = (body or "").rstrip()
-              if "【覆盖记录】" in body:
+              if "覆盖记录" in body:
                   return body + "\n" + line + "\n", True
-              return body + "\n\n---\n\n【覆盖记录】\n" + line + "\n", True
+              return body + "\n\n---\n\n### 🕘 覆盖记录\n\n" + line + "\n", True
 
 
           def replace_asset_if_changed(release, path):
@@ -216,7 +369,11 @@ jobs:
                                "label": Path(path).name})
               except Exception as e:
                   print(f"附件改名失败（label 已是原文件名，不影响下载）：{e}")
-              body, added = append_overwrite_record(release.get("body") or "", path)
+              summary = diff_summary(old_file_text(path),
+                                     Path(path).read_text(encoding="utf-8",
+                                                          errors="replace"))
+              body, added = append_overwrite_record(
+                  release.get("body") or "", path, summary)
               payload = {"body": body}
               if release.get("draft"):
                   payload["draft"] = False
