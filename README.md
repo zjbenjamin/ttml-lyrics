@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=f0e036e9" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=4de04d5d" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=d5484874" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=8deedd6e" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=f8d8a8af" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=1fc2616a" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=b69d7574" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -63,6 +63,7 @@
 <p><strong>极楽浄土 - GARNiDELiA</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F-b3ae3e60/garnidelia.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>神のまにまに (神的随波逐流) - 初音未来 GUMI 镜音铃</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB-%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81-20261218/GUMI.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>红莲华 - LiSA</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E7%BA%A2%E8%8E%B2%E5%8D%8E-15d34b60/lisa.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
+<p><strong>花昙り (樱花朦胧) - 佐藤千亜妃</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E8%8A%B1%E6%98%99%E3%82%8A%20%28%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7%29%20-%20%E4%BD%90%E8%97%A4%E5%8D%83%E4%BA%9C%E5%A6%83.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E8%8A%B1%E6%98%99%E3%82%8A-%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7-e25ef802/lyrics-4d386121.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>茶花开了 - 王睿卓（内嵌同步歌词）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86-20261217/lyrics-cc9b224f.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <!-- LYRICS:END -->
 
