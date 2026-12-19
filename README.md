@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=f0e036e9" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=bcae9725" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=d4ee68b2" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=49e656c0" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=fd19462d" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=4e858815" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=34e98999" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -44,6 +44,7 @@
 <p><strong>Lemon - 米津玄師（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon---%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB-%E5%86%85%E5%B5%8CTTML-20261217/Lemon-TTML.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Lollipop (Yum bi dum like Bubblegum) - CHROMANCE 2</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE%202.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lollipop-Yum-bi-dum-like-Bubblegum-20261219/lollipop-yum-bi-dum-like-bubblegum-chromance-2.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>One Last Kiss - 宇多田ヒカル</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/One-Last-Kiss-20261218/one-last-kiss.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
+<p><strong>SAKURA - いきものがかり</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/SAKURA-a08b06c9/sakura.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Suzume (feat. Toaka) - RADWIMPS</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Suzume-feat.-Toaka-20261218/suzume-feat-toaka-radwimps.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Trouble Maker - Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/trouble-maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Waka Waka (This Time for Africa) - Shakira Freshlyground</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Waka%20Waka%20%28This%20Time%20for%20Africa%29%20-%20Shakira%20Freshlyground.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Waka-Waka-This-Time-for-Africa-20261219/waka-waka-this-time-for-africa-shakira-freshlyground.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
