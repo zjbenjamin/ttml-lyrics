@@ -4,7 +4,7 @@
 查全部 releases，逐个规范化：
 - 标题保持原有不改（覆盖更新不重算标题、不加尾随序号），
   只有标题缺失时才补全为「歌名 - 歌手」；
-- 说明改为新样式：标题 + 表格（歌名/歌手/文件/贡献者）+
+- 说明改为新样式：标题 + 表格（歌名/歌手/文件/首次发布）+
   下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
   下载按钮指向 raw 文件，保存名即原文件名；
@@ -183,6 +183,23 @@ def source_links_md(sources):
     return "　·　".join(out)
 
 
+def parse_first_contributor(body):
+    """首次发布者 @用户名：新表「首次发布」、旧表「贡献者」、
+    引用行/感谢句。覆盖贡献者只在覆盖记录里，不顶替首次发布。"""
+    for field in ("首次发布", "贡献者"):
+        v = parse_field(body, field)
+        m = re.search(r"@([A-Za-z0-9][A-Za-z0-9-]*)", v or "")
+        if m and m.group(1) not in ("github-actions",):
+            return "@" + m.group(1)
+    for pat in (r"首次发布歌词\s*@([A-Za-z0-9][A-Za-z0-9-]*)",
+                r"由\s*@([A-Za-z0-9][A-Za-z0-9-]*)\s*一键贡献",
+                r"感谢\s*@([A-Za-z0-9][A-Za-z0-9-]*)\s*(?:首次发布|的贡献)"):
+        m = re.search(pat, body or "")
+        if m:
+            return "@" + m.group(1)
+    return ""
+
+
 def overwrite_lines(body):
     out = []
     for ln in (body or "").splitlines():
@@ -213,7 +230,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
     lines = [
         f"## 🎵 {md_escape(title)}",
         "",
-        "> TTML 逐字歌词" + (f" · 由 {who} 一键贡献" if who else ""),
+        "> TTML 逐字歌词" + (f" · 首次发布歌词 {who}" if who else ""),
         "",
         "| 项目 | 内容 |",
         "| --- | --- |",
@@ -227,7 +244,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
     if size_row:
         lines.append(size_row.rstrip("\n"))
     if who:
-        lines.append(f"| 🙌 贡献者 | {who} |")
+        lines.append(f"| 🙌 首次发布 | {who} |")
     lines += [
         "| 🛠️ 来源 | [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献 |",
         "",
@@ -237,7 +254,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
         "---",
         "",
         "附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
-        + (f"感谢 {who} 的贡献。" if who.startswith("@") else "")
+        + (f"感谢 {who} 首次发布这首歌词。" if who.startswith("@") else "")
         + "想贡献你的歌词：打开 [TTML 修改]"
           "(https://zjbenjamin.github.io/ttml-xiu-gai/)，"
           "登录 GitHub 后一键贡献即可。",
@@ -270,7 +287,7 @@ def main():
         song = parse_field(body, "歌名")
         artist = parse_field(body, "歌手")
         file_field = parse_field(body, "文件")
-        contributor = parse_field(body, "贡献者")
+        contributor = parse_first_contributor(body)
         matched = match_file(body, old_title, song, file_field, repo_files)
         file_song = file_artist = ""
         if matched.endswith(".ttml") and " - " in matched[:-5]:
@@ -296,13 +313,35 @@ def main():
             target_file = f"{filename_part(song)}.ttml"
             print(f"警告：{old_title} 缺歌手信息，无法补全文件名")
         if not contributor:
+            # 发行版作者是真人时才是首次发布者；工作流机器人建版时
+            # 认不出首次发布者就留空，绝不写「自动发布」冒充贡献者，
+            # 更不能把后来的覆盖贡献者顶替成首次发布
             login = (rel.get("author") or {}).get("login", "")
-            contributor = ("自动发布（@github-actions）" if login in ("github-actions[bot]", "github-actions")
-                           else f"@{login}" if login else "—")
+            contributor = (f"@{login}" if login and "[bot]" not in login
+                           and login != "github-actions" else "")
         new_body = build_body(title, song, strip_tail_paren(artist), target_file,
                               contributor, extract_sources(body),
                               overwrite_lines(body))
         if old_title != title or body.strip() != new_body.strip():
+            # 与 release-lyrics/工具并发时，PATCH 前重读最新说明，
+            # 合并期间新增的覆盖记录与首次发布者，不把它们刷掉
+            try:
+                fresh = api(f"/repos/{REPO}/releases/{rel['id']}")
+                fresh_body = (fresh or {}).get("body") or ""
+                if fresh_body and fresh_body != body:
+                    merged = overwrite_lines(fresh_body)
+                    for ln in overwrite_lines(body):
+                        if ln not in merged:
+                            merged.append(ln)
+                    fresh_who = parse_first_contributor(fresh_body)
+                    new_body = build_body(
+                        title, song, strip_tail_paren(artist), target_file,
+                        fresh_who or contributor,
+                        extract_sources(fresh_body) or extract_sources(body),
+                        merged)
+                    body = fresh_body
+            except Exception:
+                pass
             payload = {"body": new_body}
             if old_title != title:
                 payload["name"] = title
