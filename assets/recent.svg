@@ -47,28 +47,28 @@
 <circle class="dot" cx="774" cy="81" r="5"/>
 <text class="live" x="790" y="86">LIVE</text>
 <g class="rise" style="animation-delay:0.00s"><rect class="tile" x="68" y="140" width="792" height="102" rx="16"/><rect class="accent" x="68" y="158" width="4" height="66" rx="2"/><circle cx="118" cy="180" r="21" fill="#2b1230" stroke="#ff5c7a" stroke-opacity=".65"/><text class="numt" x="118" y="188" text-anchor="middle">01</text>
-<text class="song" x="158" y="186">红莲华</text>
-<text class="artist" x="158" y="219">LiSA</text>
+<text class="song" x="158" y="186">彼女は旅に出る</text>
+<text class="artist" x="158" y="219">锁那</text>
 <text class="meta" x="832" y="226" text-anchor="end">@zjbenjamin · 2026-12-19</text>
 </g>
 <g class="rise" style="animation-delay:0.16s"><rect class="tile" x="68" y="258" width="792" height="102" rx="16"/><rect class="accent" x="68" y="276" width="4" height="66" rx="2"/><circle cx="118" cy="298" r="21" fill="#2b1230" stroke="#ff5c7a" stroke-opacity=".65"/><text class="numt" x="118" y="306" text-anchor="middle">02</text>
-<text class="song" x="158" y="304">极楽浄土</text>
-<text class="artist" x="158" y="337">GARNiDELiA</text>
+<text class="song" x="158" y="304">红莲华</text>
+<text class="artist" x="158" y="337">LiSA</text>
 <text class="meta" x="832" y="344" text-anchor="end">@zjbenjamin · 2026-12-19</text>
 </g>
 <g class="rise" style="animation-delay:0.32s"><rect class="tile" x="68" y="376" width="792" height="102" rx="16"/><rect class="accent" x="68" y="394" width="4" height="66" rx="2"/><circle cx="118" cy="416" r="21" fill="#2b1230" stroke="#ff5c7a" stroke-opacity=".65"/><text class="numt" x="118" y="424" text-anchor="middle">03</text>
-<text class="song" x="158" y="422">Dancing With Your Ghost</text>
-<text class="artist" x="158" y="455">Sasha Alex Sloan</text>
+<text class="song" x="158" y="422">极楽浄土</text>
+<text class="artist" x="158" y="455">GARNiDELiA</text>
 <text class="meta" x="832" y="462" text-anchor="end">@zjbenjamin · 2026-12-19</text>
 </g>
 <g class="rise" style="animation-delay:0.48s"><rect class="tile" x="68" y="494" width="792" height="102" rx="16"/><rect class="accent" x="68" y="512" width="4" height="66" rx="2"/><circle cx="118" cy="534" r="21" fill="#2b1230" stroke="#ff5c7a" stroke-opacity=".65"/><text class="numt" x="118" y="542" text-anchor="middle">04</text>
-<text class="song" x="158" y="540">Lollipop (Yum bi dum like Bubblegum)</text>
-<text class="artist" x="158" y="573">CHROMANCE 2</text>
+<text class="song" x="158" y="540">Dancing With Your Ghost</text>
+<text class="artist" x="158" y="573">Sasha Alex Sloan</text>
 <text class="meta" x="832" y="580" text-anchor="end">@zjbenjamin · 2026-12-19</text>
 </g>
 <g class="rise" style="animation-delay:0.64s"><rect class="tile" x="68" y="612" width="792" height="102" rx="16"/><rect class="accent" x="68" y="630" width="4" height="66" rx="2"/><circle cx="118" cy="652" r="21" fill="#2b1230" stroke="#ff5c7a" stroke-opacity=".65"/><text class="numt" x="118" y="660" text-anchor="middle">05</text>
-<text class="song" x="158" y="658">Believer</text>
-<text class="artist" x="158" y="691">Imagine Dragons</text>
+<text class="song" x="158" y="658">Lollipop (Yum bi dum like Bubblegum)</text>
+<text class="artist" x="158" y="691">CHROMANCE 2</text>
 <text class="meta" x="832" y="698" text-anchor="end">@zjbenjamin · 2026-12-19</text>
 </g>
 </svg>
