@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=f0e036e9" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=787b4f58" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=8f3842ca" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=606d7a84" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=7d76d7ec" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=00fc2515" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=4df12df8" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -51,6 +51,7 @@
 <p><strong>Unravel - TK from 凛として時雨</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Unravel%20-%20TK%20from%20%E5%87%9B%E3%81%A8%E3%81%97%E3%81%A6%E6%99%82%E9%9B%A8.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Unravel-1663c417/unravel-tk-from.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Waka Waka (This Time for Africa) - Shakira Freshlyground</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Waka%20Waka%20%28This%20Time%20for%20Africa%29%20-%20Shakira%20Freshlyground.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Waka-Waka-This-Time-for-Africa-20261219/waka-waka-this-time-for-africa-shakira-freshlyground.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Zoo - Disney Shakira</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Zoo%20-%20Disney%20Shakira.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Zoo-20261219/zoo-disney-shakira.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
+<p><strong>secret base～君がくれたもの～ (10 years after Ver.) - 茅野爱衣 戸松遥 早见沙织</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=secret%20base%EF%BD%9E%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE%EF%BD%9E%20%2810%20years%20after%20Ver.%29%20-%20%E8%8C%85%E9%87%8E%E7%88%B1%E8%A1%A3%20%E6%88%B8%E6%9D%BE%E9%81%A5%20%E6%97%A9%E8%A7%81%E6%B2%99%E7%BB%87.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/secret-base-%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE-10-years-after-Ver.-4d0ecb9e/secret-base-10-years-after-ver-9ed4b304.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>ソシアルイル - 初音ミク v flower manika</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB-20261218/v-flower-manika.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>タングステン - LIL LEAGUE from EXILE TRIBE</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3%20-%20LIL%20LEAGUE%20from%20EXILE%20TRIBE.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3-20261218/lil-league-from-exile-tribe.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>ブルーバード - いきものがかり</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89-faadfc83/bluebird-ikimonogakari.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
