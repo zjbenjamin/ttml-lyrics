@@ -9,11 +9,12 @@
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
   下载按钮指向 raw 文件，保存名即原文件名；
 - 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉；
-- 附件实际名与 label 一律改为完整原文件名「歌名 - 歌手.ttml」
-  （保持上传样式）。GitHub 上传时会净化实际名（空格/括号/非
-  ASCII 被改），手机 App 资产列表只显示实际名不显示 label，
-  故上传后与规范化时都用 PATCH 把实际名改回原文件名；
-  改不回时 label 仍是完整原名，下载按钮保存名也是原文件名；
+- 附件 label 一律是完整原文件名「歌名 - 歌手.ttml」；实际名
+  用可读 ASCII 安全名（slug+哈希）。实测 GitHub 上传与 PATCH
+  都会净化实际名：空格变点、非 ASCII 直接剥掉，原名 PATCH
+  会变成「-.Vaundy.ttml」「-.ttml」这类乱名且永远改不回去，
+  每轮规范化还重复 PATCH、计数却为 0。故绝不把原名写进
+  实际名，只写安全名，label 与下载按钮保存名保持原文件名；
 - 无 .ttml 附件的发行版补传附件（原文件名 + 完整 label）。
 
 由 update-readme 工作流运行（push .ttml / 发行版发布后触发），
@@ -63,20 +64,51 @@ def list_releases():
         page += 1
 
 
-def restore_asset_name(asset, target_file):
-    """把附件实际名改回原「歌名 - 歌手.ttml」（label 同步）。
+def hash_key(text):
+    """FNV-1a（与网页端 ghHashKey 同口径，UTF-16 code unit）。"""
+    h = 0x811C9DC5
+    data = (text or "").encode("utf-16-be", "surrogatepass")
+    for i in range(0, len(data), 2):
+        h ^= (data[i] << 8) | data[i + 1]
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
 
-    GitHub 上传时净化实际名，手机 App 只显示实际名；PATCH 改名
-    是保持上传样式的唯一机会。改不回不抛错，label 仍是原名。
+
+def safe_asset_name(name):
+    """附件实际名：可读 ASCII slug，非 ASCII 被剥掉时带哈希防撞名。
+
+    与网页端 ghSafeAssetName 同算法。GitHub 实际名只容得下
+    [A-Za-z0-9._-]，原「歌名 - 歌手.ttml」写进去会被净化成
+    「-.Vaundy.ttml」；完整原名只放 label。"""
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "-", name or "")
+    safe = re.sub(r"-+", "-", safe).lstrip("-.")
+    safe = re.sub(r"-+(\.ttml)$", r"\1", safe, flags=re.I)
+    if not re.search(r"\.ttml$", safe, re.I):
+        safe = (safe or "lyrics") + ".ttml"
+    if re.fullmatch(r"(ttml)?\.ttml", safe, re.I):
+        safe = "lyrics.ttml"
+    if not re.search(r"[A-Za-z]", re.sub(r"\.ttml$", "", safe, flags=re.I)):
+        return f"lyrics-{hash_key(name)}.ttml"
+    if re.search(r"[^\x00-\x7F]", name or ""):
+        safe = re.sub(r"\.ttml$", "", safe, flags=re.I) + \
+            f"-{hash_key(name)}.ttml"
+    return safe
+
+
+def restore_asset_name(asset, target_file):
+    """附件实际名改成安全名、label 改成原「歌名 - 歌手.ttml」。
+
+    已是安全名+原 label 就不动（幂等，不再每轮重复 PATCH）。
     返回改名后的 asset（或原 asset）。"""
     if not asset or not asset.get("id"):
         return asset
-    if asset.get("name") == target_file and asset.get("label") == target_file:
+    desired = safe_asset_name(target_file)
+    if asset.get("name") == desired and asset.get("label") == target_file:
         return asset
     try:
         return api(f"/repos/{REPO}/releases/assets/{asset['id']}",
                    method="PATCH",
-                   payload={"name": target_file, "label": target_file})
+                   payload={"name": desired, "label": target_file})
     except Exception:
         try:
             return api(f"/repos/{REPO}/releases/assets/{asset['id']}",
@@ -86,10 +118,10 @@ def restore_asset_name(asset, target_file):
 
 
 def upload_asset(release, filepath, label):
-    # 附件名保持上传样式：直接用原「歌名 - 歌手.ttml」，不再转
-    # ASCII slug+哈希；label 同为原文件名，上传后再改回实际名
+    # 实际名用安全名（原名会被 GitHub 净化成乱名），label 原文件名
     url = (f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets"
-           f"?name={urllib.parse.quote(label)}&label={urllib.parse.quote(label)}")
+           f"?name={urllib.parse.quote(safe_asset_name(label))}"
+           f"&label={urllib.parse.quote(label)}")
     req = urllib.request.Request(
         url, method="POST", data=filepath.read_bytes(),
         headers={"Accept": "application/vnd.github+json",
@@ -361,13 +393,14 @@ def main():
             else:
                 print(f"警告：{title} 无附件且仓库无 {target_file}")
         for asset in assets:
-            # 实际名与 label 都保持原「歌名 - 歌手.ttml」；存量附件
-            # 的 ASCII slug+哈希名（如 Vaundy-e449faf8.ttml）也改回
-            if asset.get("name") != target_file or asset.get("label") != target_file:
+            # 实际名应为安全名、label 应为原文件名；存量乱名
+            # （-.Vaundy.ttml / -.ttml 等 GitHub 净化产物）改成安全名
+            if asset.get("name") != safe_asset_name(target_file) or \
+                    asset.get("label") != target_file:
                 fixed = restore_asset_name(asset, target_file)
                 print(f"{title}：附件名 {asset.get('name')} -> "
                       f"{fixed.get('name')}（label={fixed.get('label')}）")
-                if fixed.get("name") == target_file or \
+                if fixed.get("name") != asset.get("name") or \
                         fixed.get("label") != asset.get("label"):
                     changed += 1
     print(f"完成，共 {changed} 处更新")
