@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=f0e036e9" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=dd862f5c" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=7ff4af95" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=be83e307" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=fa624ffc" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=e10c4599" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=9945308b" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -38,6 +38,7 @@
 <!-- LYRICS:START -->
 <p><strong>Ai Đưa Em Về (降低皮质醇 Boblues Remix) - Tia Lê Thiện Hiếu Boblues</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Ai%20%C4%90%C6%B0a%20Em%20V%E1%BB%81%20%28%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87%20Boblues%20Remix%29%20-%20Tia%20L%C3%AA%20Thi%E1%BB%87n%20Hi%E1%BA%BFu%20Boblues.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Ai-%C4%90%C6%B0a-Em-V%E1%BB%81-%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87-Boblues-Remix-20261218/Ai-a-Em-V-Boblues-Remix-Tia-L-Thi-n-Hi-u-Boblues.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Believer - Imagine Dragons</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Believer%20-%20Imagine%20Dragons.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Believer-20261219-4/believer-imagine-dragons.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
+<p><strong>Dancing With Your Ghost - Sasha Alex Sloan</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Dancing%20With%20Your%20Ghost%20-%20Sasha%20Alex%20Sloan.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Dancing-With-Your-Ghost-20261219-2/dancing-with-your-ghost-sasha-alex-sloan.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Flamingo - 米津玄师</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Flamingo-20261218/flamingo.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>LOSER - 米津玄师</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/LOSER-20261218/loser.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Lemon - 米津玄師（内嵌TTML）</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lemon-20261218/lemon.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
