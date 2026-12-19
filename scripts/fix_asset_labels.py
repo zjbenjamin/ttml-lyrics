@@ -8,7 +8,7 @@
   下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
   下载按钮指向 raw 文件，保存名即原文件名；
-- 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉；
+- 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉，唯首次发布后10分钟内规范化同步误记的覆盖记录清理掉；
 - 附件 label 一律是完整原文件名「歌名 - 歌手.ttml」；实际名
   用可读 ASCII 安全名（slug+哈希）。实测 GitHub 上传与 PATCH
   都会净化实际名：空格变点、非 ASCII 直接剥掉，原名 PATCH
@@ -204,7 +204,7 @@ def md_escape(s):
 
 def source_links_md(sources):
     # 来源链接不裸露：只显示「来源 N · 域名」，URL 空格/括号编码
-    out = []; _mis = lambda line: bool(created_at) and bool(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line)) and datetime.timedelta(0) <= datetime.datetime.strptime(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line).group(1), "%Y-%m-%d %H:%M:%S") - datetime.datetime.strptime(created_at, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(hours=8) <= datetime.timedelta(minutes=10)
+    out = []
     for i, u in enumerate((sources or [])[:8]):
         host = urllib.parse.urlparse(u).hostname or ""
         host = re.sub(r"^www\.", "", host)
