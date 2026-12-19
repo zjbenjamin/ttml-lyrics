@@ -22,6 +22,8 @@ permissions:
   contents: write
 
 concurrency:
+  # 注：concurrency 只串行本工作流；与 update-readme/cleanup 跨工作流
+  # 仍可能并行，靠 PATCH 前重读合并覆盖记录 + digest 校验防刷掉
   group: release-lyrics
   cancel-in-progress: false
 
@@ -164,16 +166,39 @@ jobs:
               return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+          def commit_login(sha):
+              """提交作者的 GitHub 用户名（@login）。
+
+              git %an 只是显示名、ACTOR 在自动合并时是机器人/合并者，
+              都不能当贡献者。squash 合并的提交作者即 PR 作者，
+              直写提交作者即贡献者，故认提交 author.login。"""
+              if sha and re.fullmatch(r"[0-9a-fA-F]{7,40}", sha):
+                  try:
+                      c = api(f"/repos/{REPO}/commits/{sha}")
+                      login = ((c.get("author") or {}).get("login") or "")
+                      if login and "[bot]" not in login:
+                          return login
+                      login = ((c.get("committer") or {}).get("login") or "")
+                      if login and "[bot]" not in login:
+                          return login
+                  except Exception:
+                      pass
+              return ACTOR if ACTOR and "[bot]" not in ACTOR else ""
+
+
           def commit_info():
               sha = (os.environ.get("TARGET") or "").strip() or os.environ.get("AFTER", "")
-              author, when = ACTOR or "贡献者", ""
+              if sha and not re.fullmatch(r"[0-9a-fA-F]{7,40}", sha):
+                  sha = os.environ.get("AFTER", "")
+              login = commit_login(sha)
+              author, when = ("@" + login if login else "贡献者"), ""
               if sha and Path(".git").exists():
                   out = subprocess.run(
                       ["git", "log", "-1", "--format=%H%x00%an%x00%cI", sha],
                       capture_output=True, text=True)
                   parts = out.stdout.strip().split("\0")
                   if out.returncode == 0 and len(parts) == 3:
-                      sha, author, iso = parts
+                      sha, _an, iso = parts
                       try:
                           dt = datetime.fromisoformat(iso).astimezone(
                               timezone(timedelta(hours=8)))
@@ -183,8 +208,6 @@ jobs:
               if not when:
                   when = datetime.now(timezone(timedelta(hours=8))).strftime(
                       "%Y-%m-%d %H:%M:%S")
-              if "[bot]" in author:
-                  author = ACTOR or author
               return sha, author, when
 
 
@@ -346,7 +369,7 @@ jobs:
               for ln in (body or "").splitlines():
                   if "覆盖更新" in ln and marker in ln:
                       return body, False
-              line = (f"- 覆盖更新：{when}（北京时间），由 {author} "
+              line = (f"- 覆盖更新：{when}（北京时间），由覆盖贡献者 {author} "
                       f"覆盖替换歌词文件「{Path(path).name}」（提交 {marker}）"
                       + (f"。相比上一版：{summary}" if summary else ""))
               body = (body or "").rstrip()
@@ -355,8 +378,12 @@ jobs:
               return body + "\n\n---\n\n### 🕘 覆盖记录\n\n" + line + "\n", True
 
 
-          def replace_asset_if_changed(release, path):
-              """已有发行版附件与仓库文件不一致时替换附件并记覆盖记录。"""
+          def replace_asset_if_changed(release, path, status=""):
+              """已有发行版附件与仓库文件不一致时替换附件。
+
+              只有真覆盖才记覆盖记录：文件在本次 push 前就存在且内容
+              变了。首次发布（文件本次新增）时工具可能已抢先建版，
+              附件对不上只是竞态补齐，静默替换、不误记覆盖。"""
               assets = ttml_assets(release)
               digest = local_digest(path)
               if any((a.get("digest") or "") == digest for a in assets):
@@ -379,11 +406,26 @@ jobs:
                                "label": Path(path).name})
               except Exception as e:
                   print(f"附件改名失败（label 已是原文件名，不影响下载）：{e}")
-              summary = diff_summary(old_file_text(path),
-                                     Path(path).read_text(encoding="utf-8",
-                                                          errors="replace"))
-              body, added = append_overwrite_record(
-                  release.get("body") or "", path, summary)
+              old_text = old_file_text(path)
+              new_text = Path(path).read_text(encoding="utf-8",
+                                              errors="replace")
+              is_overwrite = (status != "A" and bool(old_text)
+                              and old_text.replace("\r\n", "\n")
+                              != new_text.replace("\r\n", "\n"))
+              if not is_overwrite:
+                  if release.get("draft"):
+                      api(f"/repos/{REPO}/releases/{release['id']}",
+                          method="PATCH", payload={"draft": False})
+                  print(f"首次发布补齐发行版 {release['tag_name']} 附件，不记覆盖")
+                  return
+              summary = diff_summary(old_text, new_text)
+              # PATCH 前重读最新说明，合并并发写入的覆盖记录不刷掉
+              try:
+                  fresh = api(f"/repos/{REPO}/releases/{release['id']}")
+                  base_body = (fresh or {}).get("body") or release.get("body") or ""
+              except Exception:
+                  base_body = release.get("body") or ""
+              body, added = append_overwrite_record(base_body, path, summary)
               payload = {"body": body}
               if release.get("draft"):
                   payload["draft"] = False
@@ -432,18 +474,19 @@ jobs:
               raw = f"https://raw.githubusercontent.com/{REPO}/main/{urllib.parse.quote(path)}"
               preview = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview="
                          + urllib.parse.quote(Path(path).name))
+              _sha, first_who, _when = commit_info()
               rows = [f"| 🎤 歌名 | {md_escape(title)} |"]
               if artist:
                   rows.append(f"| 🌟 歌手 | {md_escape(artist)} |")
               rows += [
                   f"| 📄 文件 | `{Path(path).name}` |",
                   f"| 💾 大小 | {size_text} |",
-                  f"| 🙌 贡献者 | @{ACTOR} |",
+                  f"| 🙌 首次发布 | {first_who} |",
                   "| 🛠️ 来源 | [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献 |",
               ]
               return f"""## 🎵 {md_escape(name)}
 
-          > TTML 逐字歌词 · 由 @{ACTOR} 一键贡献
+          > TTML 逐字歌词 · 首次发布歌词 {first_who}
 
           | 项目 | 内容 |
           | --- | --- |
@@ -453,18 +496,29 @@ jobs:
 
           ---
 
-          附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。感谢 @{ACTOR} 的贡献。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
+          附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。感谢 {first_who} 首次发布这首歌词。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
           """
 
 
-          def process(path):
+          def keeper_key(rel):
+              # 正版优先：已发布 > 有附件 > tag 无 -2 后缀 > 建得早，
+              # 与网页端/清理脚本同口径，不拿重复版当正版改
+              return (0 if rel.get("draft") else 8,
+                      4 if ttml_assets(rel) else 0,
+                      0 if re.search(r"-\d{1,2}$", rel.get("tag_name") or "") else 2)
+
+
+          def process(path, status=""):
               stem = stem_clean(Path(path).stem)
-              matches = find_matches(list_releases(), path)
+              # 同分取建得早的正版：先按创建时间升序，再按正版分降序（稳定排序）
+              matches = sorted(find_matches(list_releases(), path),
+                                 key=lambda r: r.get("created_at") or "")
+              matches = sorted(matches, key=keeper_key, reverse=True)
               with_asset = [r for r in matches if ttml_assets(r)]
               if with_asset:
                   # 不建第二个；覆盖微改时同步附件内容（digest 相同则跳过，
                   # 工具直写已更新过的发行版不会被重复覆盖/重复记记录）
-                  replace_asset_if_changed(with_asset[0], path)
+                  replace_asset_if_changed(with_asset[0], path, status)
                   return
               if matches:
                   # 已有同名发行版但无附件：补传附件修复，不再建第二个
@@ -510,16 +564,18 @@ jobs:
 
 
           def changed_files():
+              """[(状态, 路径)]，状态 A=首次新增 M=修改 R=改名。
+              首次新增绝不记覆盖，靠这个状态区分。"""
               target = (os.environ.get("TARGET") or "").strip()
               if target:
                   if Path(target).is_file():
-                      return [target]
+                      return [("", target)]
                   out = subprocess.run(
                       ["git", "-c", "core.quotepath=false", "diff-tree",
-                       "--no-commit-id", "--name-only", "-r", "-z",
+                       "--no-commit-id", "--name-status", "-r", "-z",
                        "--diff-filter=AMR", target, "--", "*.ttml"],
                       capture_output=True, text=True)
-                  return [x for x in out.stdout.split("\0") if x.strip()]
+                  return parse_name_status(out.stdout)
               before = os.environ.get("BEFORE", "")
               after = os.environ.get("AFTER", "HEAD")
               if not before or set(before) == {"0"}:
@@ -527,12 +583,32 @@ jobs:
               for rng in [(before, after), ("HEAD^", "HEAD")]:
                   out = subprocess.run(
                       ["git", "-c", "core.quotepath=false", "diff",
-                       "--name-only", "-z", "--diff-filter=AMR",
+                       "--name-status", "-z", "--diff-filter=AMR",
                        rng[0], rng[1], "--", "*.ttml"],
                       capture_output=True, text=True)
                   if out.returncode == 0:
-                      return [x for x in out.stdout.split("\0") if x.strip()]
+                      return parse_name_status(out.stdout)
               return []
+
+
+          def parse_name_status(text):
+              parts = [x for x in (text or "").split("\0")]
+              out, i = [], 0
+              while i < len(parts):
+                  status = parts[i].strip()
+                  i += 1
+                  if not status:
+                      continue
+                  if status.startswith(("R", "C")):
+                      # 改名/复制：旧路径、新路径两个字段，取新路径；
+                      # 改名不算覆盖新歌，状态记 R
+                      if i + 1 < len(parts):
+                          out.append(("R", parts[i + 1]))
+                      i += 2
+                  elif i < len(parts):
+                      out.append((status[:1], parts[i]))
+                      i += 1
+              return [(st, p) for st, p in out if p.strip()]
 
 
           def main():
@@ -544,9 +620,9 @@ jobs:
                   print("无新增或覆盖歌词")
                   return 0
               failed = []
-              for f in files:
+              for status, f in files:
                   try:
-                      process(f)
+                      process(f, status)
                   except Exception as e:
                       print(f"处理 {f} 失败：{e}", file=sys.stderr)
                       failed.append(f)
