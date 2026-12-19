@@ -14,6 +14,9 @@
 
 由 update-readme 工作流运行（push .ttml / 发行版发布后触发），
 需要 GH_TOKEN/GITHUB_TOKEN 与 GITHUB_REPOSITORY 环境变量。
+
+开头先自动删除多余的重复发行版（cleanup_duplicate_releases），
+同一首歌只留一个正版，再做下面的规范化，避免给重复版白干活。
 """
 import json
 import os
@@ -154,6 +157,13 @@ def main():
     if not TOKEN:
         print("缺少 GH_TOKEN/GITHUB_TOKEN", file=sys.stderr)
         return 1
+    # 先自动删多余的重复发行版（同歌只留正版），失败不拖垮规范化
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import cleanup_duplicate_releases
+        cleanup_duplicate_releases.cleanup()
+    except Exception as e:
+        print(f"重复发行版清理失败（下次触发重试）：{e}", file=sys.stderr)
     repo_files = repo_ttml_files()
     changed = 0
     for rel in list_releases():
