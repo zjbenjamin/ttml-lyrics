@@ -2,11 +2,13 @@
 """把发行版、仓库文件与附件统一补全为「歌名 - 歌手」。
 
 查全部 releases，逐个规范化：
-- 标题补全为「歌名 - 歌手」（去掉「（内嵌TTML）」一类尾缀）；
+- 标题保持原有不改（覆盖更新不重算标题、不加尾随序号），
+  只有标题缺失时才补全为「歌名 - 歌手」；
 - 说明改为新样式：标题 + 表格（歌名/歌手/文件/贡献者）+
   下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
-- 仓库 .ttml 文件名缺歌手时，按说明里的歌名/歌手在本地重命名
-  （由工作流一并提交），下载按钮指向 raw 文件，保存名即完整文件名；
+- 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
+  下载按钮指向 raw 文件，保存名即原文件名；
+- 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉；
 - 附件 label 一律改为完整文件名（已有但不完整的也改）。
   GitHub 会净化附件实际文件名（非 ASCII 被去掉），无法保留中文名，
   故页面以完整 label 显示，完整文件名的下载走下载按钮；
@@ -128,7 +130,13 @@ def extract_sources(body):
     return urls
 
 
-def build_body(title, song, artist, target_file, contributor, sources):
+def overwrite_lines(body):
+    return [ln.strip().lstrip("-* ").strip() for ln in (body or "").splitlines()
+            if re.match(r"^[-*]?\s*覆盖更新[:：]", ln.strip())]
+
+
+def build_body(title, song, artist, target_file, contributor, sources,
+               keep_overwrite=()):
     quoted = urllib.parse.quote(target_file)
     raw = f"https://raw.githubusercontent.com/{REPO}/main/{quoted}"
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
@@ -150,6 +158,9 @@ def build_body(title, song, artist, target_file, contributor, sources):
     if sources:
         links = " · ".join(f"[来源{i + 1}]({u})" for i, u in enumerate(sources))
         lines += ["", f"歌词来源：{links}"]
+    if keep_overwrite:
+        lines += ["", "---", "", "【覆盖记录】"] + \
+            [f"- {ln}" for ln in keep_overwrite]
     return "\n".join(lines) + "\n"
 
 
@@ -188,32 +199,29 @@ def main():
         song = song or file_song or strip_tail_paren(old_title)
         artist = artist or file_artist
         artist_title = filename_part(strip_tail_paren(artist))
-        title = f"{song} - {artist_title}" if artist_title else song
-        if matched and " - " in matched[:-5]:
+        # 发行标题保持原来的，覆盖更新不重算、不加尾随序号
+        title = old_title or (f"{song} - {artist_title}" if artist_title else song)
+        # 文件名保留原有的歌名/歌手文件名，覆盖不重命名
+        if matched:
             target_file = matched
         elif song and artist_title:
             target_file = f"{filename_part(song)} - {artist_title}.ttml"
         else:
-            target_file = matched or f"{filename_part(song)}.ttml"
+            target_file = f"{filename_part(song)}.ttml"
             print(f"警告：{old_title} 缺歌手信息，无法补全文件名")
-        if matched and matched != target_file and (ROOT / matched).exists():
-            if (ROOT / target_file).exists():
-                print(f"警告：{target_file} 已存在，跳过重命名 {matched}")
-                target_file = matched
-            else:
-                (ROOT / matched).rename(ROOT / target_file)
-                repo_files = [target_file if n == matched else n for n in repo_files]
-                print(f"重命名仓库文件：{matched} -> {target_file}")
-                changed += 1
         if not contributor:
             login = (rel.get("author") or {}).get("login", "")
             contributor = ("自动发布（@github-actions）" if login in ("github-actions[bot]", "github-actions")
                            else f"@{login}" if login else "—")
         new_body = build_body(title, song, strip_tail_paren(artist), target_file,
-                              contributor, extract_sources(body))
+                              contributor, extract_sources(body),
+                              overwrite_lines(body))
         if old_title != title or body.strip() != new_body.strip():
+            payload = {"body": new_body}
+            if old_title != title:
+                payload["name"] = title
             api(f"/repos/{REPO}/releases/{rel['id']}", method="PATCH",
-                payload={"name": title, "body": new_body})
+                payload=payload)
             print(f"更新发行版：{old_title} -> {title}")
             changed += 1
         assets = [a for a in rel.get("assets", [])
