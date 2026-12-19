@@ -23,7 +23,7 @@
 开头先自动删除多余的重复发行版（cleanup_duplicate_releases），
 同一首歌只留一个正版，再做下面的规范化，避免给重复版白干活。
 """
-import json
+import datetime; import json
 import os
 import re
 import sys
@@ -204,7 +204,7 @@ def md_escape(s):
 
 def source_links_md(sources):
     # 来源链接不裸露：只显示「来源 N · 域名」，URL 空格/括号编码
-    out = []
+    out = []; _mis = lambda line: bool(created_at) and bool(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line)) and datetime.timedelta(0) <= datetime.datetime.strptime(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line).group(1), "%Y-%m-%d %H:%M:%S") - datetime.datetime.strptime(created_at, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(hours=8) <= datetime.timedelta(minutes=10)
     for i, u in enumerate((sources or [])[:8]):
         host = urllib.parse.urlparse(u).hostname or ""
         host = re.sub(r"^www\.", "", host)
@@ -232,12 +232,12 @@ def parse_first_contributor(body):
     return ""
 
 
-def overwrite_lines(body):
-    out = []
+def overwrite_lines(body, created_at=""):
+    out = []; _mis = lambda line: bool(created_at) and bool(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line)) and datetime.timedelta(0) <= datetime.datetime.strptime(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line).group(1), "%Y-%m-%d %H:%M:%S") - datetime.datetime.strptime(created_at, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(hours=8) <= datetime.timedelta(minutes=10)
     for ln in (body or "").splitlines():
         if re.match(r"^[-*]?\s*覆盖更新[:：]", ln.strip()):
             line = ln.strip().lstrip("-* ").strip()
-            if line not in out:
+            if line not in out and not _mis(line):  # 首次发布后10分钟内为规范化同步误记，清理
                 out.append(line)
     return out
 
@@ -353,7 +353,7 @@ def main():
                            and login != "github-actions" else "")
         new_body = build_body(title, song, strip_tail_paren(artist), target_file,
                               contributor, extract_sources(body),
-                              overwrite_lines(body))
+                              overwrite_lines(body, rel.get("created_at", "")))
         if old_title != title or body.strip() != new_body.strip():
             # 与 release-lyrics/工具并发时，PATCH 前重读最新说明，
             # 合并期间新增的覆盖记录与首次发布者，不把它们刷掉
@@ -361,8 +361,8 @@ def main():
                 fresh = api(f"/repos/{REPO}/releases/{rel['id']}")
                 fresh_body = (fresh or {}).get("body") or ""
                 if fresh_body and fresh_body != body:
-                    merged = overwrite_lines(fresh_body)
-                    for ln in overwrite_lines(body):
+                    merged = overwrite_lines(fresh_body, (fresh or rel).get("created_at", ""))
+                    for ln in overwrite_lines(body, rel.get("created_at", "")):
                         if ln not in merged:
                             merged.append(ln)
                     fresh_who = parse_first_contributor(fresh_body)
