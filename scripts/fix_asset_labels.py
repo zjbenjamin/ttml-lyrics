@@ -9,10 +9,12 @@
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
   下载按钮指向 raw 文件，保存名即原文件名；
 - 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉；
-- 附件 label 一律改为完整文件名（已有但不完整的也改）。
-  GitHub 会净化附件实际文件名（非 ASCII 被去掉），无法保留中文名，
-  故页面以完整 label 显示，完整文件名的下载走下载按钮；
-- 无 .ttml 附件的发行版补传附件（英文安全名 + 完整 label）。
+- 附件实际名与 label 一律改为完整原文件名「歌名 - 歌手.ttml」
+  （保持上传样式）。GitHub 上传时会净化实际名（空格/括号/非
+  ASCII 被改），手机 App 资产列表只显示实际名不显示 label，
+  故上传后与规范化时都用 PATCH 把实际名改回原文件名；
+  改不回时 label 仍是完整原名，下载按钮保存名也是原文件名；
+- 无 .ttml 附件的发行版补传附件（原文件名 + 完整 label）。
 
 由 update-readme 工作流运行（push .ttml / 发行版发布后触发），
 需要 GH_TOKEN/GITHUB_TOKEN 与 GITHUB_REPOSITORY 环境变量。
@@ -46,26 +48,6 @@ def api(path, method="GET", payload=None):
         return json.load(r) if r.status != 204 else None
 
 
-def _fnv8(text):
-    # 与网页端 ghHashKey 同算法，安全名两边一致
-    h = 0x811C9DC5
-    for ch in text:
-        h ^= ord(ch)
-        h = (h * 0x01000193) & 0xFFFFFFFF
-    return f"{h:08x}"
-
-
-def ascii_slug(name):
-    stem = re.sub(r"\.ttml$", "", name, flags=re.I)
-    slug = re.sub(r"[^A-Za-z0-9]+", "-", stem).strip("-")
-    # 全非 ASCII 时可能只剩尾随数字（…歌手 2 -> 2.ttml），看不出是哪首
-    if not re.search(r"[A-Za-z]", slug):
-        return "lyrics-" + _fnv8(name) + ".ttml"
-    # 剥掉非 ASCII 后同 slug 会撞名（Lemon-米津玄师 / Lemon-另一歌手），带哈希区分
-    if any(ord(c) > 127 for c in stem):
-        slug += "-" + _fnv8(name)
-    return slug + ".ttml"
-
 
 def repo_ttml_files():
     return sorted(p.name for p in ROOT.glob("*.ttml"))
@@ -81,10 +63,33 @@ def list_releases():
         page += 1
 
 
+def restore_asset_name(asset, target_file):
+    """把附件实际名改回原「歌名 - 歌手.ttml」（label 同步）。
+
+    GitHub 上传时净化实际名，手机 App 只显示实际名；PATCH 改名
+    是保持上传样式的唯一机会。改不回不抛错，label 仍是原名。
+    返回改名后的 asset（或原 asset）。"""
+    if not asset or not asset.get("id"):
+        return asset
+    if asset.get("name") == target_file and asset.get("label") == target_file:
+        return asset
+    try:
+        return api(f"/repos/{REPO}/releases/assets/{asset['id']}",
+                   method="PATCH",
+                   payload={"name": target_file, "label": target_file})
+    except Exception:
+        try:
+            return api(f"/repos/{REPO}/releases/assets/{asset['id']}",
+                       method="PATCH", payload={"label": target_file})
+        except Exception:
+            return asset
+
+
 def upload_asset(release, filepath, label):
-    name = ascii_slug(label)
+    # 附件名保持上传样式：直接用原「歌名 - 歌手.ttml」，不再转
+    # ASCII slug+哈希；label 同为原文件名，上传后再改回实际名
     url = (f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets"
-           f"?name={urllib.parse.quote(name)}&label={urllib.parse.quote(label)}")
+           f"?name={urllib.parse.quote(label)}&label={urllib.parse.quote(label)}")
     req = urllib.request.Request(
         url, method="POST", data=filepath.read_bytes(),
         headers={"Accept": "application/vnd.github+json",
@@ -92,7 +97,8 @@ def upload_asset(release, filepath, label):
                  "Content-Type": "application/octet-stream"},
     )
     with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+        asset = json.load(r)
+    return restore_asset_name(asset, label)
 
 
 def clean(value):
@@ -316,11 +322,15 @@ def main():
             else:
                 print(f"警告：{title} 无附件且仓库无 {target_file}")
         for asset in assets:
-            if asset.get("label") != target_file:
-                api(f"/repos/{REPO}/releases/assets/{asset['id']}", method="PATCH",
-                    payload={"label": target_file})
-                print(f"{title}：附件 label {asset.get('label')} -> {target_file}")
-                changed += 1
+            # 实际名与 label 都保持原「歌名 - 歌手.ttml」；存量附件
+            # 的 ASCII slug+哈希名（如 Vaundy-e449faf8.ttml）也改回
+            if asset.get("name") != target_file or asset.get("label") != target_file:
+                fixed = restore_asset_name(asset, target_file)
+                print(f"{title}：附件名 {asset.get('name')} -> "
+                      f"{fixed.get('name')}（label={fixed.get('label')}）")
+                if fixed.get("name") == target_file or \
+                        fixed.get("label") != asset.get("label"):
+                    changed += 1
     print(f"完成，共 {changed} 处更新")
     return 0
 
