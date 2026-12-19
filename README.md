@@ -13,6 +13,8 @@
 
 不用登录，在工具里搜歌名 / 歌手就能下载、预览；也可以直接翻下面的[歌词列表](#歌词列表)。
 
+> 说明：GitHub 发行版附件名不支持中文/日文，资产列表里显示的是英文安全名；在网页内点「下载歌词」或在工具里下载，保存到本地就是正常的「歌名 - 歌手.ttml」。
+
 <p align="center">
   <a href="https://zjbenjamin.github.io/ttml-xiu-gai/"><img alt="搜索歌词" src="https://img.shields.io/badge/搜索歌词-歌名%20%2F%20歌手-fa2c55?style=flat&labelColor=141a38"></a>
   <a href="#歌词列表"><img alt="歌词列表" src="https://img.shields.io/badge/歌词列表-全部歌词-56c8ff?style=flat&labelColor=141a38"></a>
