@@ -49,13 +49,13 @@
 <rect class="tile" x="68" y="140" width="186" height="88" rx="14"/>
 <rect x="68" y="156" width="4" height="56" rx="2" fill="#ff5c7a"/>
 <circle cx="232" cy="160" r="4" fill="#ff5c7a"/>
-<text class="num" x="92" y="188">18<tspan class="unit"> 首</tspan></text>
+<text class="num" x="92" y="188">19<tspan class="unit"> 首</tspan></text>
 <text class="mlabel" x="92" y="214">歌词总数</text></g>
 <g class="rise" style="animation-delay:0.13s">
 <rect class="tile" x="270" y="140" width="186" height="88" rx="14"/>
 <rect x="270" y="156" width="4" height="56" rx="2" fill="#56c8ff"/>
 <circle cx="434" cy="160" r="4" fill="#56c8ff"/>
-<text class="num" x="294" y="188">17<tspan class="unit"> 个</tspan></text>
+<text class="num" x="294" y="188">18<tspan class="unit"> 个</tspan></text>
 <text class="mlabel" x="294" y="214">发行版</text></g>
 <g class="rise" style="animation-delay:0.26s">
 <rect class="tile" x="472" y="140" width="186" height="88" rx="14"/>
@@ -67,6 +67,6 @@
 <rect class="tile" x="674" y="140" width="186" height="88" rx="14"/>
 <rect x="674" y="156" width="4" height="56" rx="2" fill="#ffc24b"/>
 <circle cx="838" cy="160" r="4" fill="#ffc24b"/>
-<text class="num" x="698" y="188">180<tspan class="unit"> 分</tspan></text>
+<text class="num" x="698" y="188">190<tspan class="unit"> 分</tspan></text>
 <text class="mlabel" x="698" y="214">总贡献值 · 每首 10 分</text></g>
 </svg>

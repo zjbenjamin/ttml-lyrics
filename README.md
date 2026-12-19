@@ -21,15 +21,15 @@
 <img src="assets/head-live.svg?v=f0e036e9" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=39bdc574" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=7631f327" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=1cc93cec" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=1661ceab" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=f7ea3332" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=b9cf2abf" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -45,6 +45,7 @@
 <p><strong>Suzume (feat. Toaka) - RADWIMPS</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Suzume-feat.-Toaka-20261218/suzume-feat-toaka-radwimps.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Trouble Maker - Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/trouble-maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Waka Waka (This Time for Africa) - Shakira Freshlyground</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Waka%20Waka%20%28This%20Time%20for%20Africa%29%20-%20Shakira%20Freshlyground.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Waka-Waka-This-Time-for-Africa-20261219/waka-waka-this-time-for-africa-shakira-freshlyground.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
+<p><strong>Zoo - Disney Shakira</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Zoo%20-%20Disney%20Shakira.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Zoo-20261219/zoo-disney-shakira.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>ソシアルイル - 初音ミク v flower manika</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB-20261218/v-flower-manika.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>タングステン - LIL LEAGUE from EXILE TRIBE</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3%20-%20LIL%20LEAGUE%20from%20EXILE%20TRIBE.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3-20261218/lil-league-from-exile-tribe.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>メロドラマ - なとり (natori) imase</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E%20-%20%E3%81%AA%E3%81%A8%E3%82%8A%20%28natori%29%20imase.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E-20261218/natori-imase.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
