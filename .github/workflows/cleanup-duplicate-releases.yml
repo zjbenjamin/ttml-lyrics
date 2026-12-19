@@ -1,0 +1,39 @@
+name: 自动删除重复发行版
+
+# 同一首歌多出的发行版自动删除，只留一个正版（连 tag 一起删），
+# 正版内重复附件也只留一份。判定与正版选择见
+# scripts/cleanup_duplicate_releases.py（宁可漏删不误删，
+# 刚建不到 30 秒且附件未传完的暂缓，下次触发再清）。
+# 注：update-readme 工作流跑 fix_asset_labels.py 时也会先清理一遍，
+# 本工作流是定时兜底 + 手动补跑入口。
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: '17 3 * * *'  # 每天 03:17 UTC 兜底清一遍
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只报告不删除'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cleanup-duplicate-releases
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 删除多余的重复发行版
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python3 scripts/cleanup_duplicate_releases.py
