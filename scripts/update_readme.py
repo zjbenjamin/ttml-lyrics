@@ -243,15 +243,15 @@ def banner_svg():
 <stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
 <clipPath id="strip"><rect x="68" y="200" width="572" height="66" rx="14"/></clipPath>
 </defs>
-<text class="eyebrow rise" x="76" y="82">$ git clone ttml-lyrics &amp;&amp; sing</text>
+<text class="eyebrow rise" x="76" y="82">TTML LYRICS</text>
 <text class="big rise" style="animation-delay:.08s" x="74" y="144">TTML 歌词仓库</text>
 <text class="bsub rise" style="animation-delay:.16s" x="76" y="180">一键贡献 · 自动发行版 · 直接下载 .ttml 文件</text>
 <rect class="cursor" x="446" y="160" width="10" height="22"/>
 <g class="rise" style="animation-delay:.24s">
 <rect x="68" y="200" width="572" height="66" rx="14" fill="#10142c" stroke="{_LINE}"/>
 <g clip-path="url(#strip)"><rect class="sweep" x="68" y="200" width="180" height="66" fill="url(#sweepGrad)"/></g>
-<text class="roman" x="92" y="224">zhu zi zhu yin · shi jian zhou dui qi</text>
-<text class="lyric" x="92" y="250">逐字注音，时间轴对齐</text>
+<text class="roman" x="92" y="224">u chi a ge ha na bi</text>
+<text class="lyric" x="92" y="250">打ち上げ花火 · 打上花火</text>
 <rect x="92" y="256" width="44" height="3" rx="1.5" fill="{_CORAL}"/>
 </g>
 {chr(10).join(pill_svg)}
