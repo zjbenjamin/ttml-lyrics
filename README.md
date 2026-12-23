@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg?v=02bc0857" alt="TTML 歌词仓库" width="900">
+  <img src="assets/banner.svg?v=a6c805ca" alt="TTML 歌词仓库" width="900">
 </p>
 
 <!-- INTRO:START -->
