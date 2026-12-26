@@ -23,15 +23,15 @@
 <img src="assets/head-live.svg?v=f0e036e9" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=01574173" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=05da2de5" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=6b058992" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=7a5125eb" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/recent.svg?v=2fc7dd6c" alt="最近上传" width="900">
+  <img src="assets/recent.svg?v=17479b32" alt="最近上传" width="900">
 </p>
 
 <a id="歌词列表"></a>
@@ -47,6 +47,7 @@
 <p><strong>Lollipop (Yum bi dum like Bubblegum) - CHROMANCE</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Lollipop-Yum-bi-dum-like-Bubblegum-20261219/Lollipop-Yum-bi-dum-like-Bubblegum-CHROMANCE.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Moshi Moshi (feat. 百足) - Nozomi Kitay;GAL D</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Moshi%20Moshi%20%28feat.%20%E7%99%BE%E8%B6%B3%29%20-%20Nozomi%20Kitay%3BGAL%20D.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Moshi-Moshi-feat.-%E7%99%BE%E8%B6%B3-acfb7a1e/Moshi-Moshi-feat.-Nozomi-Kitay-GAL-D-25df88fc.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>One Last Kiss - 宇多田ヒカル</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/One-Last-Kiss-20261218/One-Last-Kiss-ead3092a.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
+<p><strong>Reminder (Explicit) - The Weeknd</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Reminder%20%28Explicit%29%20-%20The%20Weeknd.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Reminder-Explicit-ab8f8b3e/Reminder-Explicit-The-Weeknd.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>SAKURA - いきものがかり</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/SAKURA-a08b06c9/SAKURA-0c8b1f0e.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Suzume (feat. Toaka) - RADWIMPS</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Suzume-feat.-Toaka-20261218/Suzume-feat.-Toaka-RADWIMPS.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
 <p><strong>Trouble Maker - Trouble Maker</strong><br><a href="https://zjbenjamin.github.io/ttml-xiu-gai/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml"><img alt="预览歌词" src="https://img.shields.io/badge/预览-歌词板-8250df?style=flat&labelColor=141a38"></a> <a href="https://github.com/zjbenjamin/ttml-lyrics/releases/download/Trouble-Maker-20261217/Trouble-Maker-Trouble-Maker.ttml"><img alt="下载文件" src="https://img.shields.io/badge/下载-.ttml-fa2c55?style=flat&labelColor=141a38"></a></p>
